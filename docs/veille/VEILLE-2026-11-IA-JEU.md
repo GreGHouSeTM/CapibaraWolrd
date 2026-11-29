@@ -42,3 +42,15 @@ Leurs images sont rangées dans `docs/references/prive/veille-2026-11/`, hors d�
 - **Flesh Dynamics** : c'est de la chair molle réaliste, inutile pour un capybara stylisé et un public de 9-12 ans.
 - **Planète à l'échelle de la Terre** : le jeu est une île de 8 km.
 - **Comparatifs de prix en vidéo** : ce ne sont pas des pipelines de jeu.
+
+## 4. Captures envoyées par le client le 2026-11-29 (12 images)
+Elles sont rangées dans `docs/references/prive/client-2026-11-29/`, hors dépôt. Ce sont des captures de démos vidéo : une côte tropicale en three.js (« Water Pro v4 »), des forêts et des rivières au rendu de type Unreal, et une mer d'orage filmée au ras de l'eau. On en retient la qualité visée, sans rien en copier.
+
+| Captures (heure du nom de fichier) | Ce qu'on en retient | Où |
+| --- | --- | --- |
+| 141343, 141414, 141526 : côte tropicale, rochers dans l'eau | L'eau est turquoise sur le sable, plus sombre là où la roche ou la profondeur l'imposent. L'écume entoure chaque rocher. On voit le fond près du bord. Le sable mouillé est plus sombre, avec un liseré d'écume qui avance et recule. Les îles au loin sont bleutées par la brume. | Terrain v3 : côtes et eau |
+| 141436 : caméra coupée par la ligne d'eau | La ligne de flottaison coupe l'image : au-dessus, la surface vue par-dessous, argentée ; en dessous, l'eau trouble vert-bleu avec des particules et des rais de lumière. | Terrain v3 : effet sous l'eau du plugin Water |
+| 141601 : gouttes sur l'objectif | Au sortir de l'eau, des gouttes et des coulures sur l'objectif déforment l'image, puis s'écoulent. | Backlog : même post-process que le givre du sommet de l'Aurore |
+| 163542 : chemin, rocher, montagne enneigée au loin | Un sentier de terre et de pierre avec des flaques, des herbes sèches dorées, et la montagne lointaine voilée de brume. C'est exactement notre frame-test. | Terrain v3 et U3 |
+| 163608, 163628, 163728, 163748 : forêts d'automne et d'hiver, ruisseau, cascade | Des taches de soleil au sol, des feuilles mortes partout. De la neige poudrée sur les berges et les rochers, mais pas sur l'eau. La cascade a une brume au pied, de la mousse sur les rochers et une passerelle en bois. Des rayons de lumière filtrent dans le sous-bois. | U3 La forêt, et saisons au backlog |
+| 005724, 005756 : mer d'orage au ras de l'eau | Une mer sombre sous un ciel couvert, des crêtes d'écume, une caméra qui plonge sous la vague puis ressort. | Mer de l'Océan, météo au backlog |

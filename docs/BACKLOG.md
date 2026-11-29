@@ -37,3 +37,6 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/PROCESSUS.md`). Ell
 | Photo vers plantes (atlas, LODs, masque de vent) | U3, si Fab ne suffit pas | — |
 | Optique du sommet de l'Aurore : givre, saleté de lentille, aberration légère | avec les effets du sommet | post-process Unreal |
 | Calibration du look par pastilles, outil commun pour le DA | U2 | à outiller dans `unreal/outils/` |
+| Gouttes et coulures sur l'objectif au sortir de l'eau (captures du client du 2026-11-29) | avec les effets du sommet de l'Aurore | post-process Unreal |
+| Saisons : forêt d'automne, neige poudrée sur les berges (captures du client du 2026-11-29) | après U3 | — |
+| Mer d'orage (ciel couvert, crêtes d'écume) | météo, après U3 | — |

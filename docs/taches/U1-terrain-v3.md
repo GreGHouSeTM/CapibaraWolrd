@@ -56,6 +56,8 @@ En une session, et une seule, refaire le relief de l'île dans Unreal : garder l
   - écume de contact sur les rives et les rochers ;
   - aucun plan d'eau coupé.
   - Le coût GPU de l'eau est mesuré : ≤ 2 ms à 1080p.
+  - **Côtes, d'après les captures du client du 2026-11-29** (`docs/references/prive/client-2026-11-29/`) : turquoise sur le sable, écume autour des rochers, sable mouillé plus sombre au bord.
+  - **Sous l'eau** : on active le post-process sous-marin du plugin Water. L'eau est trouble, vert-bleu, avec une ligne de flottaison nette quand la caméra est à moitié immergée. Preuve : 1 capture sous l'eau et 1 à mi-eau.
 - [ ] **Frame-test** sur 3 lieux : la Seine à Paris, un canyon du désert, le col de la chaîne. Chacun montre un pied de rocher avec une ombre de contact, et une montagne à environ 2 km désaturée par la perspective atmosphérique.
 - [ ] ≥ 45 images/s en 1920×1080, et `Jouer-U1.bat` à jour.
 - [ ] Le relief se reconstruit de zéro depuis `unreal/relief/`.
