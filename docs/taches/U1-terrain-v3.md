@@ -42,6 +42,19 @@ En une session, et une seule, refaire le relief de l'île dans Unreal : garder l
    - **Le plugin Water est à activer : c'est un plugin Epic, accord donné par le producteur dans cette fiche.**
 5. **Repères** : villes à leur nouvel emplacement, touches 1 à 8 mises à jour, chemin praticable jusqu'au sommet de l'Aurore.
 
+## Périmètre réduit (décision du 2026-11-29, prise avec le client)
+Toute l'île est générée et figée en une fois. **Une seule zone est finie et prouvée : Capyville et ses environs** (environ 1,5 km), plus le couloir vers le sommet de l'Aurore. Tout le reste est fermé par des barrières douces : on voit l'horizon, mais on ne peut pas y aller.
+
+Les preuves au sol se limitent à cette zone :
+- 6 captures le long de l'eau et de la côte ;
+- 1 capture sous l'eau et 1 à mi-eau ;
+- 1 frame-test ;
+- le sommet de l'Aurore atteint à pied ;
+- une vue aérienne de toute l'île ;
+- la mesure des FPS.
+
+Le désert est prouvé à l'ouverture de sa région. Chaque région ouvrira avec son Alpha, sans retoucher le relief.
+
 ## Critères d'acceptation
 - [ ] Le plan 2D est livré, et chaque écart à l'ancienne carte est expliqué.
 - [ ] Une vraie chaîne de montagnes, d'au moins 3 sommets reliés par des crêtes et des cols, coupée par des vallées. Les villes sont en plaine : relief ≤ 30 m dans un rayon de 400 m autour de chaque centre.
