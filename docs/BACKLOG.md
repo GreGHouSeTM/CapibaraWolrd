@@ -28,3 +28,12 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/PROCESSUS.md`). Ell
 ## 2026-11-26 — retours du client sur la démo U1 (Unreal)
 - Au sommet du pic de l'Aurore : vent, particules de neige et de poussière, givre sur la caméra (« ça peut rendre super bien »).
 - La pente du pic est trop raide pour monter au sommet : prévoir un chemin praticable.
+
+## 2026-11-29 — veille IA du client (voir `docs/veille/VEILLE-2026-11-IA-JEU.md` §2)
+| Idée | Quand | Statut |
+| --- | --- | --- |
+| Atlas (World Labs) : reconstruire un lieu d'après photo, pour du blocking seulement | sur demande du client | payant au crédit, compte nécessaire |
+| Image vers 3D pour les props secondaires : comparer Meshy T2.5 et Hunyuan3D-2.1 sur une même référence | après U2 | API payantes, accord du client requis |
+| Photo vers plantes (atlas, LODs, masque de vent) | U3, si Fab ne suffit pas | — |
+| Optique du sommet de l'Aurore : givre, saleté de lentille, aberration légère | avec les effets du sommet | post-process Unreal |
+| Calibration du look par pastilles, outil commun pour le DA | U2 | à outiller dans `unreal/outils/` |

@@ -30,6 +30,7 @@ En une session, et une seule, refaire le relief de l'île dans Unreal : garder l
    - Livrable : `docs/u1/plan-terrain-v3.png`.
 2. **Les références réelles avant de générer** : vues aériennes et cartes du relief des Alpes (une chaîne avec ses cols), du nord du Mexique et des canyons de l'Arizona (mesas, strates), de la pampa, des dunes du Sahara (erg, crêtes) et de ses oasis, du plateau de Gizeh, de la Seine à Paris, de la Tamise, de l'Hudson et de son estuaire, des côtes du Groenland et du Grand Nord canadien.
    - Elles servent à regarder, pas à recopier, et vont dans `docs/references/prive/u1-terrain/`.
+   - Regarde aussi les frames de la veille dans `docs/references/prive/veille-2026-11/` : scène alpine (ruisseau, rochers, neige), désert, eau peu profonde autour d'une île, océan. Ses leçons sont dans `docs/veille/VEILLE-2026-11-IA-JEU.md`.
 3. **Un générateur de relief neuf** (Node ou Python dans `unreal/relief/`), sans recopier l'ancien :
    - grandes formes posées à la main d'après le plan ;
    - bruit fractal et érosion hydraulique simulée ;
@@ -48,6 +49,14 @@ En une session, et une seule, refaire le relief de l'île dans Unreal : garder l
 - [ ] Aucune marche ni dent, aucun plan d'eau coupé : vérifié sur 12 captures au sol le long des fleuves et des côtes, en jeu autonome.
 - [ ] Le sommet de l'Aurore est accessible à pied.
 - [ ] Le désert part du sud de New York, avec des canyons et des mesas au nord, une transition, puis des dunes et au moins 2 oasis au sud. Le plateau des pyramides porte des volumes provisoires à l'échelle définitive. Preuve : vue aérienne et 4 captures au sol.
+- [ ] **Eau, d'après la veille du 2026-11-29** :
+  - en eau peu profonde, le fond est visible ;
+  - en eau profonde, l'absorption passe au vert puis au bleu ;
+  - Fresnel ;
+  - écume de contact sur les rives et les rochers ;
+  - aucun plan d'eau coupé.
+  - Le coût GPU de l'eau est mesuré : ≤ 2 ms à 1080p.
+- [ ] **Frame-test** sur 3 lieux : la Seine à Paris, un canyon du désert, le col de la chaîne. Chacun montre un pied de rocher avec une ombre de contact, et une montagne à environ 2 km désaturée par la perspective atmosphérique.
 - [ ] ≥ 45 images/s en 1920×1080, et `Jouer-U1.bat` à jour.
 - [ ] Le relief se reconstruit de zéro depuis `unreal/relief/`.
 

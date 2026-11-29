@@ -1,7 +1,9 @@
 # Capy World : à lire par toute session Claude
 
 ## Le projet
-- Jeu open world dans le navigateur pour une enfant de 9-12 ans, dont le héros est un capybara. Three.js + Vite + TypeScript.
+- Jeu open world pour une enfant de 9-12 ans, dont le héros est un capybara.
+- **Sous Unreal 5.9 depuis le 2026-11-25** : plan dans PLAN-STUDIO §5 bis, état dans `docs/ETAT-U1.md`. L'ancienne version Three.js + Vite + TypeScript reste dans le dépôt.
+- Chaque élément a une gate chiffrée. La veille appliquée est dans `docs/veille/VEILLE-2026-11-IA-JEU.md`.
 - Ambition « next gen » : un vrai open world au maximum de ce que permettent Three.js et Blender, pas un « petit jeu ».
 - **On ne baisse jamais la qualité pour économiser du quota.** On économise sur la méthode.
 

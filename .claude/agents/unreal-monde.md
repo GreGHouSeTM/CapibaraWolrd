@@ -27,6 +27,28 @@ Le studio n'a pas accès au modèle Fable : la qualité vient de la méthode, et
 - Les références trouvées en ligne servent seulement à regarder : elles vont dans `docs/references/prive/<alpha>/`, qui n'est pas versionné, avec l'URL de chaque image. Elles n'entrent jamais dans le jeu ni dans le dépôt.
 - Les références du client sont dans `docs/references/prive/`.
 - Après chaque passe, compare ta capture à tes références côte à côte, puis corrige. On ne fait jamais de passe « au jugé ».
+- Veille du 2026-11-29 : lis `docs/veille/VEILLE-2026-11-IA-JEU.md`, section 1, qui s'applique à toi. Ses images sont dans `docs/references/prive/veille-2026-11/`.
+
+## Des chiffres, pas des avis
+- **Chaque élément a une gate chiffrée.** Sans le chiffre, ce n'est pas fini. On ne se demande jamais « plus beau ? » : on se donne des nombres à atteindre.
+- **Frame-test de chaque scène livrée** : un pied de rocher, une plante, une montagne à 2 km.
+  - Le pied de rocher montre une ombre de contact.
+  - La montagne lointaine est désaturée, moins contrastée et teintée par le ciel.
+  - Si l'un des trois est plat, ce n'est pas fini.
+- **Pastilles de look** : sur tes frames de référence et sur tes captures, mesure la luminance, la chroma et la teinte de 7 à 8 zones homologues (herbe au soleil, herbe à l'ombre, ciel près du soleil, eau lointaine, roche).
+  - Écris l'écart dans `docs/<alpha>/mesures/`, avec un script de `unreal/outils/`.
+  - Préfère des frames de jeux ou de films à des photos brutes pour régler la lumière.
+- **Pièges du réalisme** à vérifier sur chaque capture :
+  - pas d'ombre de contact ;
+  - une lumière indirecte uniforme ;
+  - pas de perspective atmosphérique ;
+  - un même mesh répété jusqu'à la caméra ;
+  - une neige posée comme une coque, sans bord de fonte.
+- **Nuit** :
+  - auto-exposition à vitesse d'adaptation bornée (pas de pompage) ;
+  - brouillard en hauteur et en distance ;
+  - lampes avec contribution volumétrique ;
+  - sol sombre hors des lumières.
 
 ## Ton périmètre
 - Le projet de l'Alpha, hors du dépôt : `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE`. Tout ce qui est dedans est à toi.
@@ -62,6 +84,11 @@ Le studio n'a pas accès au modèle Fable : la qualité vient de la méthode, et
 ## Assets et licences
 - **Le client veut pouvoir vendre le jeu.** Chaque asset doit avoir une licence qui le permet.
   - Note-la dans `docs/<alpha>/LICENCES.md` et refuse tout asset « personnel » ou « non commercial ».
+  - Ce fichier sert aussi de registre de provenance. Pour chaque asset, note :
+    - la source, l'outil et sa version, la date ;
+    - la licence et le coût ;
+    - les triangles, les textures et les LODs ;
+    - le résultat des tests.
   - Ordre de préférence : CC0 (Poly Haven, ambientCG), puis Fab sous licence standard. Le client a accepté la licence Fab le 2026-11-25, pour la végétation surtout.
   - Installe un asset Fab seulement s'il est nécessaire à la fiche. Donne toujours son fabUrl exact.
 - Tout ce qui fait l'identité du jeu sera modélisé par le studio : capybara, maisons, Squishy. En attendant, utilise des formes provisoires, clairement signalées.
