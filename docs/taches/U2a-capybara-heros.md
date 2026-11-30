@@ -5,8 +5,9 @@ Créer le capybara héros du jeu, entre réaliste et cartoon. Il se déplace en 
 
 ## Ce que veut le client (ses mots, résumés)
 - **Style** : entre réaliste et cartoon. Fourrure crédible, proportions attachantes, regard expressif. Public : une enfant de 9-12 ans.
+- **Au départ, le capybara ne porte AUCUN équipement** : il est nu, seulement avec sa fourrure. Tout équipement (vêtements, chapeaux, lunettes…) se débloque au fil des missions et des explorations. Le design de base est donc jugé sans aucun accessoire.
 - **Références** du client dans `docs/references/prive/capybara-heros-2026-11-30/` (hors dépôt, on ne copie aucun de ces designs) :
-  1. lunettes rondes et écharpe tricotée : l'air doux et malin, la fourrure dense et chaude ;
+  1. l'expression douce et maligne, la fourrure dense et chaude (les lunettes et l'écharpe montrent seulement le genre d'équipement à débloquer) ;
   2. sweat à capuche, pantalon, baskets : une silhouette debout, les vêtements portés comme un enfant ;
   3. face « peluche réaliste » : de grands yeux brillants, la fourrure qui s'éclaircit sur le museau et le ventre ;
   4. combinaison, casque audio, petit oiseau sur la tête : l'équipement est un vrai volume, qui épouse le corps.
@@ -28,7 +29,7 @@ Créer le capybara héros du jeu, entre réaliste et cartoon. Il se déplace en 
 
 ## Comment
 1. **Le design d'abord** :
-   - planche de 3 propositions originales (face, profil, trois-quarts, debout et à quatre pattes), nourries des références sans en copier aucune ;
+   - planche de 3 propositions originales, **toutes sans équipement** (face, profil, trois-quarts, debout et à quatre pattes), nourries des références sans en copier aucune ;
    - **le client choisit**, puis le DA valide les proportions ;
    - la hauteur bipède et la hauteur à quatre pattes sont chiffrées, et deviennent les cotes de Capyville (portes, marches, rambardes, caméra).
 2. **Le modèle** (Blender 5.3) : modelage et sculpture, retopologie pour l'animation, UV, textures. **`blender-asset-qa` obligatoire.**
