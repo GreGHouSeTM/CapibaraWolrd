@@ -1,0 +1,167 @@
+{
+ "villes": {
+  "hub": {
+   "relief_terre_m": 4,
+   "relief_total_m": 4,
+   "min": 17.5,
+   "max": 21.5
+  },
+  "paris": {
+   "relief_terre_m": 11,
+   "relief_total_m": 16.5,
+   "min": 6.8,
+   "max": 17.8
+  },
+  "newyork": {
+   "relief_terre_m": 10.9,
+   "relief_total_m": 17.2,
+   "min": 0.5,
+   "max": 11.4
+  },
+  "london": {
+   "relief_terre_m": 8.3,
+   "relief_total_m": 16,
+   "min": 8.2,
+   "max": 16.5
+  },
+  "japan": {
+   "relief_terre_m": 14.5,
+   "relief_total_m": 19.7,
+   "min": 6.5,
+   "max": 20.9
+  },
+  "pole": {
+   "relief_terre_m": 83.8,
+   "relief_total_m": 117.2,
+   "min": 0.5,
+   "max": 84.3
+  }
+ },
+ "chaine": {
+  "Épaule du Loup": {
+   "type": "col",
+   "prevu": 300,
+   "mesure_max_r60": 334.2,
+   "centre": 319
+  },
+  "Dent du Loup": {
+   "type": "pic",
+   "prevu": 700,
+   "mesure_max_r60": 723.1,
+   "centre": 723.1
+  },
+  "Brèche du Loup": {
+   "type": "col",
+   "prevu": 520,
+   "mesure_max_r60": 579.4,
+   "centre": 546
+  },
+  "Pic de l’Aurore": {
+   "type": "pic",
+   "prevu": 950,
+   "mesure_max_r60": 975.2,
+   "centre": 959.9
+  },
+  "Col des Neiges": {
+   "type": "col",
+   "prevu": 580,
+   "mesure_max_r60": 629.8,
+   "centre": 579.6
+  },
+  "Mont des Neiges": {
+   "type": "pic",
+   "prevu": 820,
+   "mesure_max_r60": 838.9,
+   "centre": 802.7
+  },
+  "Col des Aurores": {
+   "type": "col",
+   "prevu": 420,
+   "mesure_max_r60": 466.3,
+   "centre": 435.5
+  },
+  "Crêtes Blanches": {
+   "type": "pic",
+   "prevu": 600,
+   "mesure_max_r60": 620.9,
+   "centre": 597.3
+  },
+  "Col du Levant": {
+   "type": "col",
+   "prevu": 360,
+   "mesure_max_r60": 400,
+   "centre": 370.6
+  },
+  "Pointe du Levant": {
+   "type": "pic",
+   "prevu": 440,
+   "mesure_max_r60": 453.1,
+   "centre": 420.3
+  }
+ },
+ "sentier": {
+  "ou": [
+   909,
+   -2252,
+   524,
+   947.9,
+   951.4,
+   4.02,
+   947.9,
+   951.3
+  ],
+  "points_plus_35deg": 6,
+  "points_plus_45deg": 0,
+  "points": 932,
+  "longueur_m": 1849,
+  "pente_max_pct": 85,
+  "pente_max_deg": 40.4,
+  "depart_h": 115,
+  "sommet_h": 959.9
+ },
+ "rivieres": {
+  "seine": {
+   "longueur_m": 4009,
+   "points": 94,
+   "niveau_monotone": true,
+   "berge_min_au_dessus_eau_m": 0.35
+  },
+  "tamise": {
+   "longueur_m": 3013,
+   "points": 72,
+   "niveau_monotone": true,
+   "berge_min_au_dessus_eau_m": 0.35
+  },
+  "hudson": {
+   "longueur_m": 1635,
+   "points": 40,
+   "niveau_monotone": true,
+   "berge_min_au_dessus_eau_m": 0.37
+  },
+  "loup": {
+   "longueur_m": 842,
+   "points": 22,
+   "niveau_monotone": true,
+   "berge_min_au_dessus_eau_m": 0.47
+  },
+  "clarines": {
+   "longueur_m": 3359,
+   "points": 80,
+   "niveau_monotone": true,
+   "berge_min_au_dessus_eau_m": 0.42
+  }
+ },
+ "marches": {
+  "cases_terre": 12447206,
+  "cases_plus_55deg_hors_falaises": 250685,
+  "part_pct": 2.014,
+  "dont_sous_300m": 93171,
+  "courbure_max_m_hors_falaises_sous_600m": 12.58,
+  "ou": [
+   2138,
+   -1576
+  ]
+ },
+ "mer_interieure": 0,
+ "duree_s": 69.422
+}

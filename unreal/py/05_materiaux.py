@@ -97,6 +97,8 @@ float3 cR = 0; float3 nRw = 0; float aoR = 0;
   nRw = normalize(lerp(nRw, N, tresLoin * 0.85)); // au loin, le relief des normales de détail crée un motif répété
   aoR = Texture2DSample(Ra, SS, uz).r * bw.z + Texture2DSample(Ra, SS, ux).r * bw.x + Texture2DSample(Ra, SS, uy).r * bw.y; }
 cR = lerp(dot(cR, float3(0.3, 0.59, 0.11)).xxx, cR, 0.3) * TeinteRoche.rgb;
+// Terrain v3 : grès ocre-rouge des canyons et mesas du désert (sol sec), roche grise ailleurs
+cR = lerp(cR, cR * float3(1.55, 1.0, 0.66), saturate(mb.r * 1.2));
 
 // ---- poids des surfaces (mélange par hauteur : la luminance sert de hauteur de détail)
 float hG = dot(cG, 0.33), hR = dot(cR, 0.33), hS = dot(cS, 0.33), hN = dot(cN, 0.33);

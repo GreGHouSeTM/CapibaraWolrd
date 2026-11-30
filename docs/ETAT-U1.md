@@ -1,6 +1,5 @@
 # État de l'Alpha U1 « Le monde » (poste unreal-monde)
 
-**PROCHAINE SESSION : `docs/taches/U1-terrain-v3.md` (refonte du terrain en une passe, sans rien recopier de l'ncien relief), puis U2 Capyville.**
 
 Fiche : `docs/taches/U1-le-monde.md`. Projet : `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\CapyWorld.uproject` (UE 5.9, hors dépôt).
 Scripts : `unreal/` du dépôt. Preuves : `docs/u1/`. Lancer un script dans l'éditeur : `node unreal\outils\ue.cjs py unreal\py\<script>.py [args]`
@@ -10,7 +9,27 @@ Lancer l'éditeur (sans surveillance : pas de dialogue « Restore Packages » ; 
 `"C:\Users\greg7\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe" "C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\CapyWorld.uproject" -ModelContextProtocolStartServer -unattended -nosplash`
 puis TOUJOURS `charger_tout.py` (charge les 64 parcelles World Partition du Landscape ; sans lui, les lancers de rayon ne touchent rien).
 
-Reprise (2026-11-26 21:45) : DÉMO JOUABLE LIVRÉE au producteur (première passe). Éditeur fermé, tout sauvegardé.
+
+**EN COURS : Terrain v3 (`docs/taches/U1-terrain-v3.md`), périmètre réduit par le client le 2026-11-29 : relief de TOUTE l'île généré et figé ; seule la zone ouverte (Capyville + couloir Aurore + vallée et crique du Loup) est finie et prouvée.**
+
+Reprise (2026-11-30, Terrain v3 LIVRÉ) : éditeur fermé, tout sauvegardé. Preuves dans docs/u1/terrain-v3/*.webp, docs/u1/mesures/, compte rendu docs/u1/COMPTE-RENDU-terrain-v3.md. RESTE UNIQUEMENT : refaire les mesures SUR SECTEUR (powershell -File unrealoutilscaptures_v3.ps1 mesures ; sur batterie : 31,7 FPS, eau 4,0 ms GPU) ; si l'eau > 2 ms, resserrer zone_extent de Zone_Eau (12_eau_v3.py) sur la zone ouverte. Ordre de reconstruction Terrain v3 : terrain_v3.mjs → zone_v3.mjs → plan.cjs → éditeur : charger_tout, 11_terrain_v3, 05_materiaux, 12_eau_v3, 13_scene_v3, 14_sentier_mesure, 10_graphes, 15_finitions_v3, quitter → captures_v3.ps1.
+FAIT : relief v3 généré hors éditeur et contrôlé (`node unreal/relief/terrain_v3.mjs` → Sources/relief ; ancien relief gardé dans Sources/relief_v1 ;
+contrôles `Sources/relief/controles_v3.json`) ; plan `docs/u1/plan-terrain-v3.png` (`node unreal/relief/plan.cjs`) ; zone ouverte + murs + pyramide.glb
+(`node unreal/relief/zone_v3.mjs`) ; plugins Water + Landmass activés (.uproject et creer_projet.ps1) ; dans l'éditeur : `11_terrain_v3.py`
+(import heightmap + masques, FAIT), `05_materiaux.py` (grès ocre du désert, FAIT), `12_eau_v3.py` (zone d'eau, mer, 5 rivières, 3 lacs ; FAIT ;
+piège : le rendu d'un corps d'eau ne se reconstruit qu'après une modif de `max_wave_height_offset`, le script le fait puis sauvegarde),
+`13_scene_v3.py` (rochers/fougères CC0, 3 pyramides provisoires, 344 murs invisibles, BP_Sentier + Sentier_Aurore, caméras de preuve ; FAIT).
+RESTE, dans l'ordre : (1) vérifier l'éclairage (captures éditeur sombres / grises depuis la 2e session : `07_lumiere.py jour` à relancer, et
+voir si le post-process sous-marin s'active à tort près du torrent) ; (2) `10_graphes.py` (touches 1-8 → les 8 destinations de la zone ouverte,
+regions.json v3) + marche automatique sur le sentier (option `-sentier`) ; (3) `quitter.py`, puis captures par lot en jeu autonome
+(`unreal/outils/mesure.ps1 <nom> 1920 1080 100 /Game/Monde/Cartes/Monde -vue=<Camera> -duree=3`) : Sol_1..6, Sous_Eau, Mi_Eau, FrameTest,
+Sommet, Vue_Ile + FPS ; WebP via `node unreal/outils/image.cjs webp` ; (4) Jouer-U1.bat, compte rendu `docs/u1/COMPTE-RENDU-terrain-v3.md`.
+Zone ouverte (coordonnées du jeu, m ; x est, z sud) : union des capsules de `ZONE_OUVERTE` (plan_v3.mjs) : disque (0,0) r 1500 ; (-1000,250)→(-1700,380) r 380 ;
+(-600,560)→(-2300,520) r 330 ; (-1950,280)→(-2120,170) r 260 ; (-2120,170)→(-2400,150) r 280 ; (-2400,150)→(-3560,60) r 320 ; disque (-3650,60) r 380 ; 9,08 km².
+Fermeture : murs invisibles `Mur_Zone_*` (cube caché en jeu, collision BlockAll, tag MurZone) le long du bord. Ouvrir une région : ajouter sa capsule, relancer
+`zone_v3.mjs` puis `13_scene_v3.py` (les murs en trop sont supprimés) — le relief ne bouge pas.
+
+Reprise précédente (2026-11-26 21:45) : DÉMO JOUABLE LIVRÉE au producteur (première passe). Éditeur fermé, tout sauvegardé.
 `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\Jouer-U1.bat` testé (jeu non cuit, plein écran, 61 FPS à Capyville, se ferme seul avec `-duree=10`).
 Seconde passe à faire, dans l'ordre : nuit lisible en jeu (bascule touche N : le graphe `Ambiance` de l'ancienne version de 09 est à
 réécrire avec les noms de nœuds vérifiés par Schema), nom de région par le HUD au lieu de PrintString (Shipping), coutures de l'eau des

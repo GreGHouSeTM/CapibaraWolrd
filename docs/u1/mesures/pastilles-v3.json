@@ -1,0 +1,5 @@
+{"outil": "node unreal/outils/image.cjs pastilles (OKLab : L luminance, C chroma, teinte en degrés)",
+ "Sol_5 (crique)": [{"nom":"eau_peu_profonde","L":0.494,"C":0.069,"teinte":178},{"nom":"eau_lointaine","L":0.503,"C":0.038,"teinte":230},{"nom":"sable","L":0.448,"C":0.051,"teinte":78},{"nom":"ciel","L":0.487,"C":0.041,"teinte":249}],
+ "référence client 141414": [{"nom":"eau_peu_profonde","L":0.553,"C":0.003,"teinte":158},{"nom":"eau_lointaine","L":0.437,"C":0.045,"teinte":193},{"nom":"sable","L":0.535,"C":0.018,"teinte":62}],
+ "FrameTest": [{"nom":"herbe_premier_plan","L":0.516,"C":0.073,"teinte":94},{"nom":"versant_vers_2km","L":0.516,"C":0.032,"teinte":90},{"nom":"rocher","L":0.48,"C":0.072,"teinte":100}],
+ "remarque": "zones de la référence client posées à vue sur une capture de téléphone (bandes noires) : écart indicatif seulement"}

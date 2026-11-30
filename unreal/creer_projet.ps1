@@ -19,7 +19,9 @@ Ecrire "$Racine\CapyWorld.uproject" @'
 		{ "Name": "AllToolsets", "Enabled": true },
 		{ "Name": "PCG", "Enabled": true },
 		{ "Name": "PythonScriptPlugin", "Enabled": true },
-		{ "Name": "EditorScriptingUtilities", "Enabled": true }
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "Landmass", "Enabled": true },
+		{ "Name": "Water", "Enabled": true }
 	]
 }
 '@

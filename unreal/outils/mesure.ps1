@@ -12,6 +12,7 @@ $shotDir = "C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\Saved\Screenshots"
 $avantCsv = @(Get-ChildItem $csvDir -Filter *.csv -ErrorAction SilentlyContinue | % FullName)
 $avantShot = @(Get-ChildItem $shotDir -Recurse -Filter *.png -ErrorAction SilentlyContinue | % FullName)
 $exec = "r.SetRes ${l}x${h}f,r.VSync 0,t.MaxFPS 0,r.ScreenPercentage $sp,r.DynamicRes.OperationMode 0,scalability 3"
+if ($env:CAPY_EXEC) { $exec += "," + $env:CAPY_EXEC }
 $args2 = @("`"$proj`"", $carte, "-game", "-fullscreen", "-ResX=$l", "-ResY=$h", "-WinX=0", "-WinY=0", "-nosound", "-ExecCmds=`"$exec`"") + $extra
 $t0 = Get-Date
 $p = Start-Process $ue -ArgumentList $args2 -PassThru

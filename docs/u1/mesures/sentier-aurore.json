@@ -1,0 +1,15 @@
+{
+ "longueur_m": 2039,
+ "points": 2040,
+ "sans_sol": 0,
+ "depart_m": 115.1,
+ "sommet_m": 959.8,
+ "pente_max_deg": 40.8,
+ "pente_p99_deg": 34.2,
+ "pente_mediane_deg": 25.7,
+ "part_plus_30deg_pct": 14.97,
+ "part_plus_45deg_pct": 0.0,
+ "marche_max_au_dela_de_50deg_m": -0.25,
+ "murs_traverses": 0,
+ "regle_capybara": "walkable_floor_angle 50°, max_step_height 0,30 m"
+}
