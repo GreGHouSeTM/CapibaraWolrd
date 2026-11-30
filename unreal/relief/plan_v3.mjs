@@ -5,11 +5,29 @@
 // ---------------------------------------------------------------- côtes (polygones, sens horaire vu du dessus)
 // Île principale. Encoches : fjord du Glacier (ouest), baie de New York (est). L'estuaire de la Tamise, celui de la Seine
 // et l'embouchure de la rivière des Clarines sont creusés par les rivières.
-export const COTE = [
+// Version livrée le 2026-11-30 (commit 62aed57), gardée pour régénérer l'ancien relief à l'identique (option --livre) :
+// la zone ouverte du relief finalisé en est recopiée bit à bit.
+export const COTE_LIVRE = [
   [-3300, -3050], [-2950, -3330], [-2500, -3470], [-1900, -3600], [-1300, -3680], [-700, -3720], [-100, -3730], [450, -3680],
   [850, -3520], [1080, -3200], [1300, -2860], [1650, -2640], [2100, -2520], [2650, -2440], [3200, -2390], [3780, -2300],
   [3830, -1800], [3780, -1300], [3000, -1250], [2960, -800], [2960, -620], [3750, -560], // quais de NY puis baie, ouverte à l'est
   [3800, -200], [3750, 600], [3800, 1500], [3740, 2500], [3550, 3300], [3050, 3720], [2000, 3780], [1000, 3740], [300, 3760],
+  [-700, 3720], [-1600, 3570], [-2400, 3220], [-3150, 2650], [-3580, 1900], [-3650, 1420],
+  [-3200, 1380], [-3180, 1300], [-3650, 1250], // fjord du Glacier
+  [-3640, 600], [-3660, -200], [-3700, -900], [-3720, -1500], [-3660, -2050], [-3520, -2600],
+];
+// Finalisation (2026-11-30) : côtes du nord-est et de l'est (jusqu'au Sahara) redessinées d'après les côtes réelles (Grand Nord canadien, baie de
+// New York) : caps, anses, détroit entre Manhattan et la pointe de Brooklyn ; la baie fait partie du polygone (plus de rectangle).
+export const COTE = [
+  [-3300, -3050], [-2950, -3330], [-2500, -3470], [-1900, -3600], [-1300, -3680], [-700, -3720], [-100, -3730], [450, -3680],
+  [850, -3520], [1080, -3200], [1180, -3010], [1330, -2880], [1480, -2770], [1650, -2710], [1800, -2610], [1980, -2590],
+  [2150, -2500], [2330, -2540], [2500, -2450], [2700, -2490], [2880, -2400], [3060, -2450], [3250, -2370], [3450, -2410],
+  [3620, -2310], [3800, -2290], [3890, -2060], [3800, -1860], [3870, -1650], [3730, -1480], [3540, -1440], [3390, -1320], // anse de l'Est
+  [3220, -1360], [3090, -1250], [3030, -1080], [3070, -940], [2990, -810], [3010, -700], [2940, -630], // rive est de Manhattan, pointe
+  [2780, -600], [2620, -615], [2480, -575], [2300, -560], [2190, -500], [2120, -380], [2150, -270], [2260, -190], // baie de New York
+  [2420, -150], [2620, -130], [2820, -170], [3000, -250], [3150, -360], [3300, -520], [3420, -410], [3600, -330], // pointe de Brooklyn
+  [3780, -250], [3830, -60], [3760, 250], [3900, 600], [3640, 880], [3540, 1100], [3780, 1300], [3870, 1550], [3640, 1800], [3830, 2100], [3700, 2350], // caps et anses
+  [3560, 2600], [3730, 2900], [3550, 3300], [3050, 3720], [2000, 3780], [1000, 3740], [300, 3760],
   [-700, 3720], [-1600, 3570], [-2400, 3220], [-3150, 2650], [-3580, 1900], [-3650, 1420],
   [-3200, 1380], [-3180, 1300], [-3650, 1250], // fjord du Glacier
   [-3640, 600], [-3660, -200], [-3700, -900], [-3720, -1500], [-3660, -2050], [-3520, -2600],
@@ -19,9 +37,24 @@ export const COTE = [
 // Le bord sud de la baie est donné par BAIE_SUD (terre ajoutée au sud de la baie).
 export const BAIE = { x0: 2150, x1: 3800, zNord: -560, zSud: -230 }; // rectangle d'eau arrondi entre NY et le désert
 // Île du Pôle (de l'autre côté du bras de mer, comme le Groenland face au Grand Nord canadien)
-export const COTE_POLE = [
+export const COTE_POLE_LIVRE = [
   [1380, -3250], [1520, -3020], [2000, -2900], [2700, -2800], [3300, -2760], [3850, -2700], [3870, -3300], [3800, -3800],
   [3000, -3830], [2100, -3820], [1500, -3700],
+];
+// Finalisation : contour de côte glacée (Groenland, Baffin) : caps, criques, et cinq fjords étroits taillés vers l'intérieur.
+export const COTE_POLE = [
+  [1350, -3300], [1420, -3120], [1580, -3010], [1760, -3060], [1900, -2930], [2080, -2960], [2250, -2860], [2420, -2900],
+  [2560, -2810], [2760, -2850], [2900, -2760], [3080, -2800], [3260, -2720], [3450, -2780], [3620, -2700], [3800, -2760],
+  [3900, -2950], [3820, -3120], [3920, -3300], [3860, -3480], [3930, -3650], [3780, -3800], [3560, -3760], [3400, -3880],
+  [3150, -3820], [2900, -3900], [2650, -3830], [2380, -3880], [2100, -3800], [1850, -3840], [1650, -3720], [1480, -3600], [1400, -3450],
+];
+// fjords du Pôle : [x, z] de l'embouchure vers le fond ; demi-largeur w à l'embouchure, qui se resserre vers le fond
+export const FJORDS_POLE = [
+  { w: 55, pts: [[2420, -2860], [2360, -3060], [2400, -3220], [2330, -3360]] },
+  { w: 45, pts: [[3450, -2740], [3380, -2930], [3230, -3060], [3150, -3150]] },
+  { w: 60, pts: [[3960, -3300], [3760, -3320], [3600, -3400], [3470, -3430]] },
+  { w: 45, pts: [[2650, -3880], [2700, -3700], [2620, -3560], [2660, -3460]] },
+  { w: 50, pts: [[1340, -3450], [1560, -3420], [1720, -3480], [1860, -3460]] },
 ];
 // Falaises voulues (côtes) : hauteur au sommet
 export const FALAISES = [
@@ -30,6 +63,8 @@ export const FALAISES = [
   { nom: 'Falaises Noires du Fuji', h: 34, pts: [[0, 3760], [500, 3760], [1100, 3740]] },
   { nom: 'Côte glacée du Pôle', h: 24, pts: [[1450, -3120], [2000, -2900], [2700, -2800], [3300, -2760], [3850, -2700], [3870, -3300], [3800, -3800], [3000, -3830], [2100, -3820], [1500, -3700], [1380, -3250], [1450, -3120]] },
 ];
+// Finalisation : la falaise du Pôle suit le nouveau contour
+export const FALAISES_FIN = FALAISES.map((f) => (f.nom === 'Côte glacée du Pôle' ? { ...f, pts: [...COTE_POLE, COTE_POLE[0]] } : f));
 
 // ---------------------------------------------------------------- la chaîne (crête continue, du nord au sud)
 // type : pic (sommet pointu), col (ensellement plat), bout (extrémité qui s'abaisse)
@@ -67,6 +102,8 @@ export const MASSIFS = [
   { nom: 'Palissades de l’Hudson', W: 260, forme: 'palissade', pts: [[2120, -2000, 30], [2130, -1700, 55], [2150, -1350, 60], [2160, -1050, 45], [2180, -800, 20]] },
   { nom: 'Hauteurs du Sud-Ouest', W: 600, forme: 'dome', pts: [[-2300, 2350, 160], [-2850, 2350, 120]] },
 ];
+// Finalisation : les Palissades suivent la rive ouest du nouvel Hudson (à ~130 m de sa rive), au lieu d'une ligne nord-sud droite
+export const MASSIFS_FIN = MASSIFS.map((m) => (m.forme === 'palissade' ? { ...m, pts: [[2235, -1960, 25], [2245, -1800, 45], [2200, -1640, 58], [2105, -1490, 60], [2045, -1340, 55], [2075, -1190, 45], [2160, -1050, 30], [2160, -900, 15]] } : m));
 // Couronne de Capyville : collines rondes en cercle autour de la place, ouvertes vers les quatre vallées
 export const COURONNE = { x: 0, z: 0, r: 780, h: [110, 140, 95, 150, 120, 90, 130], ouvertures: [0, 120, 200, 285] }; // caps en degrés
 
@@ -95,7 +132,13 @@ export const RIVIERES = [
     [-3500, -1430, 0.8, 420, 5, 1.5], [-3800, -1450, 0, 620, 6, 1]] },
   { id: 'hudson', vallee: [700, 0.1], nom: 'L’Hudson', pts: [
     [2440, -2050, 14, 130, 4, 2.5], [2420, -1800, 12, 160, 5, 3], [2390, -1500, 9.5, 190, 6, 3], [2360, -1200, 6.5, 210, 7, 3],
-    [2340, -900, 3.5, 230, 7, 3], [2330, -650, 1.2, 260, 8, 2], [2330, -420, 0, 320, 9, 1]] },
+    [2340, -900, 3.5, 230, 7, 3], [2330, -650, 1.2, 260, 8, 2], [2330, -420, 0, 320, 9, 1]], fin: [
+    // Finalisation : cours sinueux d'estuaire à marée (Hudson réel : défilé étroit des Highlands, élargissements de Haverstraw et de
+    // Tappan Zee, rive ouest en falaise), qui s'évase dans la baie de New York
+    [2440, -2050, 14, 110, 4, 2.5], [2420, -1910, 12.8, 130, 4.5, 2.6], [2455, -1770, 11.6, 150, 5, 3], [2430, -1630, 10.4, 200, 5.5, 3],
+    [2370, -1490, 9.2, 270, 6, 3], [2330, -1340, 8, 310, 6.5, 3], [2350, -1190, 6.6, 270, 7, 3], [2400, -1060, 5.2, 220, 7, 3],
+    [2405, -920, 3.8, 230, 7, 3], [2370, -780, 2.5, 250, 7.5, 3], [2385, -660, 1.2, 290, 8, 2], [2420, -540, 0.3, 360, 8.5, 1.5],
+    [2460, -400, 0, 440, 9, 1]] },
   { id: 'loup', vallee: [220, 0.45], nom: 'Le Torrent du Loup', pts: [
     [-2880, 108, 86, 12, 0.9, 1.2], [-3000, 100, 58, 14, 1, 1.2], [-3150, 88, 36, 17, 1.2, 1.3], [-3300, 75, 18, 20, 1.4, 1.5],
     [-3450, 66, 7, 24, 1.6, 1.5], [-3560, 60, 1.5, 30, 1.8, 1.2], [-3720, 55, 0, 60, 2.5, 1]] },

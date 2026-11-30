@@ -113,3 +113,41 @@ Environ 3 h 30, sur deux jours, coupés par le quota.
 - Marche automatique en jeu (`-sentier`, BP_Sentier déjà posé).
 - Zone d'eau limitée à la zone ouverte.
 - Rochers dans l'eau peu profonde pour l'écume de contact.
+
+## Finalisation (2026-11-30, défauts vus par le producteur sur `Vue_Ile`)
+Méthode : itérations hors éditeur sur `unreal/relief/terrain_v3.mjs` (vue de dessus `unreal/relief/vue_relief.mjs`), puis import dans l'éditeur.
+Le relief livré (commit 62aed57) se régénère **bit à bit** par `node unreal/relief/terrain_v3.mjs --livre` (md5 du `hauteur.r16`, des masques
+et de `eau_v3.json` identiques) ; le relief finalisé en recopie la zone ouverte.
+
+| Défaut | Correction | Preuve |
+| --- | --- | --- |
+| 1. Pôle rectangulaire | contour de côte glacée à 33 sommets, caps et criques, 5 fjords qui se resserrent (`COTE_POLE`, `FJORDS_POLE`) | `Vue_Ile.webp` contre `Vue_Ile_avant.webp`, `Sommet_NE.webp` |
+| 2. Côtes NE et E à angles droits | encoche et baie rectangulaires supprimées ; anse de l'Est, rive de Manhattan, baie de New York et pointe de Brooklyn dessinées ; caps et anses sur la côte est ; bruit de côte à deux échelles (± 80 m / 26 m) | `Vue_Ile.webp` |
+| 3. Chenal droit (Hudson) | estuaire sinueux de 110 à 440 m (défilé, élargissements de Haverstraw / Tappan Zee), évasé dans la baie ; Palissades le long de la rive ouest | `Vue_Ile.webp` ; berges ≥ **0,41 m** au-dessus de l'eau (0,37 avant), niveau monotone |
+| 4. Désert rectangulaire | domaine des limites déformé (bruit 750 / 230 / 60 m), transitions élargies ; cuvettes des lacs fondues avant 900 m (elles coupaient une falaise circulaire de 270 m, dont la falaise courbe Jade / désert) | `Vue_Ile.webp`, `docs/u1/plan-terrain-v3.png` |
+| 5. Faces planes et rainure en U à l'ouest | arêtes « déchiquetées » au bruit ridged de 170 m retirées hors zone (cause des grandes faces et plis vifs) ; éperons et combes sur la chaîne et les parois des vallées ; érosion fluviale 5× plus forte à 8 m ; **érosion au pas de 4 m** (34 itérations, ravines dendritiques jusqu'à −85 m, éboulis au-delà de 38°) ; vallée des Clarines concave au lieu d'un V à fond plat | `Sommet_Ouest.webp` ; courbure max hors falaises **5,25 m** (12,6 avant) |
+| 6. Écume autour des rochers | rochers de la crique reposés **dans** l'eau de l'embouchure (ils étaient sur le sable) | `Sol_5.webp` contre `Sol_5_avant.webp` : contact rocher / eau visible, **anneau d'écume toujours faible** (voir limites) |
+
+**Zone ouverte** : écart de hauteur au relief livré **0 m** sur les 2 272 238 sommets de la zone (valeurs 16 bits recopiées) ; bande de raccord
+de **50 m** hors du bord, écart max **1,47 m** ; les retouches s'effacent entre 50 et 250 m du bord. Murs (`zone_murs.json`) identiques.
+Contrôles hors éditeur sur toute l'île (`mesures/controles-relief-v3-final.json`) : villes 4 / 11 / 11,5 / 8,2 / 14,5 m (≤ 30), 5 rivières
+monotones, berges ≥ 0,41 m, 0 case de mer intérieure, sentier inchangé (40,4° max).
+
+**FPS sur secteur** (1920×1080, jeu autonome) : Capyville **57,0 FPS** (GPU 15,2 ms), crique **53,9 FPS** ; sans le maillage d'eau 67,9 FPS.
+**Coût de l'eau : 2,79 ms** (15,57 − 12,78 ms GPU) : **> 2 ms, critère non tenu**. Zone d'eau resserrée sur la zone ouverte + 500 m, puis
+remesurée : 2,72 ms seulement (61,6 / 56,3 FPS), mais rivières, oasis et eau turquoise des côtes disparaissaient hors zone : essai écarté,
+zone complète remise (fichiers de l'essai : `mesures/v3f_fps_*`).
+
+**Limites**
+- Les faces de l'Aurore, de l'arête et de la Brèche sont dans la zone ouverte figée : inchangées par contrainte.
+- Les aiguilles (Mont des Neiges) restent pointues ; leurs faces portent des couloirs, mais restent lisses vues de loin.
+- Écume : les paramètres d'écume du plugin (Foam Distance, Depth for DF Foam, Foam Boost, Foam Dpeth Min, interrupteur Enable Ocean Foam)
+  n'ont produit aucun anneau visible : l'écume « champ de distance » lit une cible écrite par la simulation de fluide du plugin
+  (`BP_FluidSim_01`, expérimentale, coût GPU inconnu), et l'instance de matériau sur la mer créait une marche de luminance à 4,4 km. Écarté.
+  Pistes : simulation de fluide (à mesurer), ou anneau d'écume en décalque / maillage (hors du périmètre « sans maillage nouveau »).
+- Coût de l'eau 2,79 ms > 2 ms : piste suivante, réglages de LOD du maillage d'eau plutôt que la taille de la zone.
+- Quatre lancements de l'éditeur au lieu d'un (réimports après vérification en vue réelle, retour sur l'écume, essai puis retour de la zone d'eau).
+- Côtes ouest et sud : bruit ajouté, encore assez droites (hors des défauts signalés).
+
+**Fichiers** : `unreal/relief/plan_v3.mjs`, `terrain_v3.mjs`, `vue_relief.mjs` (nouveau) ; `unreal/py/12_eau_v3.py`, `16_ecume.py` (nouveau),
+`17_cameras_fin.py` (nouveau) ; `docs/u1/terrain-v3/{Vue_Ile,Sommet_Ouest,Sommet_NE,Sol_5}.webp` (+ `_avant`), `docs/u1/plan-terrain-v3.png`.

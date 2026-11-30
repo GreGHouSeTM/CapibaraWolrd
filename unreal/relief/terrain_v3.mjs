@@ -7,13 +7,24 @@
 // Sorties (dossier donné, par défaut CapyWorld-UE\Sources\relief) : hauteur.r16 (4065², même codage que la v1 : h = v × 0,016 − 60),
 // masques_a.png / masques_b.png (4096², mêmes canaux que la v1), eau_v3.json (rivières, lacs, mer), regions.json, relief_info.json,
 // sentier_aurore.json, plan_relief.png (aperçu 1024² pour le plan), controles_v3.json.
-// Usage : node unreal/relief/terrain_v3.mjs [dossier_sortie]
-import { writeFileSync, mkdirSync } from 'node:fs';
+// Usage : node unreal/relief/terrain_v3.mjs [dossier_sortie]            relief finalisé (2026-11-30)
+//         node unreal/relief/terrain_v3.mjs --livre [dossier_sortie]    relief livré au commit 62aed57, à l'identique (défaut : Sources/relief_v3_livre)
+// FINALISATION (2026-11-30, défauts vus par le producteur sur Vue_Ile) : côte naturelle du Pôle (caps, criques, fjords), côtes du nord-est
+// et de l'est redessinées (plus d'encoche ni de baie rectangulaires), Hudson en estuaire sinueux, limites du désert organiques, montagnes
+// de l'ouest érodées au pas de 4 m (ravines, éboulis) au lieu des arêtes « déchiquetées » au bruit ridged. La zone ouverte est recopiée
+// bit à bit du relief livré (qui doit donc exister : lancer d'abord l'option --livre) ; les retouches s'effacent en s'approchant d'elle.
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import path from 'node:path';
 import * as P from './plan_v3.mjs';
 
-const OUT = process.argv[2] || 'C:/Users/greg7/Documents/CLAUDE/CapyWorld-UE/Sources/relief';
+const LIVRE = process.argv.includes('--livre'), FIN = !LIVRE;
+const SRC = 'C:/Users/greg7/Documents/CLAUDE/CapyWorld-UE/Sources/';
+const REF = SRC + 'relief_v3_livre'; // relief livré : source de la zone ouverte figée
+const OUT = process.argv.slice(2).find((a) => !a.startsWith('--')) || (LIVRE ? REF : SRC + 'relief');
+if (FIN && !existsSync(path.join(REF, 'hauteur.r16'))) throw new Error('relief livré absent : lancer d\'abord « node unreal/relief/terrain_v3.mjs --livre »');
+const COTE = FIN ? P.COTE : P.COTE_LIVRE, COTE_POLE = FIN ? P.COTE_POLE : P.COTE_POLE_LIVRE, FALAISES = FIN ? P.FALAISES_FIN : P.FALAISES;
+const MASSIFS = FIN ? P.MASSIFS_FIN : P.MASSIFS, RIVIERES = P.RIVIERES.map((r) => (FIN && r.fin ? { ...r, pts: r.fin } : r));
 mkdirSync(OUT, { recursive: true });
 const t0 = Date.now();
 const lap = (m) => console.log(`${((Date.now() - t0) / 1000).toFixed(1)} s : ${m}`);
@@ -87,6 +98,31 @@ function champ(g, pts, R) {
   const attr = (o, m) => lerp(pts[seg[o]][m], pts[seg[o] + 1][m], u[o]);
   return { d, s, side, seg, u, attr };
 }
+// Distance signée à la zone ouverte (négative dedans) : union des capsules de plan_v3.mjs
+const sdZone = (x, z) => { let m = Infinity; for (const [x1, z1, x2, z2, r] of P.ZONE_OUVERTE) { const dx = x2 - x1, dz = z2 - z1, L2 = dx * dx + dz * dz; const t = L2 ? clamp(((x - x1) * dx + (z - z1) * dz) / L2, 0, 1) : 0; const d = Math.hypot(x - x1 - t * dx, z - z1 - t * dz) - r; if (d < m) m = d; } return m; };
+// Poids des retouches de la finalisation : nul dans la zone ouverte et jusqu'à 50 m de son bord, plein à 250 m
+const wFin = (x, z) => (FIN ? sstep(50, 250, sdZone(x, z)) : 0);
+// Côte du Pôle (finalisation) : polygone + fjords qui se resserrent vers le fond
+const FJ = FIN ? P.FJORDS_POLE.map((f) => ({ w: f.w, pts: courbe(f.pts, 8) })) : [];
+function sdPole(x, z) {
+  let sd = sdPoly(COTE_POLE, x, z); if (!FIN || x < 1200 || z > -2600) return sd;
+  for (const f of FJ) { const L = f.pts[f.pts.length - 1].s; let bd = Infinity, bs = 0;
+    for (let k = 0; k < f.pts.length - 1; k++) { const [ax, az] = f.pts[k], [bx, bz] = f.pts[k + 1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
+      const t = clamp(((x - ax) * dx + (z - az) * dz) / L2, 0, 1), d = Math.hypot(x - ax - t * dx, z - az - t * dz); if (d < bd) { bd = d; bs = f.pts[k].s + t * Math.sqrt(L2); } }
+    if (bd > 300) continue; const u = bs / L, hw = f.w * (1 - 0.8 * u) * (1 + 0.25 * fbm(bs / 90 + f.w, 3.3, 2)); sd = Math.min(sd, bd - hw); }
+  return sd;
+}
+// Zones du désert. Livré : limites droites (rectangle). Finalisation : domaine déformé par un bruit à deux échelles et transitions élargies,
+// mélangé au livré par wFin (la zone ouverte garde ses surfaces).
+function desertLivre(x, z, masque) { const bordO = lerp(950, 1350, sstep(800, 1600, z)), sx = sstep(bordO, bordO + 380, x);
+  return { sx, dN: sx * sstep(-420, -250, z) * (1 - sstep(P.DESERT.nordZ1, P.DESERT.nordZ1 + 600, z)), dErg: sx * sstep(P.DESERT.ergZ0, P.DESERT.ergZ1, z),
+    dT: sx * sstep(P.DESERT.nordZ1 - 200, P.DESERT.nordZ1 + 600, z), froid: sstep(-1500, masque ? -2400 : -2300, z) * sstep(1300, 1800, x), zs: z, haut: 1 - sstep(700, 1250, z) }; }
+function desert(x, z, masque = false) { const a = desertLivre(x, z, masque), w = wFin(x, z); if (w <= 0) return a;
+  const wx = x + 750 * fbm(x / 1800 + 21, z / 1800, 3) + 230 * fbm(x / 450, z / 450 + 4, 2) + 60 * fbm(x / 120, z / 120 + 9, 2), wz = z + 750 * fbm(x / 1800, z / 1800 + 33, 3) + 230 * fbm(x / 450 + 7, z / 450, 2) + 60 * fbm(x / 120 + 3, z / 120, 2);
+  const bordO = lerp(950, 1350, sstep(800, 1600, wz)), sx = sstep(bordO - 100, bordO + 600, wx);
+  const b = { sx, dN: sx * sstep(-520, -180, wz) * (1 - sstep(P.DESERT.nordZ1 - 100, P.DESERT.nordZ1 + 800, wz)), dErg: sx * sstep(P.DESERT.ergZ0 - 150, P.DESERT.ergZ1 + 200, wz),
+    dT: sx * sstep(P.DESERT.nordZ1 - 350, P.DESERT.nordZ1 + 750, wz), froid: sstep(-1400, -2400, wz) * sstep(1150, 1950, wx), zs: wz, haut: 1 - sstep(650, 1350, wz) };
+  for (const k in a) b[k] = lerp(a[k], b[k], w); return b; }
 // Lecture bilinéaire d'une grille
 function bil(g, A, x, z) {
   const fx = clamp((x - g.x0) / g.c, 0, g.n - 1.001), fz = clamp((z - g.x0) / g.c, 0, g.n - 1.001), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j, o = j * g.n + i;
@@ -108,11 +144,14 @@ const bayRect = (x, z) => { const B = P.BAIE, cx = (B.x0 + B.x1) / 2, cz = (B.zN
   const qx = Math.abs(x - cx) - hx, qz = Math.abs(z - cz) - hz; return Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - 60; }; // > 0 hors de la baie
 for (let j = 0; j < G8.n; j++) { const z = G8.x0 + j * G8.c; for (let i = 0; i < G8.n; i++) {
   const x = G8.x0 + i * G8.c, o = j * G8.n + i;
-  let sd = Math.max(Math.min(sdPoly(P.COTE, x, z), bayRect(x, z)), sdPoly(P.COTE_POLE, x, z));
+  let sd = FIN ? Math.max(sdPoly(COTE, x, z), sdPole(x, z)) : Math.max(Math.min(sdPoly(COTE, x, z), bayRect(x, z)), sdPoly(COTE_POLE, x, z));
   sd += 38 * fbm(x / 420, z / 420, 3) + 12 * fbm(x / 90, z / 90, 2); // trait de côte naturel
+  // finalisation : côtes du nord-est, de l'est et du Pôle plus découpées (caps et anses à deux échelles)
+  // (puis, à moindre amplitude, toutes les autres côtes hors de la zone ouverte : plus de long trait de côte rectiligne à l'ouest et au sud)
+  if (FIN) { const k = x > 500 ? Math.max(0.6, sstep(500, 1300, x) * sstep(200, -400, z), sstep(2900, 3500, x)) : 0.6; if (k > 0) sd += k * wFin(x, z) * (80 * fbm(x / 600 + 7, z / 600 - 3, 3) + 26 * fbm(x / 140 + 2, z / 140, 2)); }
   SD[o] = sd;
 } }
-for (const f of P.FALAISES) { const c = champ(G8, courbe(f.pts.map((p) => [...p, f.h]), 16), 260);
+for (const f of FALAISES) { const c = champ(G8, courbe(f.pts.map((p) => [...p, f.h]), 16), 260);
   for (let o = 0; o < N8; o++) if (c.d[o] < 260) { const w = 1 - sstep(120, 260, c.d[o]); if (w > FAL[o]) { FAL[o] = w; FALH[o] = f.h; } } }
 lap('côtes et falaises');
 
@@ -133,14 +172,17 @@ const spine = (() => { const ctrl = P.CHAINE.map((p) => [p.x, p.z]); const c = c
     const prof = Math.pow(1 - t, 1.25) * (1 + 0.25 * t);
     const r = ridged(x / 650 + 3.1, z / 650 - 1.7, 5);
     const mod = lerp(1, 0.8 + 0.3 * r, sstep(0.08, 0.45, t)); // contreforts (les vallons viennent de l'érosion)
-    const hc = E * prof * mod;
+    let hc = E * prof * mod;
+    // finalisation : éperons perpendiculaires à la crête, séparés par des combes (les versants ne sont plus des plans entre pic et col)
+    if (FIN) { const w = wFin(x, z) * sstep(0.02, 0.22, t); if (w > 0) { const sp = 1 - Math.abs(perlin(c.s[o] / 280 + 0.9 * fbm(x / 800 + 3, z / 800, 2), c.d[o] / 1100 + (c.side[o] < 0 ? 13.7 : 0)));
+      hc *= lerp(1, 0.72 + 0.38 * sp * sp, w); } }
     if (t < TCH[o]) TCH[o] = t; if (hc > H8[o]) H8[o] = hc; CRETE[o] = Math.max(CRETE[o], (1 - sstep(0.03, 0.14, t)) * sstep(0, 0.25, bout)); ZONE.mont[o] = Math.max(ZONE.mont[o], sstep(1, 0.5, t)); } }
 lap('chaîne');
 // massifs secondaires
-for (const m of P.MASSIFS) { const c = champ(G8, onduler(courbe(m.pts, 8), 90, 450, m.W * 0.011), m.W + 20);
+for (const m of MASSIFS) { const c = champ(G8, onduler(courbe(m.pts, 8), 90, 450, m.W * 0.011), m.W + 20);
   for (let o = 0; o < N8; o++) { if (!(c.d[o] < m.W)) continue; const i = o % G8.n, j = (o / G8.n) | 0, x = G8.x0 + i * G8.c, z = G8.x0 + j * G8.c;
     const E = c.attr(o, 2), t = c.d[o] / m.W; let p;
-    if (m.forme === 'palissade') { p = c.side[o] < 0 ? 1 - sstep(0.0, 0.16, t) * 0.97 : Math.pow(1 - t, 1.6); } // falaise côté est
+    if (m.forme === 'palissade') { p = c.side[o] < 0 ? 1 - sstep(0.0, FIN ? 0.5 : 0.16, t) * 0.97 : Math.pow(1 - t, 1.6); } // falaise côté est
     else p = Math.pow(1 - t * t, 1.5) * lerp(1, 0.4 + 0.85 * ridged(x / 420 + 5.3, z / 420 + 1.1, 4), sstep(0.05, 0.55, t));
     const hv = E * p; if (hv > H8[o]) H8[o] = hv; } }
 // arêtes (avant l'érosion ; leur ligne de crête est protégée comme celle de la chaîne)
@@ -156,10 +198,7 @@ for (let j = 0; j < G8.n; j++) { const z = G8.x0 + j * G8.c; for (let i = 0; i <
   const x = G8.x0 + i * G8.c, o = j * G8.n + i, sd = SD[o];
   let plaine = 0; for (const v of P.VILLES) plaine = Math.max(plaine, 1 - sstep(v.r + 150, v.r + 900, Math.hypot(x - v.x, z - v.z)));
   // désert : bord ouest qui recule vers l'est au sud (Monts de Jade), bord nord = baie de New York
-  const bordO = lerp(950, 1350, sstep(800, 1600, z)), sx = sstep(bordO, bordO + 380, x);
-  const dN = sx * sstep(-420, -250, z) * (1 - sstep(P.DESERT.nordZ1, P.DESERT.nordZ1 + 600, z));
-  const dErg = sx * sstep(P.DESERT.ergZ0, P.DESERT.ergZ1, z);
-  const froid = sstep(-1500, -2300, z) * sstep(1300, 1800, x);
+  const DZ = desert(x, z), sx = DZ.sx, dN = DZ.dN, dErg = DZ.dErg, froid = DZ.froid;
   ZONE.desertN[o] = dN; ZONE.erg[o] = dErg;
   const wx = x + 260 * fbm(x / 1400 + 3, z / 1400, 2), wz = z + 260 * fbm(x / 1400, z / 1400 + 8, 2); // déformation du domaine
   const coll = 0.55 * ridged(wx / 800 + 1.3, wz / 800 + 7.7, 3) + 0.45 * (0.5 + 0.5 * fbm(wx / 430, wz / 430, 3));
@@ -174,14 +213,14 @@ for (let j = 0; j < G8.n; j++) { const z = G8.x0 + j * G8.c; for (let i = 0; i <
     const m = fbm(x / 950 + 11, z / 950, 3) + 0.38 * fbm(x / 260, z / 260, 3) - 0.02;
     const t = clamp(m / 0.09 + 0.5, 0, 1); const g = t < 0.4 ? 0.28 * Math.pow(t / 0.4, 1.8) : t < 0.62 ? 0.28 + 0.72 * sstep(0.4, 0.62, t) : 1; // éboulis concave puis paroi
     const top = 118 + 10 * fbm(x / 700, z / 700, 2);
-    const hd = lerp(pampa, top, g * (1 - sstep(700, 1250, z)));
+    const hd = lerp(pampa, top, g * DZ.haut);
     base = lerp(base, hd, dN); }
   // transition puis erg : reg (40-55 m) puis plancher de l'erg (40-60 m) ; dunes ajoutées au pas de 2 m
-  const dT = sx * sstep(P.DESERT.nordZ1 - 200, P.DESERT.nordZ1 + 600, z);
+  const dT = DZ.dT;
   if (dT > 0) base = lerp(base, 44 + 10 * fbm(x / 900 + 3, z / 900, 3), dT);
   if (froid > 0) base = lerp(base, 14 + 26 * sstep(0, 900, sd) + 18 * fbm(x / 420, z / 420, 3), froid * 0.8);
   // île du Pôle : plateau glacé + calotte
-  const pole = sdPoly(P.COTE_POLE, x, z) > -200 ? 1 : 0;
+  const pole = (x > 1100 && z < -2500 ? sdPole(x, z) : sdPoly(COTE_POLE, x, z)) > -200 ? 1 : 0;
   if (pole) { const r = Math.hypot(x - 3150, z + 3450) / 780; base = 30 + 26 * fbm(x / 400, z / 400, 3) + (r < 1 ? 190 * Math.pow(1 - r * r, 1.4) : 0); }
   let h = Math.max(base, H8[o] + (H8[o] > 0 ? base * 0.35 : 0));
   // Fuji : cône concave (8-15° en bas, 30-35° en haut), cratère
@@ -207,19 +246,43 @@ for (let j = 0; j < G8.n; j++) { const z = G8.x0 + j * G8.c; for (let i = 0; i <
 lap('fond de relief, désert, Fuji, côtes');
 // vallées en U (min lissé) et canyons (fond plat, parois raides)
 for (const v of P.VALLEES) { const c = champ(G8, onduler(courbe(v.pts, 8), 45, 320, v.w0 * 0.13), 520);
-  for (let o = 0; o < N8; o++) { if (!(c.d[o] < 520) || (c.seg[o] === 0 && c.u[o] <= 0)) continue; const fl = c.attr(o, 2), d = Math.max(0, c.d[o] - v.w0);
-    const U = fl + (d < 107 ? 0.0036 * d * d + 0.08 * d : 49.8 + 0.85 * (d - 107)); H8[o] = lerp(H8[o], smin(H8[o], U, 18), sstep(0, 120, c.s[o]) * sstep(0.05, 0.22, TCH[o])); } }
+  for (let o = 0; o < N8; o++) { if (!(c.d[o] < 520) || (c.seg[o] === 0 && c.u[o] <= 0)) continue; const fl = c.attr(o, 2); let d = Math.max(0, c.d[o] - v.w0);
+    // finalisation : parois irrégulières (largeur qui varie de ±30 %), pas de gouttière de section constante
+    if (FIN) { const x = G8.x0 + (o % G8.n) * G8.c, z = G8.x0 + ((o / G8.n) | 0) * G8.c, w = wFin(x, z); if (w > 0) d *= 1 + 0.3 * w * fbm(x / 240 + 1.7, z / 240 - 2.9, 3); }
+    let U = fl + (d < 107 ? 0.0036 * d * d + 0.08 * d : 49.8 + 0.85 * (d - 107));
+    // finalisation : les parois portent des éperons et des combes (tous les ~230 m le long de la vallée) au lieu d'un plan continu
+    if (FIN && d > 30) { const x = G8.x0 + (o % G8.n) * G8.c, z = G8.x0 + ((o / G8.n) | 0) * G8.c, w = wFin(x, z);
+      if (w > 0) { const sp = 1 - Math.abs(perlin(c.s[o] / 230 + 0.8 * fbm(x / 600 + 2, z / 600, 2), d / 700 + (c.side[o] < 0 ? 5.5 : 0))); U += w * sstep(30, 200, d) * (U - fl) * 0.4 * (sp * sp - 0.45); } }
+    H8[o] = lerp(H8[o], smin(H8[o], U, 18), sstep(0, 120, c.s[o]) * sstep(0.05, 0.22, TCH[o])); } }
 for (const v of P.CANYONS) { const c = champ(G8, courbe(v.pts, 8), 260);
   for (let o = 0; o < N8; o++) { if (!(c.d[o] < 260)) continue; const fl = c.attr(o, 2), t = clamp((c.d[o] - v.w0) / v.ww, 0, 1);
     const C = fl + (t <= 0 ? 0 : 160 * Math.pow(t, 1.35)); H8[o] = smin(H8[o], C, 4); EROS[o] *= 0.5; } }
-for (const r of P.RIVIERES) { const RV = r.vallee[0], PV = r.vallee[1], c = champ(G8, courbe(r.pts, 16), RV);
-  for (let o = 0; o < N8; o++) { if (!(c.d[o] < RV) || SD[o] < -40) continue; const L = c.attr(o, 2), hw = c.attr(o, 3) / 2, bh = c.attr(o, 5), d = Math.max(0, c.d[o] - hw - 25);
-    const V = L + bh + 0.6 + PV * d + 0.00003 * d * d; H8[o] = lerp(H8[o], smin(H8[o], V, 14), (1 - sstep(RV * 0.7, RV, c.d[o])) * sstep(0.05, 0.22, TCH[o])); if (c.d[o] < hw + 40) EROS[o] *= 0.3; } }
+for (const r of RIVIERES) { const fv = FIN && r.id === 'clarines', RV0 = r.vallee[0], RV = fv ? 420 : RV0, c = champ(G8, courbe(r.pts, 16), RV);
+  for (let o = 0; o < N8; o++) { if (!(c.d[o] < RV) || SD[o] < -40) continue; const L = c.attr(o, 2), hw = c.attr(o, 3) / 2, bh = c.attr(o, 5); let d = Math.max(0, c.d[o] - hw - 25);
+    // finalisation : versants de vallée irréguliers (la vallée des Clarines n'est plus une rainure en V de section constante)
+    // et, pour les Clarines, vallée plus large et plus douce (versants à 20 % au lieu de 40 %), mêlée au livré par wFin
+    let PV = r.vallee[1], fac = c.d[o] < RV0 ? 1 - sstep(RV0 * 0.7, RV0, c.d[o]) : 0;
+    if (FIN) { const x = G8.x0 + (o % G8.n) * G8.c, z = G8.x0 + ((o / G8.n) | 0) * G8.c, w = wFin(x, z); if (w > 0) { d *= 1 + 0.4 * w * fbm(x / 260 + 4.1, z / 260 + 0.7, 3);
+      if (fv) { PV = lerp(PV, 0.2, w); fac = lerp(fac, 1 - sstep(RV * 0.7, RV, c.d[o]), w); } } }
+    if (fac <= 0) continue;
+    let V = L + bh + 0.6 + PV * d + 0.00003 * d * d;
+    if (fv) V = lerp(V, L + bh + 0.6 + 0.04 * d + 0.00042 * d * d, wFin(G8.x0 + (o % G8.n) * G8.c, G8.x0 + ((o / G8.n) | 0) * G8.c)); // profil concave, sans fond plat ni rupture
+    H8[o] = lerp(H8[o], smin(H8[o], V, 14), fac * sstep(0.05, 0.22, TCH[o])); if (c.d[o] < hw + 40) EROS[o] *= 0.3; } }
 for (const l of P.LACS) for (let o = 0; o < N8; o++) { const x = G8.x0 + (o % G8.n) * G8.c, z = G8.x0 + ((o / G8.n) | 0) * G8.c, d = Math.max(0, Math.hypot(x - l.x, z - l.z) - l.r - 30);
-  if (d > 900) continue; H8[o] = smin(H8[o], l.L + 1.2 + 0.07 * d + 0.00003 * d * d, 10); }
+  if (d > 900) continue; const cuv = smin(H8[o], l.L + 1.2 + 0.07 * d + 0.00003 * d * d, 10);
+  // finalisation : la cuvette du lac s'efface avant 900 m (livré : coupée net à 900 m, d'où un anneau de falaise jusqu'à 270 m autour
+  // des oasis et de la source de l'Hudson, et la falaise courbe entre les Monts de Jade et le désert)
+  H8[o] = FIN ? lerp(H8[o], cuv, 1 - sstep(300, 880, d)) : cuv; }
 lap('vallées, canyons, vallées des fleuves');
 
 // ================================================================ 2) érosion hydraulique (gouttes), en unités de case
+// poids des retouches de la finalisation sur la grille de 8 m (lu en bilinéaire au pas de 2 m)
+const WF8 = new Float32Array(N8);
+if (FIN) for (let o = 0; o < N8; o++) WF8[o] = wFin(G8.x0 + (o % G8.n) * G8.c, G8.x0 + ((o / G8.n) | 0) * G8.c);
+// finalisation : dans la chaîne (hors zone ouverte), relief initial bosselé à grande échelle (380 m) et érosion 2,5 fois plus forte :
+// le réseau de vallons et d'éperons se forme à l'échelle des versants, au lieu de grandes faces planes entre crête et vallée
+if (FIN) for (let o = 0; o < N8; o++) { const m = ZONE.mont[o] * WF8[o]; if (m <= 0 || EROS[o] <= 0) continue; const x = G8.x0 + (o % G8.n) * G8.c, z = G8.x0 + ((o / G8.n) | 0) * G8.c;
+  H8[o] += m * H8[o] * (0.14 * fbm(x / 380 + 6.6, z / 380 - 2.4, 3) + 0.06 * fbm(x / 160 - 3.1, z / 160 + 5.2, 2)) * (1 - CRETE[o]); EROS[o] *= 1 + 4 * m; }
 const H8avant = H8.slice();
 // Érosion fluviale par loi de puissance du courant (méthode implicite de Braun et Willett, 2013) : chaque case est incisée vers sa case
 // aval en proportion de √(aire drainée) ; il en sort un réseau dendritique de ravines et de vallons, des éperons entre eux.
@@ -241,11 +304,12 @@ const H8avant = H8.slice();
       const F = (KDT * EROS[o] * Math.sqrt(A[o])) / dist[o]; H8[o] = (H8[o] + F * H8[r]) / (1 + F); }
     // diffusion des versants (une passe légère par itération)
     { const T = H8.slice(); for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const o = j * n + i; if (EROS[o] <= 0) continue;
-      H8[o] = lerp(T[o], (T[o - 1] + T[o + 1] + T[o - n] + T[o + n]) / 4, 0.3 * EROS[o]); } }
+      H8[o] = lerp(T[o], (T[o - 1] + T[o + 1] + T[o - n] + T[o + n]) / 4, 0.3 * Math.min(1, EROS[o])); } } // (≤ 1 : diffusion stable)
   }
 }
 // crêtes et sommets gardés tels que posés (l'érosion modèle les versants, pas les sommets)
-for (let o = 0; o < N8; o++) if (CRETE[o] > 0) H8[o] = lerp(H8[o], Math.max(H8[o], H8avant[o]), CRETE[o]);
+// (finalisation : protection réduite de 60 % hors de la zone ouverte : les crêtes s'émoussent et se découpent un peu, comme de vraies arêtes)
+for (let o = 0; o < N8; o++) if (CRETE[o] > 0) H8[o] = lerp(H8[o], Math.max(H8[o], H8avant[o]), CRETE[o] * (1 - 0.6 * WF8[o]));
 // mer et rivage après l'érosion : pas d'îlot de sédiments en mer, pas de creux sous le niveau de la mer à terre
 for (let o = 0; o < N8; o++) { const sd = SD[o]; if (sd < -4) H8[o] = Math.min(H8[o], -0.15 - 0.03 * (-sd)); else if (sd > 4) H8[o] = Math.max(H8[o], 0.25 + 0.012 * Math.min(sd, 200)); }
 lap('érosion fluviale (loi de puissance du courant, 22 itérations)');
@@ -271,9 +335,52 @@ const z8 = (A, x, z) => bil(G8, A, x, z);
         + des * (1 - erg) * (0.8 * perlin(x / 29, z / 29) + 0.3 * perlin(x / 9, z / 9));
   // haute montagne : arêtes déchiquetées et faces rocheuses (silhouettes non lisses), amplitude proportionnelle à l'altitude
   const m2 = sstep(250, 650, h) * (1 - des);
-  if (m2 > 0) d += m2 * (0.034 * h * (ridged(x / 170 + 4.4, z / 170 - 2.2, 4) - 0.45) + 0.011 * h * (ridged(x / 48 - 1.3, z / 48 + 3.7, 3) - 0.45));
+  // (finalisation : ces arêtes au bruit ridged taillaient de grandes faces planes et des plis vifs ; elles s'effacent hors de la zone
+  // ouverte, remplacées par l'érosion au pas de 4 m ci-dessous)
+  if (m2 > 0) { const wf = FIN ? z8(WF8, x, z) : 0;
+    // finalisation : haute montagne (> 500 m) : escarpements et couloirs rocheux à l'échelle de 150 m (domaine déformé : pas de plis rectilignes)
+    if (wf > 0) { const hm = sstep(480, 760, h) * wf; if (hm > 0) { const qx = x + 60 * perlin(x / 140 + 7, z / 140), qz = z + 60 * perlin(x / 140, z / 140 - 7); d += hm * 0.05 * h * (ridged(qx / 150 + 1.9, qz / 150 - 6.3, 3) - 0.5); } } d += m2 * ((1 - wf) * 0.034 * h * (ridged(x / 170 + 4.4, z / 170 - 2.2, 4) - 0.45) + (1 - 0.4 * wf) * 0.011 * h * (ridged(x / 48 - 1.3, z / 48 + 3.7, 3) - 0.45)); } // le grain rocheux fin (48 m) reste
   H[o] = h + d * cote; } } }
 lap('modelé fin');
+// ================================================================ 3 bis) finalisation : érosion des montagnes de l'ouest au pas de 4 m
+// Même loi de puissance du courant qu'au pas de 8 m, mais assez fine pour tailler des ravines dendritiques dans les versants
+// (références : Alpes, versants ravinés et cônes d'éboulis), puis éboulis : relaxation des talus au-delà de 38°, la matière
+// glisse et s'accumule au pied des parois. Seul l'écart (érodé − initial) est ajouté au relief de 2 m.
+if (FIN) {
+  const bx0 = -3700, bz0 = -1600, c4 = 4, nx = 851, nz = 1126, N4 = nx * nz, H4 = new Float32Array(N4), W4 = new Float32Array(N4);
+  const at = (i, j) => ((bz0 - X0) / 2 + j * 2) * NV + (bx0 - X0) / 2 + i * 2;
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, x = bx0 + i * c4, z = bz0 + j * c4; H4[o] = H[at(i, j)];
+    W4[o] = sstep(70, 240, H4[o]) * z8(WF8, x, z) * (1 - z8(ZONE.desertN, x, z)) * sstep(20, 150, sd2(x, z)) * (i && j && i < nx - 1 && j < nz - 1 ? 1 : 0); }
+  const H4o = H4.slice();
+  for (let o = 0; o < N4; o++) { if (W4[o] <= 0) continue; const x = bx0 + (o % nx) * c4, z = bz0 + ((o / nx) | 0) * c4;
+    H4[o] += W4[o] * (3 + 0.03 * H4[o]) * (fbm(x / 140 + 8.1, z / 140 - 1.3, 3) + 0.45 * fbm(x / 45, z / 45 + 2, 2)); }
+  const NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
+  const rec = new Int32Array(N4), dist = new Float32Array(N4), A = new Float64Array(N4), ord = new Uint32Array(N4);
+  const K = 0.012, ITER = 34, tal = c4 * Math.tan((38 * Math.PI) / 180);
+  for (let it = 0; it < ITER; it++) {
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i; rec[o] = o; dist[o] = 1; if (i === 0 || j === 0 || i === nx - 1 || j === nz - 1) continue;
+      let best = 0; for (const [di, dj, l] of NB) { const q = (j + dj) * nx + i + di, s = (H4[o] - H4[q]) / (l * c4); if (s > best) { best = s; rec[o] = q; dist[o] = l * c4; } } }
+    for (let o = 0; o < N4; o++) ord[o] = o;
+    ord.sort((a, b) => H4[a] - H4[b]);
+    A.fill(c4 * c4);
+    for (let k = N4 - 1; k >= 0; k--) { const o = ord[k]; if (rec[o] !== o) A[rec[o]] += A[o]; }
+    for (let k = 0; k < N4; k++) { const o = ord[k], r = rec[o]; if (r === o || W4[o] <= 0) continue;
+      const F = (K * W4[o] * (1 + 3 * sstep(450, 800, H4[o])) * Math.sqrt(A[o])) / dist[o]; H4[o] = (H4[o] + F * H4[r]) / (1 + F); } // couloirs plus marqués en altitude
+    { const T = H4.slice(); for (let j = 1; j < nz - 1; j++) for (let i = 1; i < nx - 1; i++) { const o = j * nx + i; if (W4[o] <= 0) continue;
+      H4[o] = lerp(T[o], (T[o - 1] + T[o + 1] + T[o - nx] + T[o + nx]) / 4, 0.1 * W4[o]); } }
+    // éboulis : la matière au-delà du talus de 38° descend vers le voisin aval (conservatif, taux 1/8 : stable)
+    if (it % 2 === 1) { const D = new Float32Array(N4);
+      for (let j = 1; j < nz - 1; j++) for (let i = 1; i < nx - 1; i++) { const o = j * nx + i; if (W4[o] <= 0) continue;
+        for (const q of [o + 1, o + nx]) { if (W4[q] <= 0) continue; const dh = H4[o] - H4[q], ex = Math.abs(dh) - tal; if (ex <= 0) continue; const m = 0.125 * ex * Math.sign(dh) * Math.min(W4[o], W4[q]); D[o] -= m; D[q] += m; } }
+      for (let o = 0; o < N4; o++) H4[o] += D[o]; }
+  }
+  // écart érodé − initial, ajouté au relief de 2 m (bilinéaire sur la grille de 4 m)
+  let dmin = 0, dmax = 0;
+  for (let j = 0; j < (nz - 1) * 2; j++) for (let i = 0; i < (nx - 1) * 2; i++) { const fi = i / 2, fj = j / 2, i0 = fi | 0, j0 = fj | 0, a = fi - i0, b = fj - j0, o = j0 * nx + i0;
+    const d = lerp(lerp(H4[o] - H4o[o], H4[o + 1] - H4o[o + 1], a), lerp(H4[o + nx] - H4o[o + nx], H4[o + nx + 1] - H4o[o + nx + 1], a), b);
+    if (d < dmin) dmin = d; if (d > dmax) dmax = d; H[((bz0 - X0) / 2 + j) * NV + (bx0 - X0) / 2 + i] += d; }
+  lap(`érosion des montagnes de l'ouest (4 m, ${ITER} itérations) : écart ${dmin.toFixed(1)} à +${dmax.toFixed(1)} m`);
+}
 
 // ================================================================ 4) désert au pas de 2 m : strates des parois, dunes, plateau des pyramides, oasis
 const pente = (o) => { const i = o % NV, j = (o / NV) | 0; if (i < 1 || j < 1 || i > NV - 2 || j > NV - 2) return 0; return Math.hypot(H[o + 1] - H[o - 1], H[o + NV] - H[o - NV]) / 4; };
@@ -328,8 +435,13 @@ lap('villes en plaine');
 const eau = { rivieres: [], lacs: [], mer: { niveau: 0 } };
 const HUM = new Uint8Array(NN); // humidité des berges (masque)
 const RIVE = new Float32Array(NN).fill(Infinity); // distance au bord de l'eau (contrôles)
-for (const r of P.RIVIERES) {
-  const pts = courbe(r.pts, 6); const R = 260; const c = champ(G2, pts, R);
+for (const r of RIVIERES) {
+  const pts = courbe(r.pts, 6);
+  // finalisation : le raccord au relief s'achève AVANT le bord du champ (rayon R). Livré : pour les fleuves larges (Hudson, Seine,
+  // Tamise), le fondu allait au-delà de 260 m et était coupé net (marche de 14 m sur la rive ouest de l'Hudson). Un rayon plus grand
+  // ne suffit pas : loin du lit, le point le plus proche saute d'un méandre à l'autre et la largeur avec lui (marches de 5 à 10 m).
+  const R = FIN ? Math.ceil(Math.max(260, ...r.pts.map((q) => { const hw = q[3] / 2; return hw * 1.35 + 10 + 60; }))) : 260;
+  const c = champ(G2, pts, R);
   for (let o = 0; o < NN; o++) { const d = c.d[o]; if (!(d < R)) continue;
     const i = o % NV, j = (o / NV) | 0, x = X0 + i * 2, z = X0 + j * 2;
     const L = c.attr(o, 2), hw = c.attr(o, 3) / 2, D = c.attr(o, 4), bh = c.attr(o, 5), sd = sd2(x, z);
@@ -337,8 +449,9 @@ for (const r of P.RIVIERES) {
     const bankW = 10 + hw * 0.35, plaineW = 40 + hw * 1.2, blend = 120 + hw * 0.8;
     let T;
     if (d < hw) { const t = d / hw; T = L + 0.35 - (D + 0.35) * (1 - t * t) + 0.25 * perlin(x / 9, z / 9) * t; }
-    else T = L + 0.35 + bh * sstep(0, bankW, d - hw);
-    const w = d < hw + bankW ? 1 : 1 - sstep(hw + bankW + plaineW * 0.3, hw + bankW + plaineW + blend, d);
+    else T = L + 0.35 + bh * sstep(0, bankW, d - hw) + (FIN ? 0.12 * sstep(0, 3, d - hw) : 0); // finalisation : liseré de berge de 12 cm (berge ≥ 0,35 m dans les méandres serrés)
+    let f1 = hw + bankW + plaineW + blend, f0 = hw + bankW + plaineW * 0.3; if (FIN) { f1 = Math.min(f1, R - 4); f0 = Math.max(hw + bankW, Math.min(f0, f1 - 40)); }
+    const w = d < hw + bankW ? 1 : 1 - sstep(f0, f1, d);
     let h = lerp(H[o], d < hw + bankW ? T : L + 0.35 + bh, w);
     if (d < hw) h = Math.min(h, T); // lit : jamais au-dessus du profil
     else if (d < hw + bankW && sd > 25) h = Math.max(h, T); // berge : toujours au-dessus de l'eau à terre (pas de fuite ni de trou)
@@ -350,7 +463,7 @@ for (const r of P.RIVIERES) {
   const sp = []; let last = -1e9; for (const q of pts) if (q.s - last >= 40 || q === pts[pts.length - 1]) { sp.push({ x: +q[0].toFixed(1), z: +q[1].toFixed(1), niveau: +q[2].toFixed(2), largeur: +q[3].toFixed(1), profondeur: +q[4].toFixed(2) }); last = q.s; }
   eau.rivieres.push({ id: r.id, nom: r.nom, points: sp, longueur_m: Math.round(pts[pts.length - 1].s) });
 }
-for (const il of P.ILES) { const r = P.RIVIERES.find((q) => q.id === il.riviere); const pts = courbe(r.pts, 6);
+for (const il of P.ILES) { const r = RIVIERES.find((q) => q.id === il.riviere); const pts = courbe(r.pts, 6);
   let best = pts[0], bd = Infinity; for (const q of pts) { const d = Math.hypot(q[0] - il.x, q[1] - il.z); if (d < bd) { bd = d; best = q; } }
   const k = pts.indexOf(best), q2 = pts[Math.min(k + 1, pts.length - 1)], a = Math.atan2(q2[1] - best[1], q2[0] - best[0]), ca = Math.cos(a), sa = Math.sin(a);
   for (let j = 0; j < NV; j++) { const z = X0 + j * 2; if (Math.abs(z - il.z) > il.a + 20) continue; for (let i = 0; i < NV; i++) { const x = X0 + i * 2; if (Math.abs(x - il.x) > il.a + 20) continue;
@@ -381,7 +494,8 @@ lap('fleuves, îles et lacs');
 
 // ================================================================ 7) sentier de l'Aurore : marche à pente plafonnée, lacets, couloir taillé
 const hAt = (x, z) => bil(G2, H, x, z);
-const sentier = (() => {
+// finalisation : le sentier est dans la zone ouverte figée : on reprend celui du relief livré (tracé et couloir taillé identiques)
+const sentier = FIN ? JSON.parse(readFileSync(path.join(REF, 'sentier_aurore.json'), 'utf8')) : (() => {
   // plus court chemin (A*) sur une grille de 4 m, chaque pas à pente ≤ penteMax (au-delà : interdit, sauf 25 m autour du sommet
   // où la pente est seulement pénalisée) : les lacets naissent d'eux-mêmes sur les versants raides.
   const S = P.SENTIER, [sx, sz] = S.depart, [fx, fz] = S.sommet, c = 8; let [tx, tz] = S.arete;
@@ -419,7 +533,7 @@ const sentier = (() => {
   { let m = 0, k0 = 0; zt.forEach((v, i) => { const e = Math.abs(v - hAt(res[i][0], res[i][1])); if (e > m) { m = e; k0 = i; } }); const n5 = zt.filter((v, i) => Math.abs(v - hAt(res[i][0], res[i][1])) > 5).length; console.log(`sentier : ${n5} points à plus de 5 m du terrain ; écart max profil/terrain ${m.toFixed(1)} m au point ${k0}/${zt.length} (${res[k0].map(Math.round)}), départ ${hAt(...res[0]).toFixed(1)} m`); }
   return res.map((p, i) => [p[0], p[1], zt[i]]);
 })();
-{ const pts = sentier.map((p) => p.slice()); let s = 0; pts[0].s = 0; for (let i = 1; i < pts.length; i++) { s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); pts[i].s = s; }
+if (!FIN) { const pts = sentier.map((p) => p.slice()); let s = 0; pts[0].s = 0; for (let i = 1; i < pts.length; i++) { s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); pts[i].s = s; }
   const c = champ(G2, pts, 6), demi = P.SENTIER.largeur / 2;
   const couloir = () => { for (let o = 0; o < NN; o++) { const d = c.d[o]; if (!(d < 6)) continue; const zt = c.attr(o, 2); const w = 1 - sstep(demi, 6, d); H[o] = lerp(H[o], zt, w); } };
   couloir();
@@ -431,14 +545,30 @@ const sentier = (() => {
   // lissage du couloir (3 passes, 8 m autour du tracé) : pas de marche entre deux lacets voisins
   for (let it = 0; it < 3; it++) { const T = new Map(); for (let o = 0; o < NN; o++) { if (!(c.d[o] < 6)) continue; T.set(o, (H[o - 1] + H[o + 1] + H[o - NV] + H[o + NV] + 2 * H[o]) / 6); } for (const [o, v] of T) H[o] = v; } }
 lap(`sentier de l'Aurore : ${sentier.length} points`);
+// ================================================================ 7 bis) finalisation : zone ouverte recopiée du relief livré, bande de raccord
+// Dans la zone ouverte (union des capsules), chaque sommet reprend la valeur 16 bits du relief livré : écart nul par construction.
+// Au-delà du bord, bande de raccord de BANDE m où le relief passe du livré au finalisé.
+const BANDE = 50, FIGE = new Uint8Array(NN), ecart = { zone_ouverte_max_m: 0, bande_m: BANDE, bande_max_m: 0, hors_zone_max_m: 0 };
+let R16REF = null;
+if (FIN) { const b = readFileSync(path.join(REF, 'hauteur.r16')); R16REF = new Uint16Array(b.buffer, b.byteOffset, b.length / 2);
+  for (let j = 0; j < NV; j++) { const z = X0 + j * 2; for (let i = 0; i < NV; i++) { const x = X0 + i * 2, o = j * NV + i, dz = sdZone(x, z), href = R16REF[o] * 0.016 - 60;
+    if (dz <= 0) { FIGE[o] = 1; H[o] = href; continue; }
+    const e = Math.abs(H[o] - href);
+    if (dz <= BANDE) { H[o] = lerp(href, H[o], sstep(0, BANDE, dz)); if (e > ecart.bande_max_m) ecart.bande_max_m = e; } else if (e > ecart.hors_zone_max_m) ecart.hors_zone_max_m = e; } }
+  lap(`zone ouverte figée (${FIGE.reduce((a, v) => a + v, 0)} sommets), écart avant raccord : bande ${ecart.bande_max_m.toFixed(1)} m, hors zone ${ecart.hors_zone_max_m.toFixed(1)} m`); }
 
 // ================================================================ 8) sorties
 const SCALE = 0.016, OFFSET = -60;
-{ const r16 = new Uint16Array(NN); let hmin = Infinity, hmax = -Infinity; for (let o = 0; o < NN; o++) { const h = H[o]; r16[o] = clamp(Math.round((h - OFFSET) / SCALE), 0, 65535); if (h < hmin) hmin = h; if (h > hmax) hmax = h; }
+{ const r16 = new Uint16Array(NN); let hmin = Infinity, hmax = -Infinity; for (let o = 0; o < NN; o++) { const h = H[o]; r16[o] = FIGE[o] ? R16REF[o] : clamp(Math.round((h - OFFSET) / SCALE), 0, 65535); if (h < hmin) hmin = h; if (h > hmax) hmax = h; }
   writeFileSync(path.join(OUT, 'hauteur.r16'), Buffer.from(r16.buffer));
+  // contrôle de la zone ouverte sur le fichier écrit (valeurs 16 bits) : écart au relief livré dans la zone, dans la bande, au-delà
+  if (FIN) { let zMax = 0, bMax = 0, n = 0; for (let j = 0; j < NV; j++) { const z = X0 + j * 2; for (let i = 0; i < NV; i++) { const o = j * NV + i, dz = sdZone(X0 + i * 2, z); if (dz > BANDE) continue;
+      const e = Math.abs(r16[o] - R16REF[o]) * SCALE; if (dz <= 0) { n++; if (e > zMax) zMax = e; } else if (e > bMax) bMax = e; } }
+    ecart.zone_ouverte_max_m = +zMax.toFixed(3); ecart.zone_ouverte_sommets = n; ecart.bande_apres_raccord_max_m = +bMax.toFixed(2); ecart.bande_max_m = +ecart.bande_max_m.toFixed(2); ecart.hors_zone_max_m = +ecart.hors_zone_max_m.toFixed(1);
+    lap(`écart au relief livré : zone ouverte ${zMax} m (${n} sommets), bande de ${BANDE} m ≤ ${bMax.toFixed(2)} m`); }
   writeFileSync(path.join(OUT, 'relief_info.json'), JSON.stringify({ version: 'terrain v3', sommets: NV, pas_m: 2, x0_m: X0, composants: 16, sections: 2, quads_par_section: 127, grille_wp: 2,
     echelle_cm: [200, 200, 204.8], centre_cm: [0, 0, 46428.8], codage: 'h_m = v * 0.016 - 60', hmin, hmax, masques: { n: 4096, x0_m: -4096, pas_m: 2 },
-    source: 'unreal/relief/terrain_v3.mjs + plan_v3.mjs (relief neuf, rien de l’ancien)', duree_s: (Date.now() - t0) / 1000 }, null, 1));
+    source: 'unreal/relief/terrain_v3.mjs + plan_v3.mjs (relief neuf, rien de l’ancien)' + (FIN ? ' ; finalisation du 2026-11-30' : ' ; version livrée (--livre)'), duree_s: (Date.now() - t0) / 1000 }, null, 1));
   lap(`hauteur.r16 : ${hmin.toFixed(1)} à ${hmax.toFixed(1)} m`); }
 // pente (degrés)
 const PENTE = new Float32Array(NN);
@@ -451,12 +581,12 @@ for (let j = 0; j < NM; j++) { const z = -4096 + 2 * j; for (let i = 0; i < NM; 
   const ii = i - 16, jj = j - 16; if (ii < 0 || jj < 0 || ii >= NV || jj >= NV) { A[q + 1] = 255; continue; }
   const o = jj * NV + ii, h = H[o], p = PENTE[o], sd = sd2(x, z);
   const dN = z8(ZONE.desertN, x, z), erg = z8(ZONE.erg, x, z);
-  const bordO = lerp(950, 1350, sstep(800, 1600, z)), sx = sstep(bordO, bordO + 380, x), dT = sx * sstep(P.DESERT.nordZ1 - 200, P.DESERT.nordZ1 + 600, z);
-  const pole = sstep(-120, 60, sdPoly(P.COTE_POLE, x, z)), froid = sstep(-1500, -2400, z) * sstep(1300, 1800, x);
+  const DZ = desert(x, z, true), dT = DZ.dT;
+  const pole = sstep(-120, 60, x > 1100 && z < -2500 ? sdPole(x, z) : sdPoly(COTE_POLE, x, z)), froid = DZ.froid;
   const n1 = fbm(x / 160, z / 160, 3);
   let roche = sstep(33, 46, p + 6 * n1) * (1 - erg * 0.7);
   roche = Math.max(roche, dN * sstep(24, 38, p)); // parois des canyons et rebords des mesas
-  let sable = Math.max(erg, dT * clamp(0.35 + 0.8 * fbm(x / 500 + 9, z / 500, 3), 0, 1) * sstep(1500, 2100, z));
+  let sable = Math.max(erg, dT * clamp(0.35 + 0.8 * fbm(x / 500 + 9, z / 500, 3), 0, 1) * sstep(1500, 2100, DZ.zs));
   if (sd < 70 && h < 3.2 && FAL[0] >= 0) sable = Math.max(sable, (1 - sstep(1.8, 3.2, h)) * (1 - z8(FAL, x, z)) * (1 - pole));
   let neige = sstep(580 + 50 * n1, 700 + 50 * n1, h) * (1 - sstep(46, 60, p));
   neige = Math.max(neige, pole * (1 - sstep(38, 55, p)), froid * clamp(0.25 + 0.6 * fbm(x / 300, z / 300, 3), 0, 1) * (1 - sstep(30, 45, p)));
@@ -495,7 +625,7 @@ function apercu(fichier, ax0, az0, taille, M) { const Pp = new Uint8Array(M * M 
 apercu('plan_relief.png', -4096, -4096, 8192, 1024);
 apercu('apercu_zone_ouverte.png', -3900, -1500, 4400, 1100);
 // eau, régions, sentier
-eau.mer = { niveau: 0, cote: P.COTE.map(([x, z]) => ({ x, z })), cote_pole: P.COTE_POLE.map(([x, z]) => ({ x, z })) };
+eau.mer = { niveau: 0, cote: COTE.map(([x, z]) => ({ x, z })), cote_pole: COTE_POLE.map(([x, z]) => ({ x, z })) };
 writeFileSync(path.join(OUT, 'eau_v3.json'), JSON.stringify(eau));
 writeFileSync(path.join(OUT, 'sentier_aurore.json'), JSON.stringify(sentier.map((p) => [+p[0].toFixed(2), +p[1].toFixed(2), +p[2].toFixed(2)])));
 const regions = P.DESTINATIONS.map((d) => { const h = hAt(d.x, d.z); return { id: d.id, nom: d.nom, x: d.x, z: d.z, h: +h.toFixed(2), ue: [d.x * 100, d.z * 100, Math.round(h * 100)] }; });
@@ -524,6 +654,7 @@ for (const r of eau.rivieres) { let monotone = true, minBerge = Infinity; for (l
     const lap2 = Math.abs(H[o - 1] + H[o + 1] - 2 * H[o]); if (lap2 > sautMax && !fal(x, z) && H[o] < 600) { sautMax = lap2; sautO = o; } }
   ctrl.marches = { cases_terre: nTerre, cases_plus_55deg_hors_falaises: n55, part_pct: +((100 * n55) / nTerre).toFixed(3), dont_sous_300m: n55b, courbure_max_m_hors_falaises_sous_600m: +sautMax.toFixed(2), ou: [X0 + (sautO % NV) * 2, X0 + ((sautO / NV) | 0) * 2] }; }
 { let n = 0; for (let j = 0; j < NV; j += 4) for (let i = 0; i < NV; i += 4) { const x = X0 + i * 2, z = X0 + j * 2, o = j * NV + i; if (H[o] < 0 && sd2(x, z) > 300 && !(RIVE[o] < 0) && x > -3100) n++; } ctrl.mer_interieure = n; }
+if (FIN) ctrl.zone_ouverte_figee = ecart;
 ctrl.duree_s = (Date.now() - t0) / 1000;
 writeFileSync(path.join(OUT, 'controles_v3.json'), JSON.stringify(ctrl, null, 1));
 console.log(JSON.stringify(ctrl));

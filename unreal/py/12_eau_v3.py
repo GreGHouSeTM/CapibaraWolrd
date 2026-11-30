@@ -37,7 +37,9 @@ def acteur(cls, label, loc):
     except Exception:
         pass
     return a
-# ---- zone d'eau : couvre toute l'île (8,6 km), texture d'information fine (4 m par texel) pour les rivières étroites
+# ---- zone d'eau : couvre toute l'île (8,8 km), texture d'information fine (4 m par texel) pour les rivières étroites.
+# Essai du 2026-11-30 (finalisation) : zone resserrée sur la zone ouverte + 500 m → coût de l'eau 2,79 → 2,72 ms seulement, mais
+# rivières, lacs et eau turquoise des côtes disparus hors de la zone (Vue_Ile) : écarté, la zone complète est gardée.
 zone = acteur(unreal.WaterZone, 'Zone_Eau', unreal.Vector(0, 0, 0))
 essai(zone, 'zone_extent', unreal.Vector2D(880000, 880000))
 essai(zone, 'render_target_resolution', unreal.IntPoint(2048, 2048))
