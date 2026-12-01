@@ -1009,3 +1009,13 @@ Les captures se font en jeu autonome, en 1920 × 1080 Épique, **sur secteur**, 
    - *Autre choix :* un sac furoshiki pour porter des objets.
 7. **D7. Pas de monnaie au village** : on troque et on rend service. Et la ferme, les rizières, les théiers et le verger sortent de U2 pour venir avec la végétation (U3).
    - *Recommandation : oui pour les deux.* C'est cohérent avec « jamais de ramasser des pièces », et ça garde U2 sur le cœur du village.
+
+## Décisions du client (2026-12-02)
+Le client a validé « ok pour tout » les décisions D1 à D7 du §10, avec les recommandations du producteur :
+- D1 : relief local par calques non destructifs dans la plaine (butte sacrée +18 m, cuvette de l'étang, fosse du yubatake). C'est une exception, limitée au village, à la règle « on ne retouche plus le terrain ».
+- D2 : le belvédère est déplacé au nord-ouest, en (−430, −570).
+- D3 : deux Alphas, U2.1 « Le cœur qui fume », puis U2.2 « Tout le village ».
+- D4 : la quête est jouable dans l'Alpha suivante, U2q.
+- D5 : neige rare, « les premières neiges ».
+- D6 : casting des 8 habitants, tenugui comme première pièce, matières des Squishy.
+- D7 : pas de monnaie (troc et services) ; ferme, rizières, théiers et verger reportés en U3.
