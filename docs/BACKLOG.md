@@ -40,3 +40,7 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/PROCESSUS.md`). Ell
 | Gouttes et coulures sur l'objectif au sortir de l'eau (captures du client du 2026-11-29) | avec les effets du sommet de l'Aurore | post-process Unreal |
 | Saisons : forêt d'automne, neige poudrée sur les berges (captures du client du 2026-11-29) | après U3 | — |
 | Mer d'orage (ciel couvert, crêtes d'écume) | météo, après U3 | — |
+
+## 2026-12-01 — bible visuelle (DA)
+- Mesure automatique de la part de l'image occupée par les couleurs vives (gate G8 de la bible visuelle), vérifiée à l'œil en attendant.
+- Fichiers de zones des plans témoins (`unreal/outils/pastilles/<témoin>.json`) et fichier de cibles, pour que l'outil de pastilles rende « tenu / non tenu » (poste `unreal-monde`).

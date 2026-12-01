@@ -46,3 +46,6 @@ les références `docs/references/prive/nextgen/foret-escalier.webp` (jour) et `
 - Toucher au jeu Three.js, à `main`, pousser, installer un logiciel ou un plugin sans l'accord du producteur.
 - Baisser la qualité pour gagner du temps.
 - Présenter un résultat sans le chiffre qui va avec.
+
+## Principe du détail et bible visuelle
+- **Le principe du détail** (décision du client du 2026-12-01) : chaque élément est pensé jusqu'au bout et a une fonction. Lis `docs/PRINCIPE-DETAIL.md` et remplis sa table « jusqu'au bout » pour chaque élément que tu livres. Le style visuel est fixé par `docs/BIBLE-VISUELLE.md`.

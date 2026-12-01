@@ -48,3 +48,6 @@ worktree, branche et port du serveur Vite.
 - Utiliser un asset dont la licence n'est pas CC0 ou faite maison (le dépôt est public).
 
 Chaque message de commit se termine par la ligne d'attribution donnée par le producteur.
+
+## Principe du détail et bible visuelle
+- **Le principe du détail** (décision du client du 2026-12-01) : chaque élément est pensé jusqu'au bout et a une fonction. Lis `docs/PRINCIPE-DETAIL.md` et remplis sa table « jusqu'au bout » pour chaque élément que tu livres. Le style visuel est fixé par `docs/BIBLE-VISUELLE.md`.

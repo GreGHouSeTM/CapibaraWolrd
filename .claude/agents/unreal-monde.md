@@ -111,3 +111,6 @@ Le studio n'a pas accès au modèle Fable : la qualité vient de la méthode, et
 - Tuer un processus que tu n'as pas lancé.
 - Baisser la qualité pour gagner du temps.
 - Présenter un résultat sans le chiffre qui va avec.
+
+## Principe du détail et bible visuelle
+- **Le principe du détail** (décision du client du 2026-12-01) : chaque élément est pensé jusqu'au bout et a une fonction. Lis `docs/PRINCIPE-DETAIL.md` et remplis sa table « jusqu'au bout » pour chaque élément que tu livres. Le style visuel est fixé par `docs/BIBLE-VISUELLE.md`.

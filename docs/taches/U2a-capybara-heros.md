@@ -63,3 +63,12 @@ Créer le capybara héros du jeu, entre réaliste et cartoon. Il se déplace en 
 - Le système d'inventaire et la récolte en jeu : on livre seulement les emplacements et les pièces de démonstration, l'inventaire viendra avec le gameplay.
 - La conduite de véhicules (seulement l'animation assise ici) et le combat complet.
 - Les PNJ et la faune.
+
+## Table « jusqu'au bout » (docs/PRINCIPE-DETAIL.md)
+| Maillon | Le capybara |
+| --- | --- |
+| Ce que c'est | Un capybara entre réaliste et cartoon, à la fourrure dense, sans équipement au départ |
+| Comportement | Fourrure qui se mouille, sèche, se couvre de neige ou de sable ; il a froid ou chaud selon la région |
+| Réaction au monde | Il se secoue en sortant de l'eau (gouttes), laisse des traces dans le sable, la neige et la boue, et s'abrite de la pluie |
+| Ce qu'on en fait | Bipède (marcher, conduire, se battre, utiliser un outil) ou à quatre pattes (courir, nager) ; l'équipement débloqué change ce qu'il peut faire |
+| Ce que ça ouvre | Passages réservés à la nage ou aux quatre pattes ; un équipement débloque des régions (manteau pour le Pôle, lunettes contre la tempête de sable) |
