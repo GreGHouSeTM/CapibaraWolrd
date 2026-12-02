@@ -1,7 +1,9 @@
 # Bible de Capyville : village thermal de montagne
 
+> **Mise à jour du 2026-12-02 (ère Unreal).** L'ambiance, le lore, l'architecture et les habitants restent valables. **Le plan coté et `src/world/zones.ts` sont remplacés** par le plan 2D organique `docs/u2/plan-2d/` (à valider par le client) et par la fiche `docs/taches/U2-capyville.md`. La cible visuelle est `docs/BIBLE-VISUELLE.md`, et non plus `QUALITE-CAPYVILLE.md`, qui est archivé.
+
 Document de référence du lead open world et level design. Il s'impose à toutes les spécialités de `docs/EQUIPE.md`.
-La cible visuelle est donnée par `docs/references/ref-1.webp` à `ref-7.webp` ; la grille de validation par `docs/QUALITE-CAPYVILLE.md`.
+La cible visuelle est donnée par `docs/references/ref-1.webp` à `ref-7.webp` ; la grille de validation par `docs/archives/three-js/QUALITE-CAPYVILLE.md`.
 
 **Source de vérité chiffrée : `src/world/zones.ts`.** Toutes les coordonnées de ce document en viennent. Si un chiffre diffère
 entre ce texte et `zones.ts`, c'est `zones.ts` qui fait foi. On ne recopie pas de coordonnées en dur dans le code : on importe

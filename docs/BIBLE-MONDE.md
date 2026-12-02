@@ -1,5 +1,7 @@
 # Bible du monde : l'Île aux Sept Sources (8 × 8 km)
 
+> **Mise à jour du 2026-12-02 (ère Unreal).** Le lore, les régions et l'esprit de ce document restent valables. **La géographie chiffrée (positions, altitudes, tracés) est remplacée par le Terrain v3** (`docs/u1/plan-terrain-v3.webp`, `docs/u1/COMPTE-RENDU-terrain-v3.md`) : Aurore à 960 m dans une chaîne de 5 sommets, Pôle au nord-est sur une île, désert au sud de New York. Les références à `src/` concernent l'ancien jeu Three.js.
+
 Document de référence du Lead open world et level design pour la phase 1 de la feuille de route (`docs/PASSATION.md` §6).
 Il s'impose à toutes les spécialités de `docs/EQUIPE.md` pour tout ce qui se trouve **hors de la vallée de Capyville**
 (Capyville reste décrite par `docs/BIBLE-CAPYVILLE.md` et `src/world/zones.ts`, qui ne changent pas).

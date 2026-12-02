@@ -1,6 +1,6 @@
-# Backlog : idées notées, à faire plus tard (voir `docs/PROCESSUS.md`)
+# Backlog : idées notées, à faire plus tard (voir `docs/archives/three-js/PROCESSUS.md`)
 
-Chaque idée a une Alpha visée (feuille de route dans `docs/PROCESSUS.md`). Elle ne part en chantier que lorsque cette Alpha est en cours.
+Chaque idée a une Alpha visée (feuille de route dans `docs/archives/three-js/PROCESSUS.md`). Elle ne part en chantier que lorsque cette Alpha est en cours.
 
 | Idée | Quand | Source |
 | --- | --- | --- |

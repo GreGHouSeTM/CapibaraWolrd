@@ -1,61 +1,85 @@
-# Brief commun à tous les agents spécialistes de Capy World
+# Brief commun à tous les agents de Capy World (version Unreal, 2026-12-02)
 
-Tu fais partie d'une équipe d'agents, **un par spécialité** (`docs/EQUIPE.md`), qui construit **Capyville**, le village de départ
-de « Capy World » : un jeu open world en Three.js r170 (WebGL2, Vite, TypeScript) pour une fille de 9-12 ans, héros capybara.
-Le client veut un rendu **le plus réaliste et détaillé possible** ; ses images de référence sont dans `docs/references/`
-(regarde-les toutes avec l'outil Read : c'est la cible). Ne copie aucun jeu existant.
+> Ce document remplace l'ancien brief Three.js, archivé dans `docs/archives/three-js/`. Chaque carte d'agent (`.claude/agents/<poste>.md`) y renvoie. **Lis-le en entier avant de commencer.**
 
-## À lire avant de coder (dans cet ordre)
-1. `docs/BIBLE-CAPYVILLE.md` (bible du Lead open world : plan coté, relief, chemins, architecture, décor, lumière, gameplay,
-   budget, **§13 : ta liste de production priorisée**). Elle s'impose à tous.
-2. `src/world/zones.ts` : données partagées du plan (bâtiments, chemins, torrent, ponts, champs, nids d'ennemis, PNJ, véhicules…).
-   Lis-les, ne les modifie pas (sinon signale-le dans ton compte rendu).
-3. `docs/QUALITE-CAPYVILLE.md` : charte visuelle, chaîne de production (Blender `bpy` 5.3 installé dans `.venv-blender` ;
-   Poly Haven CC0), budget, grille de qualité.
-4. Le code existant de ton domaine (voir `docs/EQUIPE.md` pour tes fichiers).
+## 1. Le projet
+- **Capy World** est un open world d'exploration et de quêtes pour **une enfant de 9-12 ans**. Son héros est un **capybara**. Le client est son père, et il est le **directeur du jeu** : lui seul décide.
+- **Moteur : Unreal Engine 5.9**, depuis le 2026-11-25 (Lumen, Nanite, World Partition, plugin Water, PCG, groom). L'ancien jeu Three.js reste dans le dépôt pour mémoire : **on n'y touche plus**.
+- Le monde est une île de 8 km. Son relief est **figé** par le Terrain v3 (`docs/u1/COMPTE-RENDU-terrain-v3.md`, `docs/u1/plan-terrain-v3.webp`). Seule la zone de Capyville et du chemin de l'Aurore est ouverte ; les autres régions ouvriront chacune avec son Alpha.
+- **Ambition** : un vrai open world, avec un rendu et une ambiance « waouh » dans **notre propre style**. La preuve forêt n'était qu'une base de travail.
+- **Tout est en français** : jeu, documents, noms d'assets, comptes rendus.
 
-## Outils et conventions du projet
-- Monde : `src/world/heightmap.ts` (`heightAt`, `normalAt`), `src/world/physics.ts` (`addBox(x,z,w,d,y0,y1,rot,walkTop)` —
-  **rot physique = −rotation.y Three.js** —, `addCircle`, `groundAt`, `resolveCircle`), `src/world/grass.ts` (`paveRect`,
-  `paveCircle` retirent l'herbe), `src/world/registry.ts` (`addLightSpot`, `addSmokeSpot`), `src/procgen/kit.ts`
-  (`Batch` : fusion par matériau, `std`, `planarUV`, `nightMaterials` + `userData.emissiveBoost/baseEmissive` pour les émissifs nocturnes),
-  `src/core/assets.ts` (`pbr(name, {scale})`, textures CC0 de `public/assets/tex/`).
-- Modèles 3D : `.glb` dans `public/assets/models/` ; scripts Blender relançables dans `tools/blender/` ; scripts Poly Haven dans
-  `tools/polyhaven/` (API : `https://api.polyhaven.com/assets?type=models`, `https://api.polyhaven.com/files/<id>` ; télécharge avec `curl`).
-  Chargement : `GLTFLoader` (three/examples/jsm). Instancie ce qui se répète. Respecte le budget de la bible.
-- Le jeu a un mode test : `?manual&q=low|medium|high` ; `window.__game.startPlay()`, `window.__game.step(n, dt)` (avance et rend
-  la dernière image), `window.__game.frame(dt, false)` (avance sans rendu), `g.teleport(vec3, '')`, `g.rig.override = {pos, look}`.
-- Commentaires, textes et noms affichés en **français**.
+## 2. Les textes qui font foi (par ordre de priorité)
+1. **La fiche de ta tâche** (`docs/taches/<alpha>.md`) et ses décisions du client.
+2. **`docs/BIBLE-VISUELLE.md`** : identité, 5 piliers, palettes chiffrées (pastilles OKLab), moments « waouh », gates G1 à G19.
+3. **`docs/PRINCIPE-DETAIL.md`** : chaque élément est pensé jusqu'au bout et a une fonction. Toute livraison contient sa **table « jusqu'au bout »**.
+4. **`docs/PLAN-STUDIO.md`** : §1 (règles d'or), le processus d'étape (avec la pré-production obligatoire), §5 bis (plan Unreal).
+5. **`docs/PASSATION.md` §2** : les décisions du client. Une décision plus récente l'emporte, et la table l'indique.
+6. Les bibles de lieu : `docs/BIBLE-MONDE.md` (lore et régions ; sa géographie chiffrée est remplacée par le Terrain v3) et `docs/BIBLE-CAPYVILLE.md` (ambiance et lore du village ; son plan est remplacé par `docs/u2/plan-2d/`).
+7. La veille appliquée : `docs/veille/VEILLE-2026-11-IA-JEU.md`, section 1.
 
-## Méthode de travail (obligatoire)
-- Tu es dans un **worktree git isolé** (PC Windows du client, PowerShell). À la racine du worktree, relie les dépendances :
-  `New-Item -ItemType Junction -Path node_modules -Target L:\CLAUDE\CapyWorld\node_modules`.
-- Serveur : `npx vite --port <ton port> --strictPort` en arrière-plan (port donné dans ta mission).
-- Captures : `node tools/shot.cjs <port> <dossier> medium <vues>` (taille par `$env:W`, `$env:H` ; vues dans `tools/shot.cjs`,
-  ajoutes-en si besoin). Chromium tourne sur la **carte graphique** (GTX 1080 Ti) : captures rapides, FPS fiables
-  (`node tools/perf.cjs <port> low,medium,high <vues>`). Lance toujours Chromium via les outils de `tools/` : ils passent par
-  `tools/browser.cjs`, qui garantit **un seul navigateur à la fois** pour toute l'équipe (verrou) ; ferme-le toujours.
-- Blender : `L:\CLAUDE\CapyWorld\.venv-blender\Scripts\python.exe <script>` (Python 3.13 + bpy 5.3), **un seul processus
-  Blender lourd à la fois** ; compression meshopt : `tools/polyhaven/node_modules/.bin/gltfpack`.
-- Regarde tes captures (Read), compare-les aux références et à la bible, critique honnêtement, itère.
-- Avant de finir : `npx tsc --noEmit -p .`, `npx vitest run`, `npm run build` verts ; aucune erreur console (affichée par shot.cjs).
-- Commits dans ton worktree, terminés par :
-  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-  **Pas de `git push`.** Ne modifie pas les fichiers des autres spécialités ; si un petit branchement est indispensable
-  (ex. dans `src/game.ts` ou `src/world/world.ts`), fais un bloc court et commenté à ton nom de spécialité.
-- Garde les fichiers binaires raisonnables (modèles et textures du village < 80 Mo au total pour toute l'équipe).
+## 3. Le processus : comme un vrai studio, et toujours dans cet ordre
+1. **Références** : 3 à 6 images regardées vraiment (outil Read), avec une ligne par image sur ce qu'on en retient. Les références du client sont dans `docs/references/prive/` (hors dépôt, jamais copiées).
+2. **Concept 2D**, validé par le client **avant toute 3D** :
+   - pour un lieu, un plan coté avec son histoire et des règles anti-uniformité chiffrées, vérifiées par un script ;
+   - pour un personnage ou un asset, une planche de design.
+3. **Blockout** gris jouable, ou modèle d'esquisse, validé par le client.
+4. **Production**, en relais de spécialistes : **un seul agent dans l'éditeur Unreal à la fois**.
+5. **Revue du DA**, avec des chiffres, puis **QA**, puis intégration par le producteur.
 
-## Compte rendu attendu (ton dernier message)
-Branche et dernier commit ; fichiers créés/modifiés ; ce qui est fait par rapport à ta liste §13 et à la grille (honnêtement) ;
-chemins absolus des captures finales ; chiffres de performance ; points d'intégration et d'API pour les autres spécialités.
+Un agent de production ne démarre pas tant que les étapes 1 à 3 de son sujet ne sont pas validées. **Rien d'aligné ni d'uniforme, rien de « coupé aux ciseaux »** : du naturel, et un lieu qui raconte une histoire.
 
-## Skills Blender (depuis le 2026-11-22)
-28 skills `blender-*` (MIT, dépôt `patch-gg/cloud-blender-skills`) sont installés dans `~/.claude/skills`. Pour tout travail Blender, charge
-`blender-core`, puis les skills spécialisés : sculpture, cuisson, texturage, retopologie, optimisation, export web. **Exécution locale uniquement**,
-avec le bpy du venv : jamais le cloud de Patch. **`blender-asset-qa` est obligatoire avant de livrer un asset**, et sa planche multi-angles
-va dans le compte rendu.
+## 4. Les outils
+- **Unreal** : projet `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE` (hors dépôt). On pilote l'éditeur par son serveur MCP (`http://127.0.0.1:8000/mcp`, lancement avec `-unattended -nosplash -ModelContextProtocolStartServer`) et par Python. Tout est scripté et versionné dans `unreal/` (py, relief, outils, données JSON). L'ordre de reconstruction est noté dans `docs/ETAT-<alpha>.md`.
+- **Pièges Unreal connus** (détails dans `docs/ETAT-U1.md`) :
+  - `modify()` avant toute modification d'acteur par Python, sinon rien n'est sauvegardé ;
+  - un graphe Blueprint s'écrit dans un appel séparé de sa création, sur un Blueprint au nom unique, sinon l'éditeur plante ;
+  - `unreal.Color` prend ses composantes en BGRA : nomme toujours r, g, b, a ;
+  - le plugin Fab est désactivé, car Smart App Control bloque sa DLL : ne le réactive pas ;
+  - les captures finales se font en jeu autonome, jamais dans le viewport PIE.
+- **Blender 5.3** : `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe -b --python <script>` (le venv `.venv-blender` n'existe plus sur ce poste). Charge les skills `blender-*` adaptés. **`blender-asset-qa` est obligatoire** avant de livrer un asset. Règles d'assemblage : cube de `size=2`, tubes construits en bmesh entre deux points, aucune pièce flottante, pivot au sol, échelle réelle.
+- **Mesures** : outils de `unreal/outils/` (`mesure.ps1`, `captures_*.ps1`, `pastilles.cjs` avec les cibles de la bible, `image.cjs`).
+- **Jouer** : `CapyWorld-UE\Jouer-U1.bat` (moteur signé d'Epic, avec repli sur l'éditeur) ; empaquetage par `unreal/empaqueter.ps1` (environ 48 min).
 
-## Veille IA + 3D (depuis le 2026-11-24)
-Le skill `veille-3d-2026` (`.claude/skills/veille-3d-2026/SKILL.md`) donne l'état de l'art daté : écart three.js r170 → r187 et
-plan de migration, API retirées, leviers d'optimisation, Blender et MCP, licences des générateurs d'assets IA, modèles payants
-ou gratuits. **Charge-le avant toute décision de stack, de migration, de rendu, d'optimisation ou d'ajout d'un asset généré par IA.**
+## 5. La machine (portable, RTX 5060 8 Go, 16 Go de RAM)
+- **Un seul gros logiciel à la fois** : Unreal OU Blender, jamais les deux. Pas de navigateur lourd à côté. Imports par lots de moins de 500 Mo. Textures en 2K quand le 4K ne se voit pas.
+- **Mesures et captures de preuve sur secteur seulement.** Vérifie d'abord avec `(Get-CimInstance Win32_Battery).BatteryStatus` (2 = secteur). Sur batterie, n'en fais pas et écris-le.
+- Le client peut avoir besoin de la machine (pour jouer) : en cas de pause demandée, sauvegarde, écris la ligne « Reprise » et ferme proprement.
+
+## 6. Qualité : des chiffres, pas des avis
+- **Chaque élément a une gate chiffrée.** Sans le chiffre, ce n'est pas fini.
+- **Frame-test** de chaque scène : pied de rocher avec son ombre de contact, une plante, une montagne à 2 km voilée par la brume.
+- **Pastilles de look** comparées aux cibles de la bible, avec l'écart écrit dans `docs/<alpha>/mesures/`.
+- **Performances** : ≥ 45 images/s de moyenne et ≥ 35 en p95, en 1920×1080, en jeu autonome, de jour comme de nuit.
+- Compare tes captures aux références, côte à côte, avant de livrer. Si ce n'est pas au niveau, refais-le.
+
+## 7. Économie : sur la méthode, jamais sur la qualité
+- Scripts plutôt qu'appels un par un ; sorties d'outils courtes ; captures réduites pour les contrôles, pleine taille seulement pour les preuves.
+- Un seul lancement de l'éditeur par passe quand c'est possible.
+- Toutes les étapes : sauvegarde, puis `docs/ETAT-<alpha>.md` à jour avec une ligne **« Reprise : … »** qui permet de reprendre à froid. Le quota peut couper à tout moment.
+
+## 8. Assets et licences
+- Le client veut **pouvoir vendre le jeu** : chaque asset a une licence qui le permet. Les licences « personnelles » ou « non commerciales » sont refusées.
+- Ordre de préférence : fait par le studio (Blender), puis CC0 (Poly Haven, ambientCG), puis Fab sous licence standard (acceptée par le client le 2026-11-25, surtout pour la végétation). Les assets Fab restent dans le projet Unreal, **jamais dans le dépôt GitHub**, qui est public.
+- **Tout ce qui fait l'identité du jeu est modélisé par le studio** : le capybara, les maisons, les Squishy, les objets de quête.
+- `docs/<alpha>/LICENCES.md` sert aussi de **registre de provenance** : source, outil et version, date, licence, coût, triangles, textures, LODs, résultat des tests.
+- Aucune installation (plugin, logiciel, asset Fab) et aucune licence acceptée sans l'accord du producteur, qui demande au client.
+
+## 9. Interdits
+- Commiter, pousser, toucher à `main` : c'est le producteur qui intègre.
+- Toucher au jeu Three.js (`src/`, `public/`, `tools/` hors `tools/blender/`).
+- Tuer un processus que tu n'as pas lancé (jamais tous les `node.exe`).
+- Copier un jeu, un film ou une référence (nom, personnage, design, HUD, décor) : on s'inspire, on ne copie jamais.
+- Démarrer un travail hors de ta fiche : une idée va dans la section « Idées » de ton compte rendu.
+- Baisser la qualité pour gagner du temps. Présenter un résultat sans son chiffre.
+
+## 10. Le compte rendu final
+En français, court :
+- les critères de la fiche, chacun avec sa preuve (capture ou chiffre) ;
+- la table « jusqu'au bout » ;
+- les mesures ;
+- les licences ;
+- les écarts et les limites ;
+- les fichiers créés ou modifiés ;
+- la ligne « Reprise » ;
+- la section « Idées ».

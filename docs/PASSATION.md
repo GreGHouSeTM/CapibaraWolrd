@@ -1,5 +1,7 @@
 # Passation du projet Capy World (à lire en premier par toute nouvelle session)
 
+> **Mise à jour du 2026-12-02.** Le jeu est sous **Unreal 5.9** depuis le 2026-11-25. Les §1, §4, §5, §6 et §7 décrivent l'époque Three.js et sont gardés pour mémoire. **Le §2 fait foi**, mais la table « Décisions depuis le passage à Unreal », placée juste après, l'emporte sur les lignes marquées « remplacé ». Règles communes des agents : `docs/BRIEF-AGENTS.md`.
+
 Ce document transmet tout le contexte de la première session (cloud, novembre 2026) à une nouvelle session,
 par exemple une session locale sur le PC du client avec sa carte graphique. Le reste de la documentation est dans `docs/`.
 
@@ -17,27 +19,41 @@ par exemple une session locale sur le PC du client avec sa carte graphique. Le r
 ## 2. Décisions validées par le client (ne pas les remettre en cause)
 | Sujet | Décision |
 | --- | --- |
-| Technique | Three.js r170 + Vite + TypeScript, jouable dans le navigateur, rien à installer pour jouer |
+| Technique | ~~Three.js r170 + Vite + TypeScript~~ **remplacé le 2026-11-25 : Unreal Engine 5.9**, exécutable Windows |
 | Capyville | **Village thermal japonais de montagne (onsen)** — références `docs/references/ref-1` à `ref-8` |
 | Assets | **Blender par scripts** (module Python `bpy`) + **modèles photoscannés CC0 Poly Haven** |
 | Équipe | **Un agent par spécialité**, coordonnés par un chef de projet, avec un **Lead open world & level design** (voir `docs/EQUIPE.md`) |
 | Capybara | **Debout** pour marcher et à l'arrêt, **à quatre pattes** pour sprinter et nager, transitions animées fluides (annexe de la bible) |
 | Monde | **8 × 8 km**, terres sauvages en **procédural dirigé** (érosion, rivières simulées, végétation écologique, points d'intérêt), aucun mur invisible (annexe de la bible) |
 | Méthode | Boucle d'amélioration : intégrer → vérifier → captures → critique contre la grille → pousser sur `main` sans régression |
-| Niveau visuel (2026-11-19) | **On reste sur Three.js** (navigateur) mais on vise un **niveau de détail PS5** : assets, modélisation et rendu à élever ; méthode par tranche verticale, voir `docs/TRANCHE-HD.md` |
-| Style du capybara (2026-11-19) | **Mascotte au pelage réaliste** : proportions et posture debout d'une mascotte (gros ventre, pattes courtes, grand nez), **pelage réaliste** de vrai capybara (mèches, sous-poil, niveau PS5), visage expressif (yeux, sourcils, moustaches), accessoires de personnalisation (casquettes, fleurs…) ; à quatre pattes (sprint, nage), silhouette de vrai capybara. Modèle original (idées du client en local dans `docs/references/prive/capybara/`, non publiées) |
+| Niveau visuel (2026-11-19) | **Remplacé** (Unreal, puis bible visuelle du 2026-12-01). Ancien texte : on reste sur Three.js (navigateur) mais on vise un **niveau de détail PS5** : assets, modélisation et rendu à élever ; méthode par tranche verticale, voir `docs/TRANCHE-HD.md` |
+| Style du capybara (2026-11-19) | **Remplacé le 2026-12-02 par le choix du « main character »** (voir plus bas). Ancien texte : mascotte au pelage réaliste : proportions et posture debout d'une mascotte (gros ventre, pattes courtes, grand nez), **pelage réaliste** de vrai capybara (mèches, sous-poil, niveau PS5), visage expressif (yeux, sourcils, moustaches), accessoires de personnalisation (casquettes, fleurs…) ; à quatre pattes (sprint, nage), silhouette de vrai capybara. Modèle original (idées du client en local dans `docs/references/prive/capybara/`, non publiées) |
 | Récompenses (2026-11-19) | Les **accessoires et tenues du capybara** (vêtements complets : sweat, pantalon, baskets…, phase 2-3) et les **véhicules** se **débloquent en faisant des quêtes** (en plus des Squishy dumplings) |
 | Monde (2026-11-19) | **Bible du monde validée en bloc** (`docs/BIBLE-MONDE.md`, données `src/world/world-map.ts`, carte `docs/plan-monde.png`) : île-continent « Île aux Sept Sources » de 8 × 8 km entourée de mers et de 5 îles (limite douce en mer) ; villes en **quartiers emblématiques** denses (~430-560 m) ; **climat fixe par pays** (option hiver plus tard) ; **ordre des régions conservé** (Pôle au sud-ouest) ; **voyage rapide** seulement vers les Pierres-Vapeur réveillées à pied ; lore des Six Voyageurs, Veines Tièdes et Pierres-Vapeur |
-| Moteur (2026-11-20) | Le client juge la DA encore « Switch » et veut du « next gen » (références UE5 hors dépôt, `docs/references/prive/nextgen/`). Décision : **preuve en Three.js d'abord** : mini-zone forêt jouable (`?demo=foret&q=max`, niveau de qualité `max`), comparée aux références ; passage éventuel à Unreal 5 décidé sur cette preuve. |
-| Montagne (2026-11-22) | Dossier `docs/MONTAGNE-AURORE.md` (branche `wip/montagne`) : **Pic de l'Aurore porté à 1 250 m**, sommet déplacé en (-2600, 520), voie normale de ~4 km en lacets (~20-30 min) ; **Pierre-Vapeur au sommet** réveillée à pied ; **chutes douces** (roulade, demi-cœurs, jamais K.O., retour au point sûr si grande chute) ; **escalade seulement sur les barres rocheuses marquées**. Froid : **pas de bergère** ; un objet **« manteau d'hiver »** protège du froid ; **aucun dégât lié au froid hors du mode survie** (sensation seulement : jauge, givre, souffle). |
+| Moteur (2026-11-20) | **Remplacé : Unreal choisi le 2026-11-25.** Ancien texte : le client juge la DA encore « Switch » et veut du « next gen » (références UE5 hors dépôt, `docs/references/prive/nextgen/`). Décision : **preuve en Three.js d'abord** : mini-zone forêt jouable (`?demo=foret&q=max`, niveau de qualité `max`), comparée aux références ; passage éventuel à Unreal 5 décidé sur cette preuve. |
+| Montagne (2026-11-22) | Dossier `docs/MONTAGNE-AURORE.md` : **l'altitude et la position sont remplacées par le Terrain v3** (Aurore à 960 m, chaîne de 5 sommets). Le reste est toujours valable, voie normale de ~4 km en lacets (~20-30 min) ; **Pierre-Vapeur au sommet** réveillée à pied ; **chutes douces** (roulade, demi-cœurs, jamais K.O., retour au point sûr si grande chute) ; **escalade seulement sur les barres rocheuses marquées**. Froid : **pas de bergère** ; un objet **« manteau d'hiver »** protège du froid ; **aucun dégât lié au froid hors du mode survie** (sensation seulement : jauge, givre, souffle). |
 | Mini-carte | Réduite (110-150 px), demandée par le client |
 | Zones du monde 8 km (2026-11-18) | **Village alpin** (ref-9 à ref-11) = porte d'entrée de la zone Pôle Nord / arctique (puis pinèdes enneigées ref-12, aurores ref-15) ; **jungle** (ref-14, ref-16 à ref-18) = dans la zone Asie (autour de la région Japon) |
 | 2 joueurs | Plus tard (code déjà prévu pour plusieurs joueurs / caméras) |
 
+### Décisions depuis le passage à Unreal (elles l'emportent sur la table ci-dessus)
+| Date | Sujet | Décision |
+| --- | --- | --- |
+| 2026-11-25 | Moteur | **Unreal Engine 5.9.** On avance par petites Alphas jouables (U1, U2…), en exécutable Windows. |
+| 2026-11-26 | Terrain | **Une seule passe de terrain** (Terrain v3), puis on n'y retouche plus, sauf pour un bug bloquant. |
+| 2026-11-29 | Périmètre | Toute l'île est générée et figée. **Seule la zone de Capyville et du chemin de l'Aurore est ouverte**, fermée par des barrières douces qui laissent voir l'horizon. Chaque région ouvrira avec son Alpha, sans retoucher le relief. |
+| 2026-11-29 | Géographie | **Le Terrain v3 fait foi** (`docs/u1/plan-terrain-v3.webp`) : chaîne de 5 sommets (Aurore à 960 m), Seine, Tamise et Hudson, Pôle au nord-est sur une île, désert au sud de New York, pyramides. |
+| 2026-11-30 | Héros | Capybara **entre réaliste et cartoon**, bipède (marcher, conduire, se battre) et à quatre pattes (courir, nager), fourrure réactive (mouillé, neige, sable), **aucun équipement au départ** : tout se débloque en jeu. |
+| 2026-12-01 | Style | **Notre propre style, en visant le « waouh »** : `docs/BIBLE-VISUELLE.md`. La preuve forêt n'était qu'une base. |
+| 2026-12-01 | Principe | **Chaque élément est pensé jusqu'au bout et a une fonction** : `docs/PRINCIPE-DETAIL.md`. C'est la particularité du jeu. |
+| 2026-12-02 | Héros | **Le « main character »** des planches du client : un vrai capybara adouci (environ 3,2 têtes), debout bien droit, museau long, yeux calmes. Les variantes « peluche » sont pour les bébés et enfants PNJ. |
+| 2026-12-02 | Capyville | Décisions D1 à D7 de `docs/taches/U2-capyville.md` : relief local par calques, belvédère au nord-ouest, U2.1 puis U2.2, quête en U2q, neige rare, 8 habitants, pas de monnaie. Le village doit être **naturel, avec une histoire, jamais aligné ni « coupé aux ciseaux »**. Le plan 2D est validé avant le blockout. |
+| 2026-12-02 | Processus | **Comme un vrai studio : références, puis concept 2D validé, puis blockout validé, puis production**, pour tout lieu, personnage ou asset (`docs/PLAN-STUDIO.md`, processus d'étape). |
+| 2026-12-02 | Assets | Un **générateur paramétrique** (graine, type, âge, usure) pour varier les maisons, puis les PNJ ; une planche de variantes est validée avant la production en série. |
+
 ## 3. Documents de référence
 - `docs/BIBLE-CAPYVILLE.md` : bible du Lead (plan coté, relief, chemins, architecture, décor, lumière, gameplay, budget, **§13 liste de production par spécialité**, annexes postures et monde 8 km).
-- `docs/QUALITE-CAPYVILLE.md` : direction artistique, charte, chaîne de production, principes, **grille de qualité** et **journal des passages**.
-- `docs/EQUIPE.md` : spécialités et fichiers dont chacune est propriétaire. `docs/BRIEF-AGENTS.md` : règles communes à donner à chaque agent.
+- `docs/BIBLE-VISUELLE.md` : la direction artistique actuelle. `docs/EQUIPE.md` : les postes (version Unreal). `docs/BRIEF-AGENTS.md` : les règles communes à tous les agents (version Unreal). Les anciennes versions Three.js, dont `QUALITE-CAPYVILLE.md`, sont dans `docs/archives/three-js/`.
 - `src/world/zones.ts` : toutes les données du plan de Capyville (bâtiments, chemins, torrent, ponts, PNJ, nids d'ennemis…).
 
 ## 4. État à la passation (ce qui est sur `main`)

@@ -1,7 +1,7 @@
 # Plan de studio de Capy World : organisation, postes, étapes (obligatoire)
 
 > **Décision du client du 2026-11-24.** Ce document est le cadre de travail de toute session qui développe Capy World.
-> Il remplace la feuille de route de `docs/PROCESSUS.md`, dont la règle « une Alpha par session » reste en vigueur.
+> Il remplace la feuille de route de `docs/archives/three-js/PROCESSUS.md`, dont la règle « une Alpha par session » reste en vigueur.
 > **Il se suit étape par étape.** On ne saute pas d'étape, on n'en ajoute pas et on ne démarre aucun chantier hors étape,
 > sauf si le client le demande explicitement avec le mot « urgent ». Écrit par la session cloud à la demande du client.
 
@@ -178,8 +178,9 @@ Chaque étape du §5 se déroule **toujours** dans cet ordre :
 
 ## 5 bis. Plan Unreal (décision du client du 2026-11-25 ; remplace les étapes 1 à 7 du §5)
 Le jeu passe sous Unreal Engine 5.9. On avance par petites Alphas, chacune jouable par le client sous la forme d'un exécutable.
-- **U1 « Le monde »** : toute l'île de 8 km en version grossière, avec la nuit lisible et au moins 45 images/s. Fiche : `docs/taches/U1-le-monde.md`.
-- **U2 « Capyville »** : le village au propre (maisons, rues, lumière, habitants), au niveau de la preuve forêt.
+- **U1 « Le monde »** (terminée le 2026-12-02) : Terrain v3 de toute l'île, zone Capyville–Aurore ouverte, nuit avec la touche N, jeu empaqueté. Fiches : `docs/taches/U1-le-monde.md` et `U1-terrain-v3.md`.
+- **U2a « Le héros »** : le capybara choisi par le client, avec sa fourrure, son rig, ses deux postures et son équipement modulaire. Fiche : `docs/taches/U2a-capybara-heros.md`.
+- **U2 « Capyville »** (fiche `docs/taches/U2-capyville.md`) : U2.1 « Le cœur qui fume », puis U2.2 « Tout le village », puis U2q, la quête d'ouverture jouable. Le style vient de la bible visuelle : on vise plus haut que la preuve forêt.
 - **U3 « La forêt »** : la forêt de la preuve intégrée au monde et terminée (couleurs, sous-bois, nuit). On utilise les Megaplants de Fab, licence acceptée par le client.
 - **U4 et suivantes** : l'Aurore, puis le gameplay (quêtes, Squishy à collectionner), une région ou un système par Alpha.
 
@@ -193,6 +194,14 @@ Règles propres à Unreal :
   - les Megaplants de Fab pour la végétation ;
   - tout ce qui fait l'identité du jeu est modélisé par le studio dans Blender : capybara, maisons, Squishy, objets de quête.
   - Chaque licence est notée et doit permettre de vendre le jeu (souhait du client).
+
+Pour l'ère Unreal, le processus d'étape (plus haut) s'applique avec ces adaptations :
+- les agents ne travaillent pas dans un worktree, mais en relais dans le projet `CapyWorld-UE`, **un seul dans l'éditeur à la fois** ;
+- l'intégration, c'est le producteur qui vérifie les preuves et commite les scripts et les documents ;
+- les tests sont le jeu autonome, le parcours automatique et les mesures sur secteur, à la place de tsc, vitest et build ;
+- une publication, c'est un exécutable ou `Jouer-*.bat` à jour, avec son compte rendu.
+
+Règles communes des agents : `docs/BRIEF-AGENTS.md`. Postes : `docs/EQUIPE.md`.
 
 Les étapes 1 à 7 ci-dessous (Three.js) sont gardées pour mémoire ; on n'y travaille plus.
 
@@ -397,12 +406,13 @@ Pour chaque idée, une ligne dans `docs/BACKLOG.md` :
 | Étape | Alpha | Statut | Début | Fin | Critères remplis | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Mise en place du studio | **terminée** | 2026-11-24 | 2026-11-25 | 6 / 6 | faits : 20 fiches d'agents (.claude/agents, suivies dans git), BUGS.md, docs/taches/MODELE.md, verrou et Playwright, décision r187. RTX 5060 réglée par le client (BUG-01 fermé). Mesures de référence 0.1 sur la RTX 5060 publiées dans VERSIONS.md (rendu NVIDIA vérifié, captures OK) : budgets d'appels de dessin, de triangles et de téléchargement dépassés, FPS au sol à la limite (BUG-09 ouvert) |
-| 1 | 0.2 Village vivant | à faire | | | | |
-| 2 | 0.3 Aurore : blockout | à faire | | | | |
-| 3 | 0.4 Aurore : sol, roche, neige | à faire | | | | |
-| 4 | 0.5 Le manteau d'hiver | à faire | | | | |
-| 5 | 0.6a/b Aurore vivante | à faire | | | | |
-| 6 | 0.7 Tranche verticale | à faire | | | | |
+| 1-6 | Alphas Three.js 0.2 à 0.7 | **abandonnées** (passage à Unreal le 2026-11-25) | | | | |
+| U1 | Le monde | **terminée** | 2026-11-25 | 2026-12-02 | 6 / 8 | Terrain v3, zone ouverte, nuit (N), nom de région, exécutable ; 66/59 FPS à Capyville. Restent : note DA de la nuit, eau à 2,64 ms (cible 2 ms). Le critère « relief fidèle au Three.js » est caduc. |
+| U2a | Le héros | **en cours** | 2026-12-02 | | 1 / 9 | design choisi par le client (« main character ») ; prochaine étape : le modèle abouti |
+| U2.1 | Capyville : le cœur qui fume | **en pré-production** | 2026-12-01 | | | fiche et décisions D1-D7 validées ; blockout v1 arrêté (trop aligné) ; plan 2D organique en cours, à valider par le client |
+| U2.2 | Capyville : tout le village | à faire | | | | |
+| U2q | Quête d'ouverture « Le bain qui ne fume plus » | à faire | | | | |
+| U3 | La forêt | à faire | | | | |
 
 **Journal des écarts au plan** (urgences du client, reports) :
 | Date | Écart | Décidé par | Ce qui a été repoussé |
@@ -413,6 +423,9 @@ Pour chaque idée, une ligne dans `docs/BACKLOG.md` :
 | 2026-11-25 | **Preuve Unreal 5** (`docs/taches/preuve-unreal.md`) : la forêt au maximum du photoréalisme, comparée à la démo Three.js, pour trancher le moteur avant de produire davantage en Three.js. | client | l'étape 1 (Alpha 0.2) est décalée d'une session |
 | 2026-11-25 | Preuve Unreal 5 livrée : forêt UE 5.9 en ≈ 2 h par l'agent `unreal-preuve`, mesures des deux moteurs le même jour, revue du DA (Unreal 3,1/5 de jour contre 2,2 pour Three.js). Synthèse et recommandation dans `docs/preuve-unreal/SYNTHESE.md`. **En attente de la décision du client sur le moteur.** | producteur | l'étape 1 attend la décision |
 | 2026-11-25 | **Décision du client : le jeu passe sous Unreal Engine 5.** Il veut avancer « petit bout par petit bout » pour tester le plus possible. Le plan de studio (étapes 1 à 7) est à réécrire avec lui avant tout chantier. | client | Alpha 0.2 Three.js abandonnée ; BUG-09 sans objet |
+| 2026-11-26 | Terrain v3 « en une seule passe » inséré dans U1. | client | rien |
+| 2026-11-29 | Périmètre réduit : seule la zone de Capyville et du chemin de l'Aurore est finie et ouverte. | client, sur proposition du producteur | les autres régions vont à leurs Alphas |
+| 2026-12-02 | Le héros (U2a) passe avant Capyville, parce que sa taille fixe celle du village. Le blockout v1 de Capyville est arrêté, faute de plan 2D validé (village trop aligné). La pré-production devient obligatoire pour tout. | client et producteur | U2.1 repart du plan 2D |
 
 ---
 

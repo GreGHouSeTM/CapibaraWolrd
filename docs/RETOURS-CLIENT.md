@@ -64,7 +64,7 @@ Chantier : **Optimisation** (prévu au plan, étape 4 de PASSATION.md), à lance
 | Assets Poly Haven ou Fab/Megascans | Poly Haven (CC0) utilisé | Poly Haven en priorité ; Fab seulement après vérification de la licence de chaque asset (dépôt public) |
 | WebGPU, React Three Fiber | WebGL2, Three.js direct | WebGPU plus tard (phase optimisation) ; pas de React Three Fiber (aucun gain pour nous) |
 Ce que la proposition ne couvre pas et qui reste nécessaire : streaming des objets, occlusion culling, HLOD, budget d'appels de dessin,
-et surtout la qualité des assets et de la lumière (voir `docs/TRANCHE-HD.md`).
+et surtout la qualité des assets et de la lumière (voir `docs/archives/three-js/TRANCHE-HD.md`).
 
 ## 8. Menu (retour du 2026-11-19)
 « Nouvelle partie » donne l'impression de relancer tout le chargement. À vérifier : ne pas reconstruire le monde, seulement remettre

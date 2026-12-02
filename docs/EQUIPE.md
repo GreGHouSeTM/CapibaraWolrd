@@ -1,29 +1,31 @@
-# Équipe de développement de Capy World (un agent par spécialité)
+# L'équipe de Capy World (version Unreal, 2026-12-02)
 
-Le chef de projet (session principale) répartit le travail, fixe la base commune, intègre les branches,
-valide les captures contre `docs/QUALITE-CAPYVILLE.md` et pousse sur `main`.
-Le **Lead open world & level design** est la référence artistique : sa bible `docs/BIBLE-CAPYVILLE.md`
-s'impose à tous, et il relit les captures de chaque passage.
+Le **client** est le directeur du jeu. La **session locale** est le producteur : elle écrit les fiches, lance le bon agent, vérifie les preuves, intègre et rend compte. Elle ne produit pas elle-même. Chaque poste a sa carte dans `.claude/agents/` ; les règles communes sont dans `docs/BRIEF-AGENTS.md`.
 
-| Vague | Spécialité | Fichiers dont l'agent est propriétaire |
-| --- | --- | --- |
-| 0 | Lead open world & level design | `docs/BIBLE-CAPYVILLE.md`, `src/world/zones.ts` |
-| 1 | Terrain & relief | `src/world/heightmap.ts`, `src/world/terrain.ts` |
-| 1 | Végétation | `src/world/vegetation.ts`, `src/world/grass.ts`, `src/procgen/flora/**` |
-| 1 | Modélisation Blender (bâtiments) | `tools/blender/buildings/**`, `public/assets/models/buildings/**` |
-| 1 | Intégration village (placement, collisions) | `src/regions/hub.ts`, `src/procgen/village/**` |
-| 1 | Assets photoscannés Poly Haven | `tools/polyhaven/**`, `public/assets/models/nature/**`, `public/assets/models/props/**`, `src/core/models.ts` |
-| 1 | Textures & matériaux | `public/assets/tex/**`, `tools/textures/**`, `src/procgen/materials.ts`, `src/core/assets.ts` |
-| 1 | Lumière & atmosphère | `src/world/sky.ts`, `src/core/postfx.ts`, `src/core/quality.ts`, `src/fx/lights.ts` |
-| 1 | Combat (joueur) | `src/gameplay/combat.ts`, `src/ui/hearts.ts`, blocs `// --- COMBAT ---` de `src/game.ts` |
-| 2 | Routes & chemins | `src/world/roads.ts`, `src/world/layout.ts` (routes) |
-| 2 | Décor & accessoires | `src/procgen/village/props*.ts` |
-| 2 | Effets visuels | `src/fx/**` (sauf lights.ts) |
-| 2 | Eau | `src/world/water.ts`, `src/procgen/flora/aquatic.ts` |
-| 2 | Ennemis & faune | `src/actors/enemies.ts`, `src/world/fauna.ts` |
-| 2 | Rig & animation Blender (capybara) | `tools/blender/capybara/**`, `public/assets/models/capybara.glb`, `src/actors/capybara.ts` |
-| 2 | Audio | `src/core/audio.ts` |
+**Règle de la machine** : un seul agent à la fois dans l'éditeur Unreal (relais), et jamais Unreal en même temps que Blender. En parallèle, on ne lance que des postes qui produisent des documents ou des données (DA, level design, narration, systèmes sur papier).
 
-Règles communes : charte de `docs/QUALITE-CAPYVILLE.md` et bible du lead ; worktree isolé ; serveur Vite sur un port
-propre ; captures uniquement via les outils de `tools/` (GPU, un seul navigateur à la fois grâce à `tools/browser.cjs`) ; `tsc`, `vitest` et `build` verts ;
-commentaires et textes en français ; aucun `git push` (le chef de projet intègre).
+| Équipe | Poste | Outil principal | Ce qu'il possède |
+| --- | --- | --- | --- |
+| Direction | `directeur-artistique` | images, pastilles | `docs/BIBLE-VISUELLE.md`, revues `docs/<alpha>/revue-da*.md` |
+| Direction | `lead-level-design` | plans 2D, relief (lecture) | plans `docs/<alpha>/plan-2d/`, données de plan `unreal/donnees/*_plan*.json`, `docs/BIBLE-*.md` (lieux) |
+| Direction | `narrative-designer` | texte | lore, quêtes, dialogues : `docs/narration/`, sections narratives des fiches |
+| Monde | `unreal-monde` | Unreal | intégration et relais dans l'éditeur, Landscape, World Partition, empaquetage, scripts `unreal/py/` |
+| Monde | `terrain-artist` | Node (générateur), Unreal | `unreal/relief/` ; les calques de relief locaux (le relief général est figé) |
+| Monde | `water-artist` | Unreal (plugin Water) | eau, berges, écume, sous l'eau : `unreal/py/*eau*.py` |
+| Monde | `vegetation-artist` | Unreal (PCG, Fab Megaplants) | flore, PCG de végétation |
+| Monde | `routes-ouvrages` | Blender, Unreal | chemins, ponts, murets, escaliers, quais |
+| Art | `modeleur-environnement` | Blender | bâtiments et props, générateur paramétrique `tools/blender/buildings/` |
+| Art | `materiaux-textures` | Unreal (matériaux), Blender | matériaux de paysage et d'assets, triplanaire, usure |
+| Art | `lighting-rendu` | Unreal | lumière jour et nuit, ciel, brouillard, post-traitement, pastilles de look |
+| Art | `vfx-artist` | Unreal (Niagara) | vapeur, fumées, lucioles, pluie, neige, effets de fourrure |
+| Art | `integrateur-decor` | Unreal (PCG, placement) | habillage des lieux, densité à hauteur de capybara |
+| Personnages | `personnages-animation` | Blender, Unreal | capybara, PNJ, faune : modèles, groom, rigs, animations, équipement modulaire (`tools/blender/capybara/`) |
+| Jeu | `gameplay-programmer` | Unreal (Blueprint, C++) | déplacement bipède et à quatre pattes, nage, caméra, interactions |
+| Jeu | `systemes-programmer` | Unreal (Blueprint, C++) | quêtes, sauvegarde, inventaire, équipement, Squishy |
+| Jeu | `ui-ux-designer` | Unreal (UMG) | HUD, menus, carte, journal, lisibilité |
+| Jeu | `sound-designer` | Unreal (MetaSounds) | ambiances, pas selon le sol, eau, vent, musique |
+| Technique | `moteur-performance` | Unreal (profileur) | FPS, mémoire, LOD et HLOD, streaming, coût de l'eau |
+| Technique | `outils-build` | PowerShell, Node | outils de `unreal/outils/`, empaquetage, reproductibilité |
+| Qualité | `qa-testeur` | jeu autonome | scénarios, parcours, `docs/BUGS.md` ; ne corrige jamais |
+
+L'ancienne répartition Three.js est archivée dans `docs/archives/three-js/EQUIPE.md`.
