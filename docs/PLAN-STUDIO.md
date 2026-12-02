@@ -144,8 +144,14 @@ Chaque étape du §5 se déroule **toujours** dans cet ordre :
    - relire `LIAISON.md`, ce plan, `BUGS.md` et `RETOURS-CLIENT.md` ;
    - écrire la **fiche d'étape** `docs/taches/<alpha>.md` : objectif, postes mobilisés, fiches de tâche par poste, critères d'acceptation, hors-périmètre, vues de capture, budgets ;
    - dire au client en 5 lignes ce qui sera fait cette session.
-2. **Pré-production** (`lead-level-design` + `directeur-artistique`), seulement si l'étape crée un lieu :
-   plan coté, blockout gris jouable, références choisies. **Le client valide le blockout** avant l'habillage.
+2. **Pré-production**, pour **tout** ce que l'étape crée : un lieu, un personnage ou une famille d'assets. On ne saute jamais cette étape (rappel du client, 2026-12-02).
+   - a. **Références** choisies et commentées (DA), avec celles du client.
+   - b. **Concept 2D** :
+     - pour un lieu, un plan coté avec son histoire, et des règles anti-uniformité chiffrées vérifiées par un script ;
+     - pour un personnage ou un asset, une planche de design (vues, expressions, variantes).
+     - **Le client valide le concept 2D avant toute 3D.**
+   - c. **Blockout** gris jouable (lieu) ou modèle d'esquisse (asset), conforme au concept. **Le client valide le blockout** avant l'habillage.
+   - Aucun agent de production n'est lancé tant que a, b et c ne sont pas validés.
 3. **Production** (les 1 ou 2 agents de production de l'étape) : chacun suit sa fiche de tâche, dans son worktree.
 4. **Revue artistique** (`directeur-artistique`) : planche avant / après / références, notes, corrections.
    Une seule boucle de correction est prévue. Au-delà, le reste est noté et replanifié.
