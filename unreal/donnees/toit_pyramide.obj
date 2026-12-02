@@ -1,0 +1,11 @@
+# Toit de blockout U2 (formes simples du studio), 1 m = 100 unités, base 100 × 100 au sol (z = 0), faîte à z = 100 ; repère Z en haut
+v -50 -50 0
+v 50 -50 0
+v 50 50 0
+v -50 50 0
+v 0 0 100
+f 1 2 5
+f 2 3 5
+f 3 4 5
+f 4 1 5
+f 1 4 3 2

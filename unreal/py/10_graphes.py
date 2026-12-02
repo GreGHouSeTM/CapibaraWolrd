@@ -42,6 +42,9 @@ DSL = r'''
   (bind pc (`GameplayStatics.GetPlayerController` 0))
   (bind cl (`KismetSystemLibrary.GetCommandLine`))
   %s
+  (if (`KismetSystemLibrary.ParseParam` cl "sansetiquettes")
+    (set `self.EtiquettesCachees` true)
+    (for e (`GameplayStatics.GetAllActorsWithTag` "Etiquette") (`Actor.SetActorHiddenInGame` :`self` e :`bNewHidden` true)))
   (bind (aller oka) (`KismetSystemLibrary.ParseParamValue` cl "aller="))
   (if oka
     %s)
@@ -78,6 +81,16 @@ DSL = r'''
   (set `CharacterMovementComponent.MaxWalkSpeed` :`self` (`self.CharacterMovement`) :`MaxWalkSpeed`
     (select `bool` (`PlayerController.IsInputKeyDown` pc (struct :`KeyName` "LeftShift")) :true 1100.0 :false 260.0))
   (if (`PlayerController.WasInputKeyJustPressed` pc (struct :`KeyName` "SpaceBar")) (`Character.Jump` self))
+  (if (`PlayerController.WasInputKeyJustPressed` pc (struct :`KeyName` "E"))
+    (set `self.EtiquettesCachees` (not (`self.EtiquettesCachees`)))
+    (for e (`GameplayStatics.GetAllActorsWithTag` "Etiquette") (`Actor.SetActorHiddenInGame` :`self` e :`bNewHidden` (`self.EtiquettesCachees`))))
+  (if (not (`self.EtiquettesCachees`))
+    (bind cam (`PlayerCameraManager.GetCameraLocation` (`GameplayStatics.GetPlayerCameraManager` 0)))
+    (for e (`GameplayStatics.GetAllActorsWithTag` "Etiquette")
+      (bind el (`Actor.K2_GetActorLocation` :`self` e))
+      (bind k (`KismetMathLibrary.FClamp` (/ (`KismetMathLibrary.Vector_Distance` el cam) 2000.0) 1.0 8.0))
+      (`Actor.K2_SetActorRotation` :`self` e :`NewRotation` (`KismetMathLibrary.MakeRotator` 0.0 0.0 (.yaw (`KismetMathLibrary.FindLookAtRotation` el cam))) :`bTeleportPhysics` false)
+      (`Actor.SetActorScale3D` :`self` e :`NewScale3D` (`KismetMathLibrary.MakeVector` k k k))))
   (if (< (.z (`Actor.K2_GetActorLocation` self)) -6000.0)
     (`KismetSystemLibrary.PrintString` "CHUTE sous le sol : retour a Capyville" false true)
     %s))

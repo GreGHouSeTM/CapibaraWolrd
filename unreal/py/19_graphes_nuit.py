@@ -77,7 +77,7 @@ REGIONS = [
     ('Vallée du Loup', GIVRE, [(-2500, 140, 300), (-2800, 115, 300), (-3100, 95, 300), (-3350, 75, 300)], None),
     ("Arête de l'Aurore", GIVRE, [(-700, 560, 300), (-1000, 552, 300), (-1300, 545, 300), (-1600, 538, 300), (-1900, 530, 300)], 180.0),
     ('Vallée de la Brèche', GIVRE, [(-1000, 250, 340), (-1350, 315, 340), (-1700, 380, 340)], None),
-    ('Belvédère de la Couronne', COURONNE, [(520, -560, 260)], None),
+    ('Belvédère de la Couronne', COURONNE, [(-430, -570, 200)], None),  # U2 (D2) : déplacé au nord-ouest
     ('Capyville', COURONNE, [(0, 0, 520)], None),
     ('Monts de la Couronne', COURONNE, [(0, 0, 1500)], None),
 ]
@@ -96,6 +96,7 @@ chaine += '\n    (else (set `self.Ici` ""))' + ')' * len(REGIONS)
 REG = json.load(open(R + 'Sources/relief/regions.json', encoding='utf-8'))
 lignes = ''.join('\n    (`self.DrawText` :`Text` "%d   %s" :`TextColor` (struct :`R` 1.0 :`G` 0.93 :`B` 0.8 :`A` 1.0) :`ScreenX` 70.0 :`ScreenY` %.1f :`Font` "/Engine/EngineFonts/Roboto.Roboto" :`Scale` 0.9)'
                  % (i + 1, d['nom'].replace('"', ''), 120 + 34 * i) for i, d in enumerate(REG))
+lignes += '\n    (`self.DrawText` :`Text` \"E : étiquettes du blockout (afficher / masquer)\" :`TextColor` (struct :`R` 0.8 :`G` 0.85 :`B` 0.9 :`A` 1.0) :`ScreenX` 70.0 :`ScreenY` 398.0 :`Font` \"/Engine/EngineFonts/Roboto.Roboto\" :`Scale` 0.8)'
 DSL_HUD = r'''
 (event `self.ReceiveBeginPlay`
   (bind (nr okn) (`KismetSystemLibrary.ParseParamValue` (`KismetSystemLibrary.GetCommandLine`) "nomregion="))
@@ -128,7 +129,7 @@ DSL_HUD = r'''
     (`self.DrawRect` (struct :`R` 0.02 :`G` 0.03 :`B` 0.04 :`A` 0.75) 40.0 50.0 560.0 380.0)
     (`self.DrawText` :`Text` "Aller à... (touches 1 à 8)" :`TextColor` (struct :`R` 1.0 :`G` 0.8 :`B` 0.45 :`A` 1.0) :`ScreenX` 70.0 :`ScreenY` 70.0 :`Font` "/Engine/EngineFonts/Roboto.Roboto" :`Scale` 1.0)%(lignes)s
     (elif (and (< t 20.0) (not (`KismetSystemLibrary.ParseParam` (`KismetSystemLibrary.GetCommandLine`) "sansaide")))
-      (`self.DrawText` :`Text` "Tab : aller à    1-8 : lieux    N : jour / nuit    Maj : courir    (capybara provisoire)" :`TextColor` (struct :`R` 1.0 :`G` 1.0 :`B` 1.0 :`A` 0.7) :`ScreenX` 30.0 :`ScreenY` 24.0 :`Font` "/Engine/EngineFonts/Roboto.Roboto" :`Scale` 0.7))))
+      (`self.DrawText` :`Text` "Tab : aller à    1-8 : lieux    N : jour / nuit    E : étiquettes    Maj : courir    (capybara provisoire)" :`TextColor` (struct :`R` 1.0 :`G` 1.0 :`B` 1.0 :`A` 0.7) :`ScreenX` 30.0 :`ScreenY` 24.0 :`Font` "/Engine/EngineFonts/Roboto.Roboto" :`Scale` 0.7))))
 ''' % dict(chaine=chaine, lignes=lignes)
 
 res = {}

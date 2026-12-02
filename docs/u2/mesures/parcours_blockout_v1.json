@@ -1,0 +1,325 @@
+{
+ "date": "2026-12-02 23:35",
+ "resultats": [
+  {
+   "essai": "escalier sando : montée",
+   "ok": true,
+   "duree_s": 7.0,
+   "pied_fin_m": 23.97,
+   "attendu_m": 24,
+   "z_min_m": 17.72,
+   "z_max_m": 24.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier sando : descente",
+   "ok": true,
+   "duree_s": 7.0,
+   "pied_fin_m": 18.02,
+   "attendu_m": 18,
+   "z_min_m": 17.72,
+   "z_max_m": 24.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier mille-torii : montée",
+   "ok": true,
+   "duree_s": 13.0,
+   "pied_fin_m": 36.02,
+   "attendu_m": 36,
+   "z_min_m": 23.72,
+   "z_max_m": 36.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier mille-torii : descente",
+   "ok": true,
+   "duree_s": 13.0,
+   "pied_fin_m": 24.02,
+   "attendu_m": 24,
+   "z_min_m": 23.72,
+   "z_max_m": 36.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier yubatake : montée",
+   "ok": true,
+   "duree_s": 3.1,
+   "pied_fin_m": 18.02,
+   "attendu_m": 18,
+   "z_min_m": 15.72,
+   "z_max_m": 18.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier yubatake : descente",
+   "ok": false,
+   "duree_s": 3.1,
+   "pied_fin_m": 16.49,
+   "attendu_m": 16,
+   "z_min_m": 15.72,
+   "z_max_m": 18.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier rotenburo : montée",
+   "ok": true,
+   "duree_s": 1.5,
+   "pied_fin_m": 18.03,
+   "attendu_m": 18,
+   "z_min_m": 16.6,
+   "z_max_m": 18.03,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier rotenburo : descente",
+   "ok": true,
+   "duree_s": 1.4,
+   "pied_fin_m": 17.17,
+   "attendu_m": 16.95,
+   "z_min_m": 16.91,
+   "z_max_m": 18.14,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier eau-0 : montée",
+   "ok": true,
+   "duree_s": 5.1,
+   "pied_fin_m": 18.23,
+   "attendu_m": 18.22,
+   "z_min_m": 14.15,
+   "z_max_m": 18.23,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier eau-0 : descente",
+   "ok": false,
+   "duree_s": 4.5,
+   "pied_fin_m": 14.98,
+   "attendu_m": 14.48,
+   "z_min_m": 14.73,
+   "z_max_m": 18.24,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier eau-1 : montée",
+   "ok": true,
+   "duree_s": 5.4,
+   "pied_fin_m": 18.24,
+   "attendu_m": 18.22,
+   "z_min_m": 13.98,
+   "z_max_m": 18.24,
+   "blocages": 0.0
+  },
+  {
+   "essai": "escalier eau-1 : descente",
+   "ok": true,
+   "duree_s": 4.7,
+   "pied_fin_m": 14.77,
+   "attendu_m": 14.4,
+   "z_min_m": 14.5,
+   "z_max_m": 18.25,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont levant : aller",
+   "ok": true,
+   "duree_s": 6.4,
+   "pied_fin_m": 18.24,
+   "attendu_m": null,
+   "z_min_m": 17.73,
+   "z_max_m": 18.59,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont levant : retour",
+   "ok": true,
+   "duree_s": 6.4,
+   "pied_fin_m": 18.03,
+   "attendu_m": null,
+   "z_min_m": 17.73,
+   "z_max_m": 18.59,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont vapeur : aller",
+   "ok": true,
+   "duree_s": 6.3,
+   "pied_fin_m": 18.03,
+   "attendu_m": null,
+   "z_min_m": 17.73,
+   "z_max_m": 18.49,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont vapeur : retour",
+   "ok": true,
+   "duree_s": 6.3,
+   "pied_fin_m": 18.04,
+   "attendu_m": null,
+   "z_min_m": 17.73,
+   "z_max_m": 18.49,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont fuji : aller",
+   "ok": true,
+   "duree_s": 11.1,
+   "pied_fin_m": 17.95,
+   "attendu_m": null,
+   "z_min_m": 17.57,
+   "z_max_m": 18.43,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont fuji : retour",
+   "ok": true,
+   "duree_s": 11.1,
+   "pied_fin_m": 18.03,
+   "attendu_m": null,
+   "z_min_m": 17.56,
+   "z_max_m": 18.43,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont lanternes : aller",
+   "ok": true,
+   "duree_s": 7.3,
+   "pied_fin_m": 18.31,
+   "attendu_m": null,
+   "z_min_m": 17.74,
+   "z_max_m": 19.73,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont lanternes : retour",
+   "ok": true,
+   "duree_s": 7.3,
+   "pied_fin_m": 18.05,
+   "attendu_m": null,
+   "z_min_m": 17.75,
+   "z_max_m": 19.73,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont bain : aller",
+   "ok": true,
+   "duree_s": 11.3,
+   "pied_fin_m": 18.02,
+   "attendu_m": null,
+   "z_min_m": 17.59,
+   "z_max_m": 19.22,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont bain : retour",
+   "ok": true,
+   "duree_s": 11.3,
+   "pied_fin_m": 18.17,
+   "attendu_m": null,
+   "z_min_m": 17.59,
+   "z_max_m": 19.22,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont vermillon : aller",
+   "ok": true,
+   "duree_s": 5.3,
+   "pied_fin_m": 13.32,
+   "attendu_m": null,
+   "z_min_m": 13.02,
+   "z_max_m": 15.47,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont vermillon : retour",
+   "ok": true,
+   "duree_s": 5.3,
+   "pied_fin_m": 13.64,
+   "attendu_m": null,
+   "z_min_m": 13.02,
+   "z_max_m": 15.47,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont zigzag : aller",
+   "ok": true,
+   "duree_s": 8.1,
+   "pied_fin_m": 12.82,
+   "attendu_m": null,
+   "z_min_m": 12.45,
+   "z_max_m": 13.32,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont zigzag : retour",
+   "ok": true,
+   "duree_s": 8.1,
+   "pied_fin_m": 13.17,
+   "attendu_m": null,
+   "z_min_m": 12.46,
+   "z_max_m": 13.17,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont saut : aller",
+   "ok": true,
+   "duree_s": 5.4,
+   "pied_fin_m": 13.69,
+   "attendu_m": null,
+   "z_min_m": 12.36,
+   "z_max_m": 13.69,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont saut : retour",
+   "ok": true,
+   "duree_s": 5.4,
+   "pied_fin_m": 13.51,
+   "attendu_m": null,
+   "z_min_m": 12.35,
+   "z_max_m": 13.7,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont gue : aller",
+   "ok": true,
+   "duree_s": 7.8,
+   "pied_fin_m": 17.9,
+   "attendu_m": null,
+   "z_min_m": 14.56,
+   "z_max_m": 17.9,
+   "blocages": 0.0
+  },
+  {
+   "essai": "pont gue : retour",
+   "ok": true,
+   "duree_s": 7.8,
+   "pied_fin_m": 15.09,
+   "attendu_m": null,
+   "z_min_m": 14.57,
+   "z_max_m": 17.92,
+   "blocages": 0.0
+  },
+  {
+   "essai": "traversée : Grand Torii → place → sandō → terrasse → mille torii → pagode",
+   "ok": true,
+   "duree_s": 101.3,
+   "pied_fin_m": 36.02,
+   "attendu_m": 36.0,
+   "z_min_m": 17.63,
+   "z_max_m": 36.02,
+   "blocages": 0.0
+  },
+  {
+   "essai": "traversée : place → Rue du Levant → pont → Grand Ryokan → Pont des Lanternes → Promenade des Bains → rotenburo",
+   "ok": true,
+   "duree_s": 80.6,
+   "pied_fin_m": 16.68,
+   "attendu_m": null,
+   "z_min_m": 16.38,
+   "z_max_m": 19.73,
+   "blocages": 0.0
+  }
+ ]
+}

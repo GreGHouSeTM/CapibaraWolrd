@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-02T22:00:18.100Z",
+ "grille": "201 × 201 points, pas 10 m, ± 1000 m autour de la place",
+ "emprise": "disque r 318 m (plaine plate)",
+ "hors_emprise": {
+  "points": 37228,
+  "max_abs_cm": 0.2000000000007276,
+  "non_nuls": 3920
+ },
+ "dans_emprise": {
+  "points": 3173,
+  "modifies": 1670,
+  "max_abs_ecart_attendu_cm": 1.800000000000182,
+  "ou": [
+   60,
+   -100
+  ]
+ },
+ "releve_avant_vs_relief_livre": {
+  "max_abs_cm": 95.50000000000045
+ }
+}
