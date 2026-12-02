@@ -1019,3 +1019,14 @@ Le client a validé « ok pour tout » les décisions D1 à D7 du §10, avec les
 - D5 : neige rare, « les premières neiges ».
 - D6 : casting des 8 habitants, tenugui comme première pièce, matières des Squishy.
 - D7 : pas de monnaie (troc et services) ; ferme, rizières, théiers et verger reportés en U3.
+
+## Générateur d'assets (demande du client, 2026-12-02)
+Le client veut beaucoup de modèles différents, obtenus facilement. On procède ainsi :
+- **Bâtiments, passe P1, avant le modelage à la main.** On fait évoluer les scripts `tools/blender/buildings/` (build.py, build_kit.py) en un générateur paramétrique avec graine.
+  - Paramètres : type (machiya, minka, kura, échoppe…), emprise, nombre de niveaux, forme et pente du toit, avancées, engawa, ouvertures, matières, **âge et usure** (mousse, bois grisé, tuiles réparées), annexes (appentis, réservoir, linge, pots).
+  - Tout est à l'échelle du capybara.
+  - Sorties : Nanite et LODs, `blender-asset-qa` vert, une ligne au registre de provenance.
+  - **D'abord une planche 2D de 12 variantes, validée par le client et le DA.**
+  - Le plan du village (JSON) indique pour chaque parcelle le type, l'âge et la graine, et le générateur fabrique la maison qui lui correspond : chaque maison raconte l'histoire de son quartier.
+- **Détails dans Unreal** : on utilise le framework PCG, intégré à Unreal, pour semer les props, la végétation de bord, les pierres et les murets selon des règles, sans grille.
+- **PNJ, plus tard (U2q).** Une base par espèce, avec des variations de morphologie, de pelage, de taille et d'âge (les bébés en style « peluche »), et des accessoires modulaires. Là aussi, une planche 2D vient en premier.
