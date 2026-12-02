@@ -71,3 +71,6 @@ Ce qu'il faut écrire pour l'étape 1 :
 - **Reprise : planches de design seulement, pas de modèle fini.** Pour chaque piste A, B et C : face, profil, trois-quarts debout, à quatre pattes, 3 expressions du visage, et la silhouette à 30 m. Plus une planche de comparaison à côté de la porte.
 - Rendu en style d'esquisse 2D : Blender EEVEE avec Line Art, aplats de couleur et ombrage simple, à partir des volumes déjà codés. Pas de hair curves, pas de Cycles. On vise 20 à 30 min.
 - Le modèle abouti, avec sa fourrure, ne vient qu'APRÈS le choix du client.
+
+## 2026-12-02 : le choix est FAIT, les esquisses sont annulées
+Le client a choisi le « MAIN CHARACTER » sur ses propres planches 2D (voir la section « Choix du client » de la fiche U2a). **Reprise : modéliser le héros abouti** (piste B adaptée à ces planches : 3,2 têtes, debout droit, museau long, yeux calmes), avec la vraie fourrure en hair curves, à partir de `pistes.py` et `capy_sdf.py`. Les variantes peluche et aventurier sont gardées pour les PNJ.

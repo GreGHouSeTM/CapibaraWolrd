@@ -72,3 +72,17 @@ Créer le capybara héros du jeu, entre réaliste et cartoon. Il se déplace en 
 | Réaction au monde | Il se secoue en sortant de l'eau (gouttes), laisse des traces dans le sable, la neige et la boue, et s'abrite de la pluie |
 | Ce qu'on en fait | Bipède (marcher, conduire, se battre, utiliser un outil) ou à quatre pattes (courir, nager) ; l'équipement débloqué change ce qu'il peut faire |
 | Ce que ça ouvre | Passages réservés à la nage ou aux quatre pattes ; un équipement débloque des régions (manteau pour le Pôle, lunettes contre la tempête de sable) |
+
+## Choix du client (2026-12-02)
+Le client a généré deux planches 2D avec son outil d'images (`docs/references/prive/capybara-heros-2026-11-30/5-*` et `6-*`, hors dépôt).
+- **Le héros retenu est le « MAIN CHARACTER » de la planche 5**, la forme « naturelle » de la planche 6 :
+  - proportions proches du vrai capybara, environ 3,2 têtes ;
+  - debout bien droit sur deux pattes, et silhouette en tonneau trapue à quatre pattes ;
+  - long museau rectangulaire, truffe sombre, petits yeux calmes et bienveillants, petites oreilles rondes ;
+  - fourrure courte et dense, brun-roux chaud, plus claire sur le ventre ;
+  - mains et pieds sombres à doigts ;
+  - ni mèche ni croissant.
+- Ses expressions viennent des visages 1 à 3 du « main character ».
+- C'est donc la piste B du DA, « le vrai capybara, en plus doux », qui devient le héros. Les cotes de la bible restent valables : H bipède 1,00 m, garrot 0,55 m.
+- **Les autres variantes servent aux PNJ et personnages secondaires.** La « peluche » est réservée aux **bébés et enfants capybaras**, le « petit aventurier » est un PNJ possible.
+- Les planches d'esquisses Blender ne sont plus nécessaires. **Prochaine étape du poste `personnages-animation` : le modèle abouti du héros**, avec sa vraie fourrure, d'après ces planches, puis le rig et les animations.
