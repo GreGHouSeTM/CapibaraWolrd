@@ -65,3 +65,9 @@ Ce qu'il faut écrire pour l'étape 1 :
 4. Seulement après le choix, passer à l'étape 2 avec la reprise détaillée ci-dessous, pour la piste choisie.
 
 **Reprise de l'étape 2 (après le choix)** : depuis Git Bash, `CAPY_CTRL=<scratchpad> bash tools/blender/capybara/controle.sh C bipede visage,tq t3`, puis lire `<scratchpad>/ctrl/m_t3.png` pour valider le patch 9 (regard, truffe, bouche, épi). Ensuite `controle.sh C quadrupede tq4,profil4 q1` pour la pose à quatre pattes, puis A et B (`controle.sh A bipede visage,tq a1`). Une fois les trois validées en contrôle, lancer pour chaque piste : `blender -b --factory-startup -P construire.py -- --piste X --voxel 0.003 --fourrure 1.0 --save ...\Sources\capybara\capy_X.blend --mesures ...\capy_X_mesures.json --vues face,profil,tq,tq4,visage --res 1920x1080 --spp 256 --out docs/u2/design-capybara`.
+
+## Consigne du client (2026-12-02, au moment d'éteindre)
+« Donne-moi simplement des planches d'images de design, ensuite on fait le modèle. » On procède comme un studio : d'abord des planches 2D et des esquisses, ensuite le modèle.
+- **Reprise : planches de design seulement, pas de modèle fini.** Pour chaque piste A, B et C : face, profil, trois-quarts debout, à quatre pattes, 3 expressions du visage, et la silhouette à 30 m. Plus une planche de comparaison à côté de la porte.
+- Rendu en style d'esquisse 2D : Blender EEVEE avec Line Art, aplats de couleur et ombrage simple, à partir des volumes déjà codés. Pas de hair curves, pas de Cycles. On vise 20 à 30 min.
+- Le modèle abouti, avec sa fourrure, ne vient qu'APRÈS le choix du client.
