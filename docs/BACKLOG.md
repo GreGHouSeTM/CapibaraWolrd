@@ -44,3 +44,8 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/archives/three-js/P
 ## 2026-12-01 — bible visuelle (DA)
 - Mesure automatique de la part de l'image occupée par les couleurs vives (gate G8 de la bible visuelle), vérifiée à l'œil en attendant.
 - Fichiers de zones des plans témoins (`unreal/outils/pastilles/<témoin>.json`) et fichier de cibles, pour que l'outil de pastilles rende « tenu / non tenu » (poste `unreal-monde`).
+
+## 2026-12-03 — vidéo de référence du client (forêt, neige, dunes, plage)
+- **Traces de pas qui déforment le sol** (neige, sable, sable mouillé, boue), qui restent puis s'effacent (vent, marée). Technique Unreal à mesurer. Visée : passe « matières et eau », puis le désert. Note : `docs/veille/VIDEO-NATURE-2026-12-03.md`.
+- **Faune légère** (lapins, oiseaux) qui fuit à l'approche. Visée : U3.
+- **Sable mouillé réfléchissant et écume de bord qui va et vient** sur la crique. Visée : passe « eau ».
