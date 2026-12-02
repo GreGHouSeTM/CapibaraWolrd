@@ -1,0 +1,716 @@
+{
+ "outil": "node unreal/outils/pastilles.cjs <capture> <témoin> <moment> (zones : unreal/outils/pastilles/*.json ; cibles : bible visuelle §3.1, §3.2, §6.4)",
+ "jour_T1_FrameTest": {
+  "avant_terrain_v3": {
+   "image": "FrameTest.webp",
+   "temoin": "T1_FrameTest",
+   "moment": "jour",
+   "pastilles": [
+    {
+     "nom": "herbe_soleil",
+     "mesure": [
+      0.504,
+      0.072,
+      95
+     ],
+     "cible": [
+      0.62,
+      0.115,
+      125
+     ],
+     "ecart": {
+      "dL": -0.116,
+      "dC": -0.043,
+      "dh": 30
+     },
+     "tenue": false,
+     "rapport": 3
+    },
+    {
+     "nom": "herbe_lointaine",
+     "mesure": [
+      0.563,
+      0.078,
+      100
+     ],
+     "cible": null
+    },
+    {
+     "nom": "roche_soleil",
+     "mesure": [
+      0.465,
+      0.053,
+      69
+     ],
+     "cible": [
+      0.66,
+      0.02,
+      75
+     ],
+     "ecart": {
+      "dL": -0.195,
+      "dC": 0.033,
+      "dh": 6
+     },
+     "tenue": false,
+     "rapport": 3.9
+    },
+    {
+     "nom": "montagne_2km",
+     "mesure": [
+      0.49,
+      0.005,
+      31
+     ],
+     "cible": [
+      0.68,
+      0.045,
+      235
+     ],
+     "ecart": {
+      "dL": -0.19,
+      "dC": -0.04,
+      "dh": 156
+     },
+     "tenue": false,
+     "rapport": 7.8
+    },
+    {
+     "nom": "neige_soleil",
+     "mesure": [
+      0.669,
+      0.01,
+      63
+     ],
+     "cible": [
+      0.92,
+      0.035,
+      70
+     ],
+     "ecart": {
+      "dL": -0.251,
+      "dC": -0.025,
+      "dh": 7
+     },
+     "tenue": false,
+     "rapport": 5.02
+    },
+    {
+     "nom": "ciel_horizon",
+     "mesure": [
+      0.517,
+      0.033,
+      251
+     ],
+     "cible": [
+      0.9,
+      0.025,
+      240
+     ],
+     "ecart": {
+      "dL": -0.383,
+      "dC": 0.008,
+      "dh": 11
+     },
+     "tenue": false,
+     "rapport": 7.66
+    }
+   ],
+   "bilan": {
+    "tenues": "0/5",
+    "au_dela_de_2x": 5,
+    "L_max": 0.669,
+    "L_min": 0.465,
+    "etendue": 0.204
+   }
+  },
+  "apres_u1": {
+   "image": "FrameTest_Jour.png",
+   "temoin": "T1_FrameTest",
+   "moment": "jour",
+   "pastilles": [
+    {
+     "nom": "herbe_soleil",
+     "mesure": [
+      0.657,
+      0.098,
+      96
+     ],
+     "cible": [
+      0.62,
+      0.115,
+      125
+     ],
+     "ecart": {
+      "dL": 0.037,
+      "dC": -0.017,
+      "dh": 29
+     },
+     "tenue": false,
+     "rapport": 2.9
+    },
+    {
+     "nom": "herbe_lointaine",
+     "mesure": [
+      0.732,
+      0.076,
+      101
+     ],
+     "cible": null
+    },
+    {
+     "nom": "roche_soleil",
+     "mesure": [
+      0.56,
+      0.063,
+      72
+     ],
+     "cible": [
+      0.66,
+      0.02,
+      75
+     ],
+     "ecart": {
+      "dL": -0.1,
+      "dC": 0.043,
+      "dh": 3
+     },
+     "tenue": false,
+     "rapport": 2.15
+    },
+    {
+     "nom": "montagne_2km",
+     "mesure": [
+      0.717,
+      0.027,
+      260
+     ],
+     "cible": [
+      0.68,
+      0.045,
+      235
+     ],
+     "ecart": {
+      "dL": 0.037,
+      "dC": -0.018,
+      "dh": 25
+     },
+     "tenue": false,
+     "rapport": 1.25
+    },
+    {
+     "nom": "neige_soleil",
+     "mesure": [
+      0.79,
+      0.011,
+      267
+     ],
+     "cible": [
+      0.92,
+      0.035,
+      70
+     ],
+     "ecart": {
+      "dL": -0.13,
+      "dC": -0.024,
+      "dh": 163
+     },
+     "tenue": false,
+     "rapport": 8.15
+    },
+    {
+     "nom": "ciel_horizon",
+     "mesure": [
+      0.832,
+      0.033,
+      238
+     ],
+     "cible": [
+      0.9,
+      0.025,
+      240
+     ],
+     "ecart": {
+      "dL": -0.068,
+      "dC": 0.008,
+      "dh": 2
+     },
+     "tenue": false,
+     "rapport": 1.36
+    }
+   ],
+   "bilan": {
+    "tenues": "0/5",
+    "au_dela_de_2x": 3,
+    "L_max": 0.832,
+    "L_min": 0.56,
+    "etendue": 0.272
+   }
+  }
+ },
+ "jour_T2_Crique": {
+  "avant_terrain_v3": {
+   "image": "Sol_5.webp",
+   "temoin": "T2_Crique",
+   "moment": "jour",
+   "pastilles": [
+    {
+     "nom": "sable_sec",
+     "mesure": [
+      0.506,
+      0.057,
+      78
+     ],
+     "cible": [
+      0.8,
+      0.05,
+      82
+     ],
+     "ecart": {
+      "dL": -0.294,
+      "dC": 0.007,
+      "dh": 4
+     },
+     "tenue": false,
+     "rapport": 5.88
+    },
+    {
+     "nom": "eau_peu_profonde",
+     "mesure": [
+      0.523,
+      0.054,
+      175
+     ],
+     "cible": [
+      0.7,
+      0.1,
+      182
+     ],
+     "ecart": {
+      "dL": -0.177,
+      "dC": -0.046,
+      "dh": 7
+     },
+     "tenue": false,
+     "rapport": 3.54
+    },
+    {
+     "nom": "eau_3_6m",
+     "mesure": [
+      0.457,
+      0.041,
+      212
+     ],
+     "cible": [
+      0.55,
+      0.1,
+      210
+     ],
+     "ecart": {
+      "dL": -0.093,
+      "dC": -0.059,
+      "dh": 2
+     },
+     "tenue": false,
+     "rapport": 2.95
+    },
+    {
+     "nom": "eau_lointaine",
+     "mesure": [
+      0.53,
+      0.042,
+      237
+     ],
+     "cible": [
+      0.48,
+      0.08,
+      245
+     ],
+     "ecart": {
+      "dL": 0.05,
+      "dC": -0.038,
+      "dh": 8
+     },
+     "tenue": false,
+     "rapport": 1.9
+    },
+    {
+     "nom": "rocher_mouille",
+     "mesure": [
+      0.469,
+      0.053,
+      68
+     ],
+     "cible": [
+      0.35,
+      0.02,
+      60
+     ],
+     "ecart": {
+      "dL": 0.119,
+      "dC": 0.033,
+      "dh": 8
+     },
+     "tenue": false,
+     "rapport": 2.38
+    },
+    {
+     "nom": "ciel_horizon",
+     "mesure": [
+      0.62,
+      0.032,
+      250
+     ],
+     "cible": [
+      0.9,
+      0.025,
+      240
+     ],
+     "ecart": {
+      "dL": -0.28,
+      "dC": 0.007,
+      "dh": 10
+     },
+     "tenue": false,
+     "rapport": 5.6
+    }
+   ],
+   "bilan": {
+    "tenues": "0/6",
+    "au_dela_de_2x": 5,
+    "L_max": 0.62,
+    "L_min": 0.457,
+    "etendue": 0.163
+   }
+  },
+  "apres_u1": {
+   "image": "Crique_Jour.png",
+   "temoin": "T2_Crique",
+   "moment": "jour",
+   "pastilles": [
+    {
+     "nom": "sable_sec",
+     "mesure": [
+      0.652,
+      0.076,
+      80
+     ],
+     "cible": [
+      0.8,
+      0.05,
+      82
+     ],
+     "ecart": {
+      "dL": -0.148,
+      "dC": 0.026,
+      "dh": 2
+     },
+     "tenue": false,
+     "rapport": 2.96
+    },
+    {
+     "nom": "eau_peu_profonde",
+     "mesure": [
+      0.732,
+      0.052,
+      195
+     ],
+     "cible": [
+      0.7,
+      0.1,
+      182
+     ],
+     "ecart": {
+      "dL": 0.032,
+      "dC": -0.048,
+      "dh": 13
+     },
+     "tenue": false,
+     "rapport": 2.4
+    },
+    {
+     "nom": "eau_3_6m",
+     "mesure": [
+      0.649,
+      0.056,
+      223
+     ],
+     "cible": [
+      0.55,
+      0.1,
+      210
+     ],
+     "ecart": {
+      "dL": 0.099,
+      "dC": -0.044,
+      "dh": 13
+     },
+     "tenue": false,
+     "rapport": 2.2
+    },
+    {
+     "nom": "eau_lointaine",
+     "mesure": [
+      0.752,
+      0.05,
+      233
+     ],
+     "cible": [
+      0.48,
+      0.08,
+      245
+     ],
+     "ecart": {
+      "dL": 0.272,
+      "dC": -0.03,
+      "dh": 12
+     },
+     "tenue": false,
+     "rapport": 5.44
+    },
+    {
+     "nom": "rocher_mouille",
+     "mesure": [
+      0.615,
+      0.071,
+      71
+     ],
+     "cible": [
+      0.35,
+      0.02,
+      60
+     ],
+     "ecart": {
+      "dL": 0.265,
+      "dC": 0.051,
+      "dh": 11
+     },
+     "tenue": false,
+     "rapport": 5.3
+    },
+    {
+     "nom": "ciel_horizon",
+     "mesure": [
+      0.841,
+      0.029,
+      238
+     ],
+     "cible": [
+      0.9,
+      0.025,
+      240
+     ],
+     "ecart": {
+      "dL": -0.059,
+      "dC": 0.004,
+      "dh": 2
+     },
+     "tenue": false,
+     "rapport": 1.18
+    }
+   ],
+   "bilan": {
+    "tenues": "0/6",
+    "au_dela_de_2x": 5,
+    "L_max": 0.841,
+    "L_min": 0.615,
+    "etendue": 0.226
+   }
+  }
+ },
+ "nuit_T3_Capyville": {
+  "image": "Nuit_Capyville.png",
+  "temoin": "T3n_Capyville_nuit",
+  "moment": "nuit",
+  "pastilles": [
+   {
+    "nom": "ciel_horizon",
+    "mesure": [
+     0.323,
+     0.037,
+     247
+    ],
+    "cible": [
+     0.32,
+     0.05,
+     262
+    ],
+    "ecart": {
+     "dL": 0.003,
+     "dC": -0.013,
+     "dh": 15
+    },
+    "tenue": true,
+    "rapport": 0.75
+   },
+   {
+    "nom": "herbe_lune",
+    "mesure": [
+     0.178,
+     0.013,
+     246
+    ],
+    "cible": [
+     0.24,
+     0.03,
+     215
+    ],
+    "ecart": {
+     "dL": -0.062,
+     "dC": -0.017,
+     "dh": 31
+    },
+    "tenue": false,
+    "rapport": 1.55
+   },
+   {
+    "nom": "sol_hors_lumiere",
+    "mesure": [
+     0.178,
+     0.007,
+     202
+    ],
+    "cible": [
+     0.13,
+     0.02,
+     255
+    ],
+    "ecart": {
+     "dL": 0.048,
+     "dC": -0.013,
+     "dh": 53
+    },
+    "tenue": false,
+    "rapport": 2.65
+   },
+   {
+    "nom": "montagne_2km",
+    "mesure": [
+     0.212,
+     0.024,
+     259
+    ],
+    "cible": [
+     0.2,
+     0.03,
+     262
+    ],
+    "ecart": {
+     "dL": 0.012,
+     "dC": -0.006,
+     "dh": 3
+    },
+    "tenue": true,
+    "rapport": 0.3
+   },
+   {
+    "nom": "montagne_lune",
+    "mesure": [
+     0.176,
+     0.024,
+     259
+    ],
+    "cible": [
+     0.2,
+     0.03,
+     262
+    ],
+    "ecart": {
+     "dL": -0.024,
+     "dC": -0.006,
+     "dh": 3
+    },
+    "tenue": true,
+    "rapport": 0.48
+   },
+   {
+    "nom": "papier",
+    "mesure": [
+     0.85,
+     0.044,
+     76
+    ],
+    "cible": [
+     0.86,
+     0.12,
+     72
+    ],
+    "ecart": {
+     "dL": -0.01,
+     "dC": -0.076,
+     "dh": 4
+    },
+    "tenue": false,
+    "rapport": 3.8
+   },
+   {
+    "nom": "tache_sol",
+    "mesure": [
+     0.467,
+     0.075,
+     64
+    ],
+    "cible": [
+     0.42,
+     null,
+     null
+    ],
+    "ecart": {
+     "dL": 0.047
+    },
+    "tenue": true,
+    "rapport": 0
+   }
+  ],
+  "bilan": {
+   "tenues": "4/7",
+   "au_dela_de_2x": 2,
+   "L_max": 0.85,
+   "L_min": 0.176,
+   "etendue": 0.674
+  }
+ },
+ "nuit_arete": [
+  {
+   "nom": "ciel_horizon",
+   "L": 0.269,
+   "C": 0.033,
+   "teinte": 256
+  },
+  {
+   "nom": "face_arete_lune",
+   "L": 0.192,
+   "C": 0.019,
+   "teinte": 260
+  },
+  {
+   "nom": "sommet",
+   "L": 0.139,
+   "C": 0.018,
+   "teinte": 258
+  },
+  {
+   "nom": "sol_hors_lumiere",
+   "L": 0.193,
+   "C": 0.007,
+   "teinte": 204
+  }
+ ],
+ "references_nuit": {
+  "image26_veille": {
+   "ciel_haut": 0.255,
+   "brume_horizon": 0.363,
+   "sol_hors_lumiere": 0.194,
+   "flaque_lampe": 0.316
+  },
+  "ref15_aurore": {
+   "ciel_bas": 0.393,
+   "neige_lune": 0.564,
+   "silhouette": 0.269
+  },
+  "image24_veille": {
+   "halo_lanterne": 0.474,
+   "sol_hors_lumiere": 0.078
+  }
+ }
+}

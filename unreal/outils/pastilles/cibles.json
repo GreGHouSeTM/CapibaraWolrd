@@ -1,0 +1,6 @@
+{"_source": "docs/BIBLE-VISUELLE.md §3.1 (Jour, Nuit) et §3.2 (côte), §6.4 (lanternes) ; L / C / h OKLab ; tolérances L 0,05, C 0,02, h 10° (20° si C < 0,04)",
+ "jour": {"herbe_soleil": [0.62, 0.115, 125], "herbe_ombre": [0.40, 0.06, 150], "ciel_horizon": [0.90, 0.025, 240], "roche_soleil": [0.66, 0.02, 75],
+          "montagne_2km": [0.68, 0.045, 235], "neige_soleil": [0.92, 0.035, 70], "sable_sec": [0.80, 0.05, 82], "eau_peu_profonde": [0.70, 0.10, 182],
+          "eau_3_6m": [0.55, 0.10, 210], "eau_lointaine": [0.48, 0.08, 245], "rocher_mouille": [0.35, 0.02, 60]},
+ "nuit": {"herbe_lune": [0.24, 0.03, 215], "sol_hors_lumiere": [0.13, 0.02, 255], "ciel_horizon": [0.32, 0.05, 262], "montagne_2km": [0.20, 0.03, 262],
+          "papier": [0.86, 0.12, 72], "tache_sol": [0.42, null, null], "montagne_lune": [0.20, 0.03, 262]}}

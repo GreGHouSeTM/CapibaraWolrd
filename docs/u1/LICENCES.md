@@ -15,3 +15,12 @@ Tous les assets ci-dessous permettent la vente du jeu. Aucun asset « personnel 
 | Eau | plugin Water d'Epic (moteur), matériaux par défaut du plugin | licence du moteur Unreal, 0 € | UE 5.9 | — | rivières, lacs, mer, post-process sous-marin | captures sous l'eau et à mi-eau |
 
 Textures du sol : inchangées depuis la démo (Poly Haven et ambientCG, CC0), voir `COMPTE-RENDU.md`.
+
+## Clôture U1 (2026-12-01, poste unreal-monde)
+
+| Asset | Source | Licence, coût | Outil, date | Contenu | Usage | Tests |
+| --- | --- | --- | --- | --- | --- | --- |
+| Lanternes PROVISOIRES (×5 : poteau, potence, papier, toit) | faites par le studio : `unreal/py/18_nuit.py`, formes de base du moteur (cylindre, cube, cône) | studio + moteur, 0 € | UE 5.9, 2026-12-01 | 4 formes de base par lanterne, 2 matériaux constants (`M_Lanterne_Bois`, `M_Lanterne_Papier` émissif × `MPC_Ambiance.Nuit`), 1 lumière ponctuelle 2 700 K | lecture de nuit à Capyville ; à remplacer par les lanternes modélisées (U2) | contact au sol par lancer de rayon ; ombre du poteau vérifiée en capture |
+| Ciel, lune, brouillard, police Roboto du HUD | moteur Unreal (SkyAtmosphere, lumière directionnelle, brouillard de hauteur, `/Engine/EngineFonts/Roboto`) | licence du moteur Unreal, 0 € | UE 5.9 | — | jour / nuit, nom de région | — |
+
+Aucun asset téléchargé ni Fab pour cette passe. Le plugin Fab est **désactivé** dans le projet (sa DLL non signée est bloquée par Smart App Control).

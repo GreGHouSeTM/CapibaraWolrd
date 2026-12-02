@@ -1,8 +1,7 @@
 # U1 étape 10 : graphes du capybara provisoire et du HUD (après 09_personnage.py et une sauvegarde : voir l'en-tête de 09).
 # - ZQSD/WASD + souris, Maj pour courir (11 m/s : l'île fait 8 km), Espace pour sauter.
 # - Menu « Aller à » : touches 1 à 8 → téléportation vers les 8 destinations ; chaque point d'arrivée est posé sur le sol par un lancer
-#   de rayon fait ici, dans l'éditeur (+1 m) ; le nom de la région s'affiche 4 s à l'écran (PrintString : à remplacer par le HUD
-#   avant l'empaquetage Shipping), Tab affiche la liste (BP_HUDMonde).
+#   de rayon fait ici, dans l'éditeur (+1 m) ; le nom de la région est affiché par le HUD (19_graphes_nuit.py), Tab affiche la liste.
 # - Filet de sécurité : sous -60 m (sous le fond de la mer), « CHUTE » dans le journal et retour à Capyville.
 # - Ligne de commande (jeu autonome) : -aller=<id>, -vue=<Vue_xxx>, -marche, -duree=<s> (profil CSV, capture, fermeture).
 import json
@@ -29,8 +28,8 @@ def rot(yaw):
     return '(struct :`Yaw` %.1f)' % yaw
 def tp(i):
     _, nom, p, yw = dest[i]
-    return ('(`self.K2_TeleportTo` %s %s) (`Controller.SetControlRotation` (`GameplayStatics.GetPlayerController` 0) %s) '
-            '(`KismetSystemLibrary.PrintString` "%s" true false (struct :`R` 1.0 :`G` 0.85 :`B` 0.55 :`A` 1.0) 4.0)') % (vec(p), rot(yw), rot(yw), nom.replace('"', ''))
+    # (2026-12-01) plus de PrintString : le nom de la région est affiché par le HUD (19_graphes_nuit.py), en Development comme en Shipping
+    return ('(`self.K2_TeleportTo` %s %s) (`Controller.SetControlRotation` (`GameplayStatics.GetPlayerController` 0) %s)') % (vec(p), rot(yw), rot(yw))
 touches = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight']
 ev_touches = ''.join('\n(event `Key|%s` (:`Pressed` %s))' % (k, tp(i)) for i, k in enumerate(touches))
 br = '(if (== aller "%s") %s' % (dest[0][0], tp(0))
@@ -84,6 +83,7 @@ DSL = r'''
     %s))
 ''' % (ev_touches, tp(0), br, tp(0))
 res = {}
+ECRIRE_HUD = False  # (2026-12-01) le HUD est écrit par 19_graphes_nuit.py (nom de région en fondu, aide, liste Tab)
 APERCU = bool(globals().get('ARGS')) and ARGS[0] == 'apercu'  # relecture du DSL sans écrire (une écriture refusée fait planter l'éditeur)
 if APERCU:
     open('C:/Users/greg7/Documents/CLAUDE/CapyWorld-UE/Saved/dsl_capy.txt', 'w', encoding='utf-8').write(DSL)
@@ -107,12 +107,12 @@ DSL_HUD = r'''
 if APERCU:
     open('C:/Users/greg7/Documents/CLAUDE/CapyWorld-UE/Saved/dsl_hud.txt', 'w', encoding='utf-8').write(DSL_HUD)
 try:
-    if APERCU:
-        raise RuntimeError('apercu')
+    if APERCU or not ECRIRE_HUD:
+        raise RuntimeError('apercu' if APERCU else 'HUD : voir 19_graphes_nuit.py')
     res['hud'] = str(await call_tool('BlueprintToolsets.BlueprintDslToolset.Write', assetPath=D + 'BP_HUDMonde', dsl=DSL_HUD))[:700]
 except Exception as e:
     res['hud'] = 'ERREUR : ' + str(e)[:1500]
-for p in (() if APERCU else ('BP_CapyProvisoire', 'BP_HUDMonde')):
+for p in (() if APERCU else ('BP_CapyProvisoire',)):
     b = unreal.load_asset(D + p)
     unreal.BlueprintEditorLibrary.compile_blueprint(b)
     unreal.EditorAssetLibrary.save_loaded_asset(b)

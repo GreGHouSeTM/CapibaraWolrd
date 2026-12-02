@@ -1,0 +1,82 @@
+{
+ "outil": "node unreal/outils/analyse_csv.cjs <csv> 2 (2 premières secondes ignorées) ; version EMPAQUETÉE Development, 1920x1080 plein écran, Épique, sur secteur, 2026-12-02",
+ "mesures": {
+  "capyville_jour": {
+   "images": 1211,
+   "duree_s": 18.4,
+   "fps_moyen": 65.9,
+   "temps_image_moyen_ms": 15.17,
+   "p50_ms": 14.85,
+   "p95_ms": 17.46,
+   "p99_ms": 19.22,
+   "fps_p95": 57.3,
+   "gpu_moyen_ms": 13.88,
+   "gpu_p95_ms": 14.79,
+   "thread_jeu_moyen_ms": 2.79,
+   "thread_rendu_moyen_ms": 14.87,
+   "images_plus_de_50ms": 1
+  },
+  "capyville_nuit": {
+   "images": 1090,
+   "duree_s": 18.5,
+   "fps_moyen": 58.9,
+   "temps_image_moyen_ms": 16.97,
+   "p50_ms": 16.61,
+   "p95_ms": 18.76,
+   "p99_ms": 20.24,
+   "fps_p95": 53.3,
+   "gpu_moyen_ms": 15.56,
+   "gpu_p95_ms": 16.51,
+   "thread_jeu_moyen_ms": 3.19,
+   "thread_rendu_moyen_ms": 16.52,
+   "images_plus_de_50ms": 1
+  },
+  "crique_jour": {
+   "images": 1125,
+   "duree_s": 18.4,
+   "fps_moyen": 61.1,
+   "temps_image_moyen_ms": 16.36,
+   "p50_ms": 15.6,
+   "p95_ms": 24.1,
+   "p99_ms": 27.3,
+   "fps_p95": 41.5,
+   "gpu_moyen_ms": 15.11,
+   "gpu_p95_ms": 16.36,
+   "thread_jeu_moyen_ms": 2.91,
+   "thread_rendu_moyen_ms": 15.98,
+   "images_plus_de_50ms": 1
+  },
+  "crique_nuit": {
+   "images": 1057,
+   "duree_s": 18.4,
+   "fps_moyen": 57.5,
+   "temps_image_moyen_ms": 17.39,
+   "p50_ms": 16.79,
+   "p95_ms": 25.64,
+   "p99_ms": 29.72,
+   "fps_p95": 39,
+   "gpu_moyen_ms": 15.99,
+   "gpu_p95_ms": 17.47,
+   "thread_jeu_moyen_ms": 2.89,
+   "thread_rendu_moyen_ms": 17.04,
+   "images_plus_de_50ms": 1
+  },
+  "crique_jour_sans_eau": {
+   "images": 1345,
+   "duree_s": 18.3,
+   "fps_moyen": 73.4,
+   "temps_image_moyen_ms": 13.63,
+   "p50_ms": 13.12,
+   "p95_ms": 19.59,
+   "p99_ms": 21.89,
+   "fps_p95": 51.1,
+   "gpu_moyen_ms": 12.47,
+   "gpu_p95_ms": 13.43,
+   "thread_jeu_moyen_ms": 2.64,
+   "thread_rendu_moyen_ms": 13.38,
+   "images_plus_de_50ms": 1
+  }
+ },
+ "cout_eau_ms": 2.64,
+ "cout_nuit_capyville_ms": 1.68
+}

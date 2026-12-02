@@ -21,7 +21,8 @@ Ecrire "$Racine\CapyWorld.uproject" @'
 		{ "Name": "PythonScriptPlugin", "Enabled": true },
 		{ "Name": "EditorScriptingUtilities", "Enabled": true },
 		{ "Name": "Landmass", "Enabled": true },
-		{ "Name": "Water", "Enabled": true }
+		{ "Name": "Water", "Enabled": true },
+		{ "Name": "Fab", "Enabled": false }
 	]
 }
 '@
