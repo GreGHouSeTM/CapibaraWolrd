@@ -47,9 +47,9 @@
    - Hors du masque, on recopie bit à bit, comme pour la zone ouverte du Terrain v3. Une fois décodé en mètres, **l'écart doit être de 0 m** au demi-pas de codage près.
    - Ce n'est pas un simple étirement vertical (ça ferait un cône lisse). Le massif est refait avec vallons, replats, crêtes, barres rocheuses, couloirs et éboulis. Il est érodé avec la même loi que le reste de l'île.
 3. **Voie normale de l'Aurore**, depuis l'arête de Capyville (§2.2 de MONTAGNE-AURORE) :
-   - environ 4 km en lacets ;
-   - pente médiane de 18 à 28 °, jamais plus de 35 ° sur l'itinéraire, rien au-delà de 41 ° ;
-   - durée de marche pure de 18 à 22 min selon le modèle de vitesse ;
+   - 3,8 à 4,5 km en lacets, avec des traversées et des replats (correction du client) ;
+   - pente médiane de 14 à 20 °, jamais plus de 35 ° sur l'itinéraire, rien au-delà de 41 ° ;
+   - durée de marche pure de 25 à 30 min selon le modèle de vitesse ;
    - mesures sur la collision réelle (`unreal/py/14_sentier_mesure.py` à adapter).
 4. **Neige et matières.**
    - Le masque de neige du générateur monte avec le relief : neige dès 800 m environ sur l'Aurore, dôme du Mont des Neiges blanc, Dent du Loup sombre et peu enneigée.
