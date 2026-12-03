@@ -54,3 +54,10 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/archives/three-js/P
 - Ruelle étagée (murs de pierres sèches moussues, escaliers usés, maisons à plusieurs niveaux) et rue marchande (dalles au centre d'un chemin de terre mouillée, étals, repère au bout d'un grand escalier) : transmises au plan 2D U2.1.
 - **Intérieurs visitables** (maison, échoppe de poterie, restaurant de ramen avec vapeur) : référence pour la ligne « Interior mapping et intérieurs explorables » ci-dessus. En U2, le plan marque seulement les bâtiments qui en auront un.
 - **Les mêmes intérieurs avec des capybaras** (`4-interieurs-capybaras.webp`) : c'est la référence de ton pour les PNJ. Ils se tiennent debout, en vêtements du quotidien, avec une tête naturelle adoucie comme le héros, et chacun a son métier (potier âgé au pelage gris, cuisinier de ramen au bandeau). Ce n'est pas un équipement du héros. À reprendre dans la planche des PNJ (U2a, variantes) et dans le générateur de PNJ.
+
+## 2026-12-03 — références montagne du client (privées : `docs/references/prive/aurore-client-2026-12-03/`)
+- Relief (massif à plusieurs pointes, falaises à diaclases, vire au bord du vide, neige selon la pente) : transmis à la fiche `U2-aurore-1250.md`.
+- **Nuage chapeau** (lenticulaire) accroché au sommet de l'Aurore : effets du sommet et météo.
+- **Pins tordus accrochés aux vires et aux corniches**, givre sur la végétation et sur le sentier : passe végétation de la montagne.
+- **Rapaces qui planent** sous le sommet : faune légère (U3).
+- Rizières en terrasses saupoudrées de neige, fumée des cheminées du village vue d'en haut : saisons et vie du village.
