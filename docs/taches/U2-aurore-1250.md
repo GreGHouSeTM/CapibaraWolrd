@@ -14,6 +14,29 @@
 | Dent du Loup | 723 m | **820 m ± 10** | aiguille sombre, face nord en falaise |
 | Crêtes Blanches, Pointe du Levant, Fuji, tout le reste | — | **inchangés** | — |
 
+## Correction du client (2026-12-03, après la première passe) : elle fait foi
+- **Les références d'images inspirent, elles ne se copient pas.** On respecte d'abord **notre lore et notre travail** : `docs/MONTAGNE-AURORE.md` §3 à §5 et `docs/BIBLE-MONDE.md`.
+- Ce que le relief doit porter :
+  - **Le Pic de l'Aurore reste UN sommet maître lisible.** On ne veut pas d'un massif à plusieurs pointes égales. L'« Épaule » (l'ancien sommet) est acceptable comme épaulement nettement plus bas, mais pas comme une deuxième pointe concurrente.
+  - **La Dent du Loup reste une aiguille sombre**, et le Mont des Neiges un dôme neigeux.
+  - **Les 7 étages du §3**, dans cet ordre :
+    1. forêt et torrent ;
+    2. replats des lacs d'altitude (Lac de Cristal, Lacs Jumeaux reliés par un gué) ;
+    3. **alpages en pente douce** pour le chalet d'estive ;
+    4. limite des arbres ;
+    5. pierrier, barres et refuge vers 950 m ;
+    6. névés et glacier, avec le Col du Névé vers 1 150 m ;
+    7. **arête sommitale de 2 à 5 m, vide des deux côtés**, puis le sommet (croix, Pierre-Vapeur).
+  - Un **seuil** (verrou, ressaut ou col) à chaque changement d'étage, et un **replat tous les 60 à 100 m de dénivelé**. Ces replats et ces bancs de terrain priment sur les faces raides : les falaises vont là où le lore n'a pas besoin de marcher.
+  - Les lieux du §5 doivent avoir un emplacement plausible, même s'ils ne sont pas construits : verrou et cascade, mine, grottes, belvédère des neiges, pierrier, crevasse.
+- **Voie normale plus longue : le client la préfère longue.** Cibles :
+  - **3,8 à 4,5 km** et **25 à 30 min de marche pure** ;
+  - pente médiane de **14 à 20°** ;
+  - plus de lacets, des traversées et des replats ;
+  - jamais plus de 35° sur le tracé, rien au-delà de 41°.
+- Ce qu'on garde des images du client : le caractère de la roche (falaises à diaclases, avancées ocre), la neige qui tient sur les replats et pas sur les parois, une vire au bord du vide sur un tronçon, et le cadrage du village vu d'en haut avec la montagne derrière.
+- Ta planche finale compare d'abord le relief **au lore** : étages, profil en long et lieux. Les images ne viennent qu'ensuite.
+
 ## Méthode
 1. **Codage des hauteurs.**
    - Choisir le pas le plus fin qui couvre au moins 1 300 m, par exemple `OFFSET −60`, et un pas d'environ 0,021 m. L'échelle Z du Landscape suit ce choix.
