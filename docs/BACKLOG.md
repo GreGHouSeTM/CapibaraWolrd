@@ -49,3 +49,7 @@ Chaque idée a une Alpha visée (feuille de route dans `docs/archives/three-js/P
 - **Traces de pas qui déforment le sol** (neige, sable, sable mouillé, boue), qui restent puis s'effacent (vent, marée). Technique Unreal à mesurer. Visée : passe « matières et eau », puis le désert. Note : `docs/veille/VIDEO-NATURE-2026-12-03.md`.
 - **Faune légère** (lapins, oiseaux) qui fuit à l'approche. Visée : U3.
 - **Sable mouillé réfléchissant et écume de bord qui va et vient** sur la crique. Visée : passe « eau ».
+
+## 2026-12-03 — références d'ambiance du client pour Capyville (privées : `docs/references/prive/capyville-ambiance-2026-12-03/`)
+- Ruelle étagée (murs de pierres sèches moussues, escaliers usés, maisons à plusieurs niveaux) et rue marchande (dalles au centre d'un chemin de terre mouillée, étals, repère au bout d'un grand escalier) : transmises au plan 2D U2.1.
+- **Intérieurs visitables** (maison, échoppe de poterie, restaurant de ramen avec vapeur) : référence pour la ligne « Interior mapping et intérieurs explorables » ci-dessus. En U2, le plan marque seulement les bâtiments qui en auront un.
