@@ -1,6 +1,6 @@
 # Le Pic de l'Aurore et les Clarines : dossier de conception de la montagne
 
-> **Mise à jour du 2026-12-02 (ère Unreal).** Le gameplay de la montagne reste valable : voie normale, Pierre-Vapeur, chutes douces, escalade marquée, froid et manteau. **L'altitude (1 250 m) et la position du sommet sont remplacées par le Terrain v3** : 960 m, avec un sentier de 2 km depuis l'arête de Capyville.
+> **Mise à jour du 2026-12-02 (ère Unreal).** Le gameplay de la montagne reste valable : voie normale, Pierre-Vapeur, chutes douces, escalade marquée, froid et manteau. Le Terrain v3 avait ramené le sommet à 960 m à cause du plafond de codage. **Le 2026-12-03, le client confirme 1 250 m** (option B du §2.3), à rétablir par calque local avant le blockout du village.
 
 Dossier de l'agent Montagne (level design et gameplay de la montagne), à soumettre au client **avant** toute construction du relief.
 C'est la tranche verticale de la montagne : un seul massif, conçu puis construit au niveau maximum, qui servira de modèle aux autres
