@@ -38,9 +38,9 @@ const LIGNES = [
   ['Lisibilité : niveaux du village', '1 (tout à 17,5–18,4 m)', '6 étages : place 21,85 · parvis 24,1 · terrasses 29–32 · chemin haut 36,6 · pagode 44,6 · sanctuaire 46', 'b'],
   ['Repère visible de loin', 'pagode sur une butte rapportée', 'pagode sur le nez naturel de l’éperon, vue depuis la Grand-Rue', 'b'],
   ['Vue de l’Aurore depuis la place', f1(aA.el) + '° (dégagée de ' + f1(aA.degage) + '°), ' + f1(aA.L / 1000) + ' km', f1(aB.el) + '° (dégagée de ' + f1(aB.degage) + '°), ' + f1(aB.L / 1000) + ' km', 'b'],
-  ['Belvédère W2 (−430, −570), soleil au cap 110', 'village au cap ' + Math.round(w2A) + ' : ' + Math.round(Math.abs(110 - w2A)) + '° du soleil', 'village au cap ' + Math.round(w2B) + ' : ' + Math.round(Math.abs(110 - w2B)) + '° du soleil (lumière latérale) → décision D2bis', 'a'],
+  ['Belvédère W2 (−430, −570), soleil au cap 110', 'village au cap ' + Math.round(w2A) + ' : ' + Math.round(Math.abs(110 - w2A)) + '° du soleil', 'village au cap ' + Math.round(w2B) + ' : ' + Math.round(Math.abs(110 - w2B)) + '° du soleil (lumière latérale) → D2bis décidée le 2026-12-03 : W2 gardé', 'a'],
   ['Eau : chute dans le village', f1(chute(t1)) + ' m, quais continus', f1(chute(t2)) + ' m : résurgence, cascades, roue à augets, étang de doline', 'b'],
-  ['Méandres (sinuosité max sur 60 m) ; quais', CT.v1.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + Math.round(CT.v1.R8_berges.part_quai_longueur * 100) + ' % des rives', CT.v2.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + Math.round(CT.v2.R8_berges.part_quai_longueur * 100) + ' % (noyau ancien seul)', 'b'],
+  ['Méandres (sinuosité max sur 60 m) ; quais', CT.v1.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + Math.round(CT.v1.R8_berges.part_quai_longueur * 100) + ' % des rives', CT.v2_1.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + Math.round(CT.v2_1.R8_berges.part_quai_longueur * 100) + ' % (noyau ancien seul)', 'b'],
   ['Arête de l’Aurore (départ du sentier U1)', '738 m, 16 % du tracé > 25 %, lacets à faire', f0(ch['chemin-aurore'].longueur) + ' m en ' + ch['chemin-aurore'].coudes + ' coudes, ' + Math.round(ch['chemin-aurore'].part_au_dessus_25 * 100) + ' % > 25 %', 'b'],
   ['Vallée de la Brèche (vers la crique)', '1 035 m', f0(ch['chemin-breche'].longueur) + ' m', 'b'],
   ['Relief local ajouté (calque, dans l’emprise)', f0(Math.round(vA / 100) * 100) + ' m³', f0(Math.round(vB / 100) * 100) + ' m³, 0 hors emprise (le village suit la pente)', 'b'],
@@ -82,7 +82,7 @@ const geo = {
     cone(-430, -570, w2A, 3, Math.hypot(430, 570), 'rgba(200,60,40,0.22)');
     cone(-430, -570, w2B, 3, 690, 'rgba(40,90,160,0.22)');
     g.beginPath(); g.arc(X(-430), Z(-570), 6, 0, 7); g.fillStyle = '#1c3a5a'; g.fill(); txt('belvédère W2', -430, -592, { f: 13, c: '#1c3a5a' });
-    g.beginPath(); g.arc(X(-1000), Z(92), 6, 0, 7); g.fillStyle = '#1c3a5a'; g.fill(); txt('Belvédère de la Brèche (option D2bis)', -1000, 70, { f: 12, c: '#1c3a5a' });
+    g.beginPath(); g.arc(X(-1000), Z(92), 6, 0, 7); g.fillStyle = '#1c3a5a'; g.fill(); txt('Belvédère de la Brèche (option écartée)', -1000, 70, { f: 12, c: '#1c3a5a' });
     // eau
     ligne(geo.t1, 'rgba(70,120,190,0.55)', 3, [5, 4]); ligne(geo.t2, '#3f7fb3', 3.5); poly(geo.etang, '#5b9fd0', '#3f7fb3', 1.5);
     // site (a)
@@ -120,8 +120,8 @@ const geo = {
     }
     y += 4; g.fillStyle = '#2a241c'; g.font = 'bold 17px "Segoe UI", sans-serif'; g.fillText('Choix : (b) l’Éperon', LX, y); y += 22;
     y = wrap('Le client accepte la colline « si elle s’y prête » : elle s’y prête. Le relief naturel porte les terrasses, la butte du sanctuaire, la chute d’eau du moulin et l’étang ; le village suit la pente au lieu de la raboter (7 fois moins de relief ajouté). Fond vert : (b) meilleur ; rouge : (a) meilleur ; gris : égal.', LX, y, W - LX - 30, 13, '#3a332a') + 34;
-    g.fillStyle = '#2a241c'; g.font = 'bold 17px "Segoe UI", sans-serif'; g.fillText('À décider par le client (D2bis)', LX, y); y += 22;
-    y = wrap('Le belvédère W2 (−430, −570) regarde le village v2 de côté (soleil à 69°) : soit on le garde (lumière rasante sur les toits étagés, la pagode en silhouette), soit on ajoute le Belvédère de la Brèche (−1000, 92, 72 m), plein soleil dans le dos mais le noyau caché par le nez de l’éperon. Proposition : garder W2 et ajouter la vue de la rue marchande (pagode et sanctuaire au bout de la Grand-Rue).', LX, y, W - LX - 30, 13, '#3a332a') + 34;
+    g.fillStyle = '#2a241c'; g.font = 'bold 17px "Segoe UI", sans-serif'; g.fillText('Décidé par le client le 2026-12-03 (D2bis)', LX, y); y += 22;
+    y = wrap('Le belvédère W2 (−430, −570) regarde le village de côté (soleil à 69°) : lumière rasante sur les toits étagés, la pagode en silhouette. Le client a suivi la proposition : W2 est gardé et la vue de la rue marchande V_RueMarchande est ajoutée (pagode et sanctuaire au bout de la Grand-Rue). Le Belvédère de la Brèche (−1000, 92) est écarté : il cachait le noyau derrière le nez de l’éperon.', LX, y, W - LX - 30, 13, '#3a332a') + 34;
     g.fillStyle = '#2a241c'; g.font = 'bold 17px "Segoe UI", sans-serif'; g.fillText('Ce que (b) coûte', LX, y); y += 22;
     for (const t of ['22_relief_capyville.py : lire relief_u2_v2.png (ou lancer le générateur avec --installer)', '23_blockout_capyville.py : places en polygones, rues courbes, terrasses, murets, tunnel orienté, canaux du yubatake, bief, déversoir', '24_eau_capyville.py : contour réel de l’étang, berges par genre, perte', 'capyville_controle.mjs : emprise en polygone (et non plus 318 m autour de l’origine)', 'départ du joueur et Aller-à déplacés ; frame-test T1 inchangé (aucun ouvrage visible)']) y = wrap('• ' + t, LX, y, W - LX - 30, 13, '#3a332a') + 20;
     return c.toDataURL(webp ? 'image/webp' : 'image/png', 0.92);

@@ -1,0 +1,238 @@
+{
+ "note": "plan v2 livré le 2026-12-03, mesuré avec les règles réécrites",
+ "R1_rues_droites": {
+  "max_m": 47,
+  "rues_droites_40m_et_plus": [
+   "sando 47 m"
+  ],
+  "nombre_rues_droites": 1,
+  "autres_rues_max_m": 38,
+  "rues_au_dessus_38m": [
+   "sando"
+  ],
+  "par_rue": [
+   {
+    "id": "grand-rue",
+    "longueur": 68,
+    "droit_max": 31
+   },
+   {
+    "id": "rue-bains",
+    "longueur": 56,
+    "droit_max": 26
+   },
+   {
+    "id": "rue-haute",
+    "longueur": 107,
+    "droit_max": 30
+   },
+   {
+    "id": "ruelle-seaux",
+    "longueur": 69,
+    "droit_max": 38
+   },
+   {
+    "id": "ruelle-pruniers",
+    "longueur": 48,
+    "droit_max": 17
+   },
+   {
+    "id": "rue-terrasses",
+    "longueur": 129,
+    "droit_max": 30
+   },
+   {
+    "id": "chemin-haut",
+    "longueur": 77,
+    "droit_max": 26
+   },
+   {
+    "id": "ruelle-vapeur",
+    "longueur": 28,
+    "droit_max": 14
+   },
+   {
+    "id": "rue-moulin",
+    "longueur": 89,
+    "droit_max": 29
+   },
+   {
+    "id": "ruelle-forge",
+    "longueur": 47,
+    "droit_max": 24
+   },
+   {
+    "id": "ruelle-potiers",
+    "longueur": 72,
+    "droit_max": 33
+   },
+   {
+    "id": "sando",
+    "longueur": 71,
+    "droit_max": 47
+   }
+  ]
+ },
+ "R1b_detail": {
+  "part_pente_inf_8pct": 0.95,
+  "part_pente_inf_12_5pct": 1,
+  "au_dessus_12_5pct": []
+ },
+ "R1b_courbes_de_niveau": {
+  "part_pente_inf_5pct": 0.73,
+  "pente_max_hors_escaliers": 0.1,
+  "denivele_des_rues_m": 27.4,
+  "escaliers": 37
+ },
+ "R2_largeurs": {
+  "valeurs_distinctes": 49,
+  "min_m": 2,
+  "max_m": 6.8,
+  "cv": 0.31,
+  "rues_a_largeur_variable": "11 / 11"
+ },
+ "R2_places": [
+  {
+   "id": "parvis-sources",
+   "sommets": 11,
+   "aire_m2": 904,
+   "rectangularite": 0.78,
+   "angles_droits_ou_135": 2,
+   "ecart_type_angles_deg": 8
+  },
+  {
+   "id": "place-cerisier",
+   "sommets": 12,
+   "aire_m2": 787,
+   "rectangularite": 0.76,
+   "angles_droits_ou_135": 4,
+   "ecart_type_angles_deg": 10
+  }
+ ],
+ "R3_orientations": {
+  "maisons_sur_rue": 45,
+  "alignees_a_3deg": 10,
+  "tournees_avec_raison": [],
+  "tournees_sans_raison": 35,
+  "exemples_sans_raison": [
+   "chaya 37.4° (rue-haute)",
+   "l4 6.5° (ruelle-seaux)",
+   "n3 3.3° (ruelle-seaux)",
+   "v1 7° (ruelle-seaux)",
+   "l5 9.6° (ruelle-seaux)",
+   "n5 5.6° (ruelle-seaux)",
+   "l2 9.3° (ruelle-seaux)",
+   "v2 10.2° (ruelle-seaux)",
+   "y1 5.8° (rue-bains)",
+   "e7 6.7° (grand-rue)",
+   "e6 5.1° (grand-rue)",
+   "w1 18.3° (grand-rue)"
+  ],
+  "ecart_median_deg": 6.5,
+  "paires_voisines": 39,
+  "paires_paralleles_meme_rue": 9,
+  "paires_paralleles_autres": 1
+ },
+ "R4_retraits": {
+  "ouvrages_sur_rue": 47,
+  "min_m": 0.5,
+  "max_m": 5.6,
+  "moyenne_m": 2.6,
+  "cv": 0.52,
+  "valeurs_distinctes_0_5m": 11
+ },
+ "R4_grille_rues": {
+  "part_du_lineaire_dans_2_classes_dominantes": 0.2,
+  "classes_occupees": "18 / 18"
+ },
+ "R4_grille": {
+  "part_dans_les_2_classes_de_5deg_dominantes": 0.25,
+  "angles_distincts_a_5deg_pres": "16 / 18"
+ },
+ "R5_parcelles": {
+  "aire_min_m2": 9,
+  "aire_max_m2": 1287,
+  "mediane_m2": 402,
+  "cv": 0.55,
+  "rapport_max_min": 143,
+  "emprises_distinctes": 37,
+  "cv_emprises": 0.72
+ },
+ "R6_grappes": {
+  "grappes": 48,
+  "plus_grande": 6,
+  "tailles": "6 4 3 2 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1",
+  "isoles": 40,
+  "paires_de_grappes_voisines": 95,
+  "separees_par_une_rue_ou_une_place": 34,
+  "separees_par_l_eau": 0,
+  "separees_par_jardin_bambou_muret_rocher_arbre": 61,
+  "sans_separation": 0,
+  "exemples_sans": [],
+  "part_separee": 1,
+  "part_hors_rue_separee_par_jardin_muret": 1
+ },
+ "R7_hauteurs_toits": {
+  "hauteurs_d_egout_distinctes": 13,
+  "cv_hauteurs": 0.65,
+  "combinaisons_toit_etages": 8,
+  "formes_de_toit": "pignon, auvent, croupe, chaume, pagode",
+  "suite_max_de_toits_identiques": 2,
+  "detail": []
+ },
+ "R8_berges": {
+  "troncon_mesure_m": 328,
+  "variation_locale_pct": [
+   -19,
+   22
+  ],
+  "largeur_par_bief_m": {
+   "rapide": [
+    3.5,
+    6.2
+   ],
+   "quai": [
+    5.5,
+    8.2
+   ],
+   "naturel": [
+    6.3,
+    9.8
+   ],
+   "plaine": [
+    5.9,
+    9.2
+   ],
+   "roseliere": [
+    9.2,
+    10.4
+   ]
+  },
+  "part_quai_longueur": 0.15,
+  "murs_de_quai_m": 96,
+  "largeur_moyenne_m": 7.3,
+  "largeur_min_max_m": [
+   3.5,
+   10.4
+  ],
+  "variation_largeur_pct": [
+   -52,
+   42
+  ],
+  "sinuosite": 1.13,
+  "sinuosite_aval_80m": 1.25,
+  "sinuosite_par_fenetre_60m_max": 1.34,
+  "part_quai_mur": 0,
+  "pente_berges_naturelles": {
+   "min": 0.04,
+   "mediane": 0.12,
+   "max": 0.6,
+   "ecart_type": 0.07
+  },
+  "rugosite_trace_m": {
+   "gauche": 0.44,
+   "droite": 0.4
+  },
+  "plus_long_biseau_regulier_m": 4
+ }
+}

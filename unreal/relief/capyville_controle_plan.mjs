@@ -37,7 +37,7 @@ function ecartRects(A, Bq) { let m = Infinity; for (const [x, z] of coins(Bq)) m
 const ecartAngle90 = (a, b) => { let d = ((a - b) % 90 + 90) % 90; return Math.min(d, 90 - d); };
 
 // ---------------------------------------------------------------- lecture d'un plan → modèle commun
-function charger(version) {
+function charger(version, fJson, fPng) {
   if (version === 'v1') {
     const D = JSON.parse(readFileSync(path.join(DEPOT, 'unreal/donnees/capyville_blockout.json'), 'utf8'));
     const cal = existsSync(UE + 'capyville/relief_u2.png') ? lireCalque(UE + 'capyville/relief_u2.png') : null;
@@ -48,11 +48,12 @@ function charger(version) {
     const sep = { zones: [], murets: [], arbres: [], rochers: [], murs: D.murs_terrasse || [] };
     return { version, D, hf: relief(cal), rues, places: [{ id: 'place', poly: pl }], ouvrages: D.ouvrages.filter((o) => o.id !== 'belvedere'), torrent: D.torrent, sep, emprise: (x, z) => Math.hypot(x, z) <= 140 };
   }
-  const D = JSON.parse(readFileSync(path.join(DEPOT, 'unreal/donnees/capyville_plan_v2.json'), 'utf8'));
-  const cal = lireCalque(UE + 'capyville/relief_u2_v2.png');
+  const D = JSON.parse(readFileSync(fJson ?? path.join(DEPOT, 'unreal/donnees/capyville_plan_v2.json'), 'utf8'));
+  const cal = lireCalque(fPng ?? UE + 'capyville/relief_u2_v2.png');
   const rues = D.rues.filter((r) => !['chemin-cuvette', 'chemin-rizieres'].includes(r.id)).map((r) => ({ id: r.id, kind: r.kind, pts: r.pts, largeurs: r.largeurs }));
+  { const E = D.escaliers.filter((e) => /^(sando|mille-torii)/.test(e.id)).sort((a, b) => a.hBas - b.hBas); if (E.length) { const pts = [E[0].bas, ...E.map((e) => e.haut)]; rues.push({ id: 'sando', kind: 'sando', pts, largeurs: pts.map((_, k) => E[Math.min(k, E.length - 1)].largeur) }); } }
   const sep = { zones: D.zones.filter((z) => !['riziere', 'riziere-terrasse', 'verger'].includes(z.genre)), murets: D.murets, arbres: D.arbres_epars.concat(D.arbres), rochers: D.rochers, murs: D.murs_terrasse };
-  return { version: 'v2', D, hf: relief(cal), rues, places: D.places, ouvrages: D.ouvrages.filter((o) => o.id !== 'belvedere' && o.quartier !== 'etang' || o.id === 'chashitsu'), torrent: D.torrent, sep };
+  return { version, D, hf: relief(cal), rues, places: D.places, ouvrages: D.ouvrages.filter((o) => o.id !== 'belvedere' && o.quartier !== 'etang' || o.id === 'chashitsu'), torrent: D.torrent, sep };
 }
 
 // ---------------------------------------------------------------- mesures
@@ -64,7 +65,8 @@ function mesurer(M) {
   // R1 : plus long tronçon droit (tous les points à ≤ 0,5 m de la corde), par rue
   const droit = (ech) => { let best = 0; for (let a = 0; a < ech.length; a++) { for (let b = ech.length - 1; b > a + best; b--) { const A = ech[a], Bq = ech[b], L = Math.hypot(Bq.x - A.x, Bq.z - A.z) || 1; let ok = true; for (let q = a + 1; q < b; q++) { const C = ech[q]; const d = Math.abs((Bq.x - A.x) * (A.z - C.z) - (A.x - C.x) * (Bq.z - A.z)) / L; if (d > 0.5) { ok = false; break; } } if (ok) { best = Math.max(best, b - a); break; } } } return best; };
   const parRue = RU.map((r) => ({ id: r.id, longueur: Math.round(r.L), droit_max: droit(r.ech) }));
-  R.R1_rues_droites = { max_m: Math.max(...parRue.map((q) => q.droit_max)), rues_au_dessus_38m: parRue.filter((q) => q.droit_max > 38).map((q) => q.id), par_rue: parRue };
+  const droites = parRue.filter((q) => q.droit_max >= 40), autres = parRue.filter((q) => q.droit_max < 40);
+  R.R1_rues_droites = { max_m: Math.max(...parRue.map((q) => q.droit_max)), rues_droites_40m_et_plus: droites.map((q) => q.id + ' ' + q.droit_max + ' m'), nombre_rues_droites: droites.length, autres_rues_max_m: Math.max(0, ...autres.map((q) => q.droit_max)), rues_au_dessus_38m: parRue.filter((q) => q.droit_max > 38).map((q) => q.id), par_rue: parRue };
   // R1b : suivi des courbes de niveau (pente en long sur le relief final ; hors escaliers ; 5 m de base)
   { let total = 0, suit = 0, pmax = 0; const esc = (M.D.escaliers || []).map((e) => ({ P: [e.bas, e.haut], S: polyInfo([e.bas, e.haut]), l: e.largeur })).concat((M.D.ponts || []).filter((p) => p.a && p.b).map((p) => ({ P: [p.a, p.b], S: polyInfo([p.a, p.b]), l: (p.largeur || 3) + 2 }))); // escaliers, ponts et culées
     let s8 = 0, s12 = 0; const pires = [];
@@ -74,8 +76,8 @@ function mesurer(M) {
     R.R1b_courbes_de_niveau = { part_pente_inf_5pct: r2(suit / total), pente_max_hors_escaliers: r2(pmax), denivele_des_rues_m: r1(amplitude), escaliers: (M.D.escaliers || []).length };
   }
   // R2 : largeurs variées ; places irrégulières
-  { const ls = RU.flatMap((r) => r.ech.map((e) => e.l)); const distinctes = new Set(ls.map((l) => r1(l))).size; const intra = RU.map((r) => { const a = r.ech.map((e) => e.l); return Math.max(...a) - Math.min(...a); });
-    R.R2_largeurs = { valeurs_distinctes: distinctes, min_m: r1(Math.min(...ls)), max_m: r1(Math.max(...ls)), cv: r2(cv(ls)), rues_a_largeur_variable: intra.filter((v) => v >= 0.8).length + ' / ' + RU.length };
+  { const RV = RU.filter((r) => r.kind !== 'sando'); const ls = RV.flatMap((r) => r.ech.map((e) => e.l)); const distinctes = new Set(ls.map((l) => r1(l))).size; const intra = RV.map((r) => { const a = r.ech.map((e) => e.l); return Math.max(...a) - Math.min(...a); });
+    R.R2_largeurs = { valeurs_distinctes: distinctes, min_m: r1(Math.min(...ls)), max_m: r1(Math.max(...ls)), cv: r2(cv(ls)), rues_a_largeur_variable: intra.filter((v) => v >= 0.8).length + ' / ' + RV.length };
     R.R2_places = M.places.map((p) => { const P = p.poly; let best = Infinity; for (let a = 0; a < 180; a += 1) { const t = a * Math.PI / 180, ux = Math.cos(t), uz = Math.sin(t); const us = P.map(([x, z]) => x * ux + z * uz), vs = P.map(([x, z]) => -x * uz + z * ux); best = Math.min(best, (Math.max(...us) - Math.min(...us)) * (Math.max(...vs) - Math.min(...vs))); } const angs = P.map((q, k) => { const a = P[(k + P.length - 1) % P.length], c = P[(k + 1) % P.length]; const a1 = Math.atan2(a[1] - q[1], a[0] - q[0]), a2 = Math.atan2(c[1] - q[1], c[0] - q[0]); let d = Math.abs(a1 - a2) * 180 / Math.PI; return d > 180 ? 360 - d : d; });
       return { id: p.id, sommets: P.length, aire_m2: Math.round(airePoly(P)), rectangularite: r2(airePoly(P) / best), angles_droits_ou_135: angs.filter((a) => Math.abs(a - 90) < 4 || Math.abs(a - 135) < 4).length, ecart_type_angles_deg: Math.round(ecart(angs)) }; });
   }
@@ -83,14 +85,20 @@ function mesurer(M) {
   const OU = M.ouvrages.map((o) => { const Rr = rect(o); const fx = Math.sin(-o.lacet * Math.PI / 180), fz = Math.cos(-o.lacet * Math.PI / 180); const fac = [o.x + fx * o.d / 2, o.z + fz * o.d / 2];
     let best = null; for (const r of RU) { const p = proj(r.pts, r.S, fac[0], fac[1]); const l = r.largeurs[clamp(p.k, 0, r.largeurs.length - 1)]; const ret = p.d - l / 2; if (!best || ret < best.retrait) best = { rue: r.id, retrait: ret, side: p.side, s: p.s, tangente: Math.atan2(p.dz, p.dx) * 180 / Math.PI }; }
     return { o, R: Rr, ang: o.lacet, fac, ...best, surRue: best && best.retrait < 6 && best.retrait > -1 }; });
-  // R3 : orientations des voisins (écart de footprint ≤ 8 m) : écart d'angle modulo 90°
-  { let paires = 0, pareilles = 0, voulues = 0, violations = [];
-    for (let a = 0; a < OU.length; a++) for (let b = a + 1; b < OU.length; b++) { const A = OU[a], Bq = OU[b]; if (Math.hypot(A.o.x - Bq.o.x, A.o.z - Bq.o.z) > 30) continue; const g = ecartRects(A.R, Bq.R); if (g > 8) continue; paires++; const d = ecartAngle90(A.ang, Bq.ang); if (d < 8) { pareilles++; const voulu = (A.surRue && Bq.surRue && A.rue === Bq.rue && A.side === Bq.side && Math.abs(A.s - Bq.s) < 20) || (A.o.alignement && A.o.alignement === Bq.o.alignement); if (voulu) voulues++; else violations.push(`${A.o.id}/${Bq.o.id} ${r1(d)}°`); } }
-    R.R3_orientations = { paires_voisines: paires, paires_a_moins_de_8deg: pareilles, dont_alignement_voulu_le_long_d_une_rue: voulues, hors_alignement_voulu: violations.length, exemples: violations.slice(0, 12) };
+  // R3 (règle du client du 2026-12-03) : une maison s'oriente sur SA rue (façade ou pignon parallèle à la rue, ± 3°) ;
+  // elle n'est tournée que si elle a une raison écrite (angle de rue, pente, source, vue). Les maisons parallèles qui bordent la même rue sont voulues.
+  { const ecart90 = (a, b) => { let d = ((a - b) % 90 + 90) % 90; return Math.min(d, 90 - d); };
+    const surSaRue = OU.filter((q) => q.surRue && !['yatai', 'puits', 'ashiyu', 'temizuya', 'pagode'].includes(q.o.type)).map((q) => { let tang = q.tangente; if (q.o.rue) { const r = RU.find((x) => x.id === q.o.rue); if (r) { const p = proj(r.pts, r.S, q.fac[0], q.fac[1]); tang = Math.atan2(p.dz, p.dx) * 180 / Math.PI; } }
+      const ec = ecart90(q.ang, tang); return { id: q.o.id, rue: q.o.rue || q.rue, ecart: r1(ec), raison: q.o.raison_angle || null }; });
+    const tournees = surSaRue.filter((q) => q.ecart > 3), sansRaison = tournees.filter((q) => !q.raison);
+    let paires = 0, memeRue = 0, autres = 0; for (let a = 0; a < OU.length; a++) for (let b = a + 1; b < OU.length; b++) { const A = OU[a], Bq = OU[b]; if (Math.hypot(A.o.x - Bq.o.x, A.o.z - Bq.o.z) > 30 || ecartRects(A.R, Bq.R) > 8) continue; paires++; if (ecartAngle90(A.ang, Bq.ang) < 8) { if (A.surRue && Bq.surRue && (A.o.rue || A.rue) === (Bq.o.rue || Bq.rue)) memeRue++; else autres++; } }
+    R.R3_orientations = { maisons_sur_rue: surSaRue.length, alignees_a_3deg: surSaRue.length - tournees.length, tournees_avec_raison: tournees.filter((q) => q.raison).map((q) => q.id + ' ' + q.ecart + '°'), tournees_sans_raison: sansRaison.length, exemples_sans_raison: sansRaison.slice(0, 12).map((q) => q.id + ' ' + q.ecart + '° (' + q.rue + ')'), ecart_median_deg: r1(surSaRue.map((q) => q.ecart).sort((a, b) => a - b)[surSaRue.length >> 1] || 0), paires_voisines: paires, paires_paralleles_meme_rue: memeRue, paires_paralleles_autres: autres };
   }
   // R4 : retraits variés, pas de grille
   { const rets = OU.filter((q) => q.surRue).map((q) => q.retrait); const ang90 = OU.map((q) => ((q.ang % 90) + 90) % 90); const hist = new Array(18).fill(0); for (const a of ang90) hist[Math.floor(a / 5)]++; const top2 = hist.slice().sort((a, b) => b - a);
     R.R4_retraits = { ouvrages_sur_rue: rets.length, min_m: r1(Math.min(...rets)), max_m: r1(Math.max(...rets)), moyenne_m: r1(moy(rets)), cv: r2(cv(rets)), valeurs_distinctes_0_5m: new Set(rets.map((v) => Math.round(v * 2))).size };
+    // grille = réseau de rues parallèles et perpendiculaires : part du linéaire de rue (segments de 5 m, direction modulo 90°) dans les 2 classes de 5° dominantes
+    { const hr = new Array(18).fill(0); let n = 0; for (const r of RU) for (let k = 5; k < r.ech.length; k += 5) { const a = r.ech[k - 5], b = r.ech[k]; const ang = ((Math.atan2(b.z - a.z, b.x - a.x) * 180 / Math.PI) % 90 + 90) % 90; hr[Math.floor(ang / 5) % 18]++; n++; } const t2 = hr.slice().sort((a, b) => b - a); R.R4_grille_rues = { part_du_lineaire_dans_2_classes_dominantes: r2((t2[0] + t2[1]) / n), classes_occupees: hr.filter((h) => h > 0).length + ' / 18' }; }
     R.R4_grille = { part_dans_les_2_classes_de_5deg_dominantes: r2((top2[0] + top2[1]) / OU.length), angles_distincts_a_5deg_pres: hist.filter((h) => h > 0).length + ' / 18' };
   }
   // R5 : parcelles (cellules de Voronoï sur grille de 1 m, à ≤ 12 m d'une emprise, hors rues, places et eau)
@@ -153,30 +161,31 @@ function mesurer(M) {
   return R;
 }
 
-const res = { date: new Date().toISOString().slice(0, 10), regles: 'docs/u2/plan-2d/PLAN.md §4', v1: mesurer(charger('v1')), v2: mesurer(charger('v2')) };
+// trois plans : v1 rejeté ; v2 livré le 2026-12-03 avant la retouche du client (option --v2-livre <dossier> contenant capyville_plan_v2.json
+// et relief_u2_v2.png ; ses mesures sont gardées dans donnees/controle_plan_v2_livre.json) ; v2.1 = plan actuel
+const iL = process.argv.indexOf('--v2-livre'); const FIG = path.join(DEPOT, 'docs/u2/plan-2d/donnees/controle_plan_v2_livre.json');
+let v2l = null;
+if (iL > 0) { v2l = mesurer(charger('v2', path.join(process.argv[iL + 1], 'capyville_plan_v2.json'), path.join(process.argv[iL + 1], 'relief_u2_v2.png'))); writeFileSync(FIG, JSON.stringify({ note: 'plan v2 livré le 2026-12-03, mesuré avec les règles réécrites', ...v2l }, null, 1)); }
+else if (existsSync(FIG)) { const { note, ...m } = JSON.parse(readFileSync(FIG, 'utf8')); v2l = m; }
+const res = { date: new Date().toISOString().slice(0, 10), regles: 'docs/u2/plan-2d/PLAN.md §4 (R1 et R3 réécrites le 2026-12-03)', v1: mesurer(charger('v1')), v2_livre: v2l, v2_1: mesurer(charger('v2.1')) };
 writeFileSync(path.join(DEPOT, 'docs/u2/plan-2d/donnees/controle_plan.json'), JSON.stringify(res, null, 1));
 // tableau lisible
-const ligne = (n, a, b, c) => console.log(n.padEnd(58) + String(a).padEnd(26) + String(b).padEnd(26) + (c ?? ''));
-ligne('Règle', 'v1 (rejeté)', 'v2', 'cible');
-const v1 = res.v1, v2 = res.v2;
-ligne('R1 plus long tronçon de rue droit (m)', v1.R1_rues_droites.max_m, v2.R1_rues_droites.max_m, '≤ 38');
-ligne('R1b rues hors escaliers : part ≤ 5 % ; ≤ 8 %', v1.R1b_courbes_de_niveau.part_pente_inf_5pct + ' ; ' + v1.R1b_detail.part_pente_inf_8pct, v2.R1b_courbes_de_niveau.part_pente_inf_5pct + ' ; ' + v2.R1b_detail.part_pente_inf_8pct, '≤ 8 % : ≥ 0,85');
-ligne('R1b pente max hors escaliers', v1.R1b_courbes_de_niveau.pente_max_hors_escaliers, v2.R1b_courbes_de_niveau.pente_max_hors_escaliers, '≤ 0,125 (au-delà : marches)');
-ligne('R1b dénivelé des rues / escaliers', v1.R1b_courbes_de_niveau.denivele_des_rues_m + ' m / ' + v1.R1b_courbes_de_niveau.escaliers, v2.R1b_courbes_de_niveau.denivele_des_rues_m + ' m / ' + v2.R1b_courbes_de_niveau.escaliers, '');
-ligne('R2 largeurs distinctes ; min-max (m)', v1.R2_largeurs.valeurs_distinctes + ' ; ' + v1.R2_largeurs.min_m + '-' + v1.R2_largeurs.max_m, v2.R2_largeurs.valeurs_distinctes + ' ; ' + v2.R2_largeurs.min_m + '-' + v2.R2_largeurs.max_m, '');
-ligne('R2 rues à largeur variable', v1.R2_largeurs.rues_a_largeur_variable, v2.R2_largeurs.rues_a_largeur_variable, 'toutes');
-ligne('R2 places : rectangularité (1 = rectangle)', v1.R2_places.map((p) => p.rectangularite).join(' / '), v2.R2_places.map((p) => p.rectangularite).join(' / '), '≤ 0,85');
-ligne('R3 voisins orientés à < 8° (hors alignement voulu)', v1.R3_orientations.hors_alignement_voulu + ' / ' + v1.R3_orientations.paires_voisines, v2.R3_orientations.hors_alignement_voulu + ' / ' + v2.R3_orientations.paires_voisines, '0');
-ligne('R4 retraits min-max (cv)', v1.R4_retraits.min_m + '-' + v1.R4_retraits.max_m + ' (' + v1.R4_retraits.cv + ')', v2.R4_retraits.min_m + '-' + v2.R4_retraits.max_m + ' (' + v2.R4_retraits.cv + ')', 'cv ≥ 0,5');
-ligne('R4 grille : part dans 2 classes d’angle dominantes', v1.R4_grille.part_dans_les_2_classes_de_5deg_dominantes, v2.R4_grille.part_dans_les_2_classes_de_5deg_dominantes, '≤ 0,25');
-ligne('R5 parcelles min-max m² (cv)', v1.R5_parcelles.aire_min_m2 + '-' + v1.R5_parcelles.aire_max_m2 + ' (' + v1.R5_parcelles.cv + ')', v2.R5_parcelles.aire_min_m2 + '-' + v2.R5_parcelles.aire_max_m2 + ' (' + v2.R5_parcelles.cv + ')', 'cv ≥ 0,4');
-ligne('R5 emprises distinctes', v1.R5_parcelles.emprises_distinctes, v2.R5_parcelles.emprises_distinctes, '');
-ligne('R6 grappes ; paires voisines séparées (rue, eau ou jardin)', v1.R6_grappes.grappes + ' ; ' + v1.R6_grappes.part_separee, v2.R6_grappes.grappes + ' ; ' + v2.R6_grappes.part_separee, '≥ 0,9');
-ligne('R6 hors rue : séparées par jardin, bambou, muret, rocher', v1.R6_grappes.part_hors_rue_separee_par_jardin_muret, v2.R6_grappes.part_hors_rue_separee_par_jardin_muret, '≥ 0,8');
-ligne('R7 hauteurs distinctes ; toit×étages ; suite max', v1.R7_hauteurs_toits.hauteurs_d_egout_distinctes + ' ; ' + v1.R7_hauteurs_toits.combinaisons_toit_etages + ' ; ' + v1.R7_hauteurs_toits.suite_max_de_toits_identiques, v2.R7_hauteurs_toits.hauteurs_d_egout_distinctes + ' ; ' + v2.R7_hauteurs_toits.combinaisons_toit_etages + ' ; ' + v2.R7_hauteurs_toits.suite_max_de_toits_identiques, 'suite ≤ 3');
-ligne('R8 largeur : variation locale autour de la tendance (%)', v1.R8_berges.variation_locale_pct.join(' / '), v2.R8_berges.variation_locale_pct.join(' / '), '±10 à ±30');
-ligne('R8 largeur min-max sur le tronçon (m)', v1.R8_berges.largeur_min_max_m.join('-'), v2.R8_berges.largeur_min_max_m.join('-'), '');
-ligne('R8 sinuosité globale ; max sur 60 m ; part de quai', v1.R8_berges.sinuosite + ' ; ' + v1.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + v1.R8_berges.part_quai_longueur, v2.R8_berges.sinuosite + ' ; ' + v2.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + v2.R8_berges.part_quai_longueur, 'méandres ; quai ≤ 0,25');
-ligne('R8 pente des berges naturelles min/méd/max', Object.values(v1.R8_berges.pente_berges_naturelles).slice(0, 3).join(' / '), Object.values(v2.R8_berges.pente_berges_naturelles).slice(0, 3).join(' / '), 'variée');
-ligne('R8 rugosité du tracé (m, g/d)', v1.R8_berges.rugosite_trace_m.gauche + ' / ' + v1.R8_berges.rugosite_trace_m.droite, v2.R8_berges.rugosite_trace_m.gauche + ' / ' + v2.R8_berges.rugosite_trace_m.droite, '≥ 0,2');
-ligne('R8 plus long biseau régulier (m)', v1.R8_berges.plus_long_biseau_regulier_m, v2.R8_berges.plus_long_biseau_regulier_m, '≤ 10');
+const ligne = (n, a, b, c, d) => console.log(n.padEnd(56) + String(a).padEnd(22) + String(b).padEnd(22) + String(c).padEnd(22) + (d ?? ''));
+const L3 = (n, f, cible) => ligne(n, f(res.v1), res.v2_livre ? f(res.v2_livre) : '—', f(res.v2_1), cible);
+ligne('Règle', 'v1 (rejeté)', 'v2 (livré)', 'v2.1 (retouche)', 'cible');
+L3('R1 rues droites ≥ 40 m ; la plus longue ; autres ≤', (V) => V.R1_rues_droites.nombre_rues_droites + ' ; ' + V.R1_rues_droites.max_m + ' ; ' + V.R1_rues_droites.autres_rues_max_m, '2 à 4 ; 60-120 ; ≤ 38');
+L3('R1b rues hors escaliers : part ≤ 8 % ; pente max', (V) => V.R1b_detail.part_pente_inf_8pct + ' ; ' + V.R1b_courbes_de_niveau.pente_max_hors_escaliers, '≥ 0,85 ; ≤ 0,125');
+L3('R1b dénivelé des rues / volées', (V) => V.R1b_courbes_de_niveau.denivele_des_rues_m + ' m / ' + V.R1b_courbes_de_niveau.escaliers, '');
+L3('R2 rues à largeur variable ; largeurs distinctes', (V) => V.R2_largeurs.rues_a_largeur_variable + ' ; ' + V.R2_largeurs.valeurs_distinctes, 'toutes');
+L3('R2 places : rectangularité (1 = rectangle)', (V) => V.R2_places.map((p) => p.rectangularite).join(' / '), '≤ 0,85');
+L3('R3 maisons sur rue alignées ± 3° ; tournées sans raison', (V) => V.R3_orientations.alignees_a_3deg + '/' + V.R3_orientations.maisons_sur_rue + ' ; ' + V.R3_orientations.tournees_sans_raison, '0 sans raison');
+L3('R4 retraits min-max (cv)', (V) => V.R4_retraits.min_m + '-' + V.R4_retraits.max_m + ' (' + V.R4_retraits.cv + ')', 'cv ≥ 0,5');
+L3('R4 grille des rues : linéaire dans 2 directions dominantes', (V) => V.R4_grille_rues.part_du_lineaire_dans_2_classes_dominantes + ' (' + V.R4_grille_rues.classes_occupees + ')', '≤ 0,30');
+L3('R4 (info) maisons dans 2 classes d’angle dominantes', (V) => V.R4_grille.part_dans_les_2_classes_de_5deg_dominantes, 'info');
+L3('R5 parcelles min-max m² (cv) ; emprises distinctes', (V) => V.R5_parcelles.aire_min_m2 + '-' + V.R5_parcelles.aire_max_m2 + ' (' + V.R5_parcelles.cv + ') ; ' + V.R5_parcelles.emprises_distinctes, 'cv ≥ 0,4');
+L3('R6 voisines séparées ; hors rue par jardin/muret', (V) => V.R6_grappes.part_separee + ' ; ' + V.R6_grappes.part_hors_rue_separee_par_jardin_muret, '≥ 0,9 ; ≥ 0,8');
+L3('R7 hauteurs ; toit×étages ; suite max de toits', (V) => V.R7_hauteurs_toits.hauteurs_d_egout_distinctes + ' ; ' + V.R7_hauteurs_toits.combinaisons_toit_etages + ' ; ' + V.R7_hauteurs_toits.suite_max_de_toits_identiques, 'suite ≤ 3');
+L3('R8 largeur : variation locale (%)', (V) => V.R8_berges.variation_locale_pct.join(' / '), '±10 à ±30');
+L3('R8 sinuosité max 60 m ; part de quai', (V) => V.R8_berges.sinuosite_par_fenetre_60m_max + ' ; ' + V.R8_berges.part_quai_longueur, 'méandres ; ≤ 0,25');
+L3('R8 pente berges min/méd/max', (V) => Object.values(V.R8_berges.pente_berges_naturelles).slice(0, 3).join(' / '), 'variée');
+L3('R8 rugosité (g/d) ; plus long biseau', (V) => V.R8_berges.rugosite_trace_m.gauche + '/' + V.R8_berges.rugosite_trace_m.droite + ' ; ' + V.R8_berges.plus_long_biseau_regulier_m + ' m', '≥ 0,2 ; ≤ 10');

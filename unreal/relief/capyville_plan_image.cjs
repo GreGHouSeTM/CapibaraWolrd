@@ -129,6 +129,10 @@ const IDS = process.argv.includes('--etiquettes-ids');
     const QC = Object.fromEntries(D.quartiers.map((q) => [q.id, q.couleur]));
     const corners = (o, m = 0) => { const th = o.yaw_zones, ux = Math.cos(th), uz = -Math.sin(th), vx = Math.sin(th), vz = Math.cos(th); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, cq]) => [o.x + ux * a * (o.w / 2 + m) + vx * cq * (o.d / 2 + m), o.z + uz * a * (o.w / 2 + m) + vz * cq * (o.d / 2 + m)]); };
     const os = D.ouvrages.filter((o) => o.id !== 'belvedere');
+    // dépendances (remises, petits kura, bûchers, appentis) : volumes plus petits, teinte du quartier éclaircie ; auvents en bande translucide
+    const DEP = D.dependances || [];
+    for (const q of DEP) if (q.genre !== 'auvent') { const hgt = q.murs + 1; poly(corners(q).map(([x, z]) => [x + 0.22 * hgt, z - 0.30 * hgt]), 'rgba(30,30,40,0.16)', null); }
+    for (const q of DEP) { if (q.genre === 'auvent') { poly(corners(q), 'rgba(90,70,50,0.35)', null); continue; } poly(corners(q), (QC[q.quartier] || '#999') + 'b0', '#3a3028', 0.8); if (q.genre === 'petit-kura') poly(corners(q, -0.6), 'rgba(255,255,255,0.45)', null); }
     for (const o of os) { const hgt = o.type === 'pagode' ? 27 : o.murs + 2; const sx = 0.22 * hgt, sz = -0.30 * hgt; poly(corners(o).map(([x, z]) => [x + sx, z + sz]), 'rgba(30,30,40,0.22)', null); }
     for (const o of os) {
       const C = corners(o); const col = QC[o.quartier] || '#999';
@@ -203,7 +207,7 @@ const IDS = process.argv.includes('--etiquettes-ids');
     g.fillStyle = '#f6f1e4'; g.fillRect(MAPW, 0, W - MAPW, Hh); g.fillStyle = '#2a241c'; g.fillRect(MAPW, 0, 3, Hh);
     let y = 34; const LX = MAPW + 22; const titre = (t, f = 22) => { g.font = `bold ${f}px "Segoe UI", sans-serif`; g.fillStyle = '#2a241c'; g.textAlign = 'left'; g.fillText(t, LX, y); y += f + 8; };
     const ligneL = (t, f = 13, c = '#3a332a') => { g.font = `${f}px "Segoe UI", sans-serif`; g.fillStyle = c; g.textAlign = 'left'; g.fillText(t, LX, y); y += f + 6; };
-    titre('Capyville — plan 2D v2', 24); ligneL('Le village de l’Éperon, au pied de l’Aurore', 14, '#6a4a1a'); ligneL('Lead level design · 2026-12-03 · à valider', 12, '#776'); y += 6;
+    titre('Capyville — plan 2D v2.1', 24); ligneL('Le village de l’Éperon, au pied de l’Aurore', 14, '#6a4a1a'); ligneL('Lead level design · v2.1 du 2026-12-03 · site validé par le client', 12, '#776'); y += 6;
     const carre = (fill, t, stroke) => { g.fillStyle = fill; g.fillRect(LX, y - 11, 22, 14); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.2; g.strokeRect(LX, y - 11, 22, 14); } g.font = '13px "Segoe UI", sans-serif'; g.fillStyle = '#3a332a'; g.fillText(t, LX + 30, y); y += 21; };
     titre('Quartiers (et âge)', 16);
     for (const q of D.quartiers) carre(q.couleur, `${q.nom} — ${q.age}`, '#2c2620');
@@ -224,6 +228,7 @@ const IDS = process.argv.includes('--etiquettes-ids');
     carre('#c8452e', 'Torii, pont vermillon, tamagaki (laque : rare)');
     carre('#4f8a3c', 'Haie (bambou, théiers) entre deux grappes');
     carre('#b5563a', 'Étal de la rue marchande', '#5a2a1a');
+    carre('#d1a53cb0', 'Dépendance : remise, petit kura, bûcher, appentis', '#3a3028');
     g.font = '13px "Segoe UI", sans-serif'; g.fillStyle = '#3a332a'; g.fillText('▲ : 2 niveaux, ▲▲ : 3 ; ombre ∝ hauteur', LX, y); y += 19;
     g.fillText('Trait clair : façade (porte)', LX, y); y += 19;
     g.fillText('Courbes de niveau : 1 m, 5 m en gras', LX, y); y += 19;
@@ -240,6 +245,7 @@ const IDS = process.argv.includes('--etiquettes-ids');
       `Crique (Brèche) : ${ch['chemin-breche'].longueur} m jusqu’à la vallée`,
       `Relief ajouté : ${Math.round(C.relief.volume_total_m3 / 100) * 100} m³, 0 hors emprise`,
       `${D.escaliers.length} volées d'escalier, rampe en bois ; ${D.murets.length} murets et haies`,
+      `${(D.dependances || []).filter((q) => q.genre !== 'auvent').length} dépendances, ${(D.dependances || []).filter((q) => q.genre === 'auvent').length} auvents ; ${D.ouvrages.filter((o) => o.interieur).length} intérieurs ⌂`,
     ]) ligneL('• ' + t, 13);
     return c.toDataURL(webp ? 'image/webp' : 'image/png', 0.92);
   }, { img, D, F: FOND, IDS, webp: /\.webp$/i.test(OUT) });

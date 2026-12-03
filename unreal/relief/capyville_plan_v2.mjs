@@ -184,12 +184,12 @@ TERRASSES.push({ id: 'terrasse-pagode', nom: 'Plate-forme de la pagode', h: 44.6
 // ================================================================== 5. rues, ruelles, sandō, chemins (lignes de contrôle → courbes)
 // kind : rue | ruelle | promenade | sando | sentier ; largeurs aux points de contrôle (variées exprès)
 const RUES_DEF = [
-  { id: 'grand-rue', nom: 'Grand-Rue du Torii', kind: 'rue', surface: 'terre-bande-dalles', bande_dalles: 1.6, bord: 'caniveau-pierre', lumiere: 'chochin', pts: [[-372.5, 140], [-365, 145.5], [-357, 150.5], [-348, 153.5], [-339, 155.5], [-330, 159], [-321, 163], [-311, 167.5]], larg: [4.6, 5.4, 6.4, 5.2, 6.8, 5.6, 6.2, 7.0] },
+  { id: 'grand-rue', nom: 'Grand-Rue du Torii', kind: 'rue', surface: 'terre-bande-dalles', bande_dalles: 1.6, bord: 'caniveau-pierre', lumiere: 'chochin', pts: [[-372.5, 140], [-367, 144.6], [-361.5, 148.4], [-351.4, 152.22], [-341.3, 156.04], [-331.2, 159.86], [-321.1, 163.68], [-311, 167.5]], larg: [4.6, 5.4, 6.4, 5.2, 6.8, 5.6, 6.2, 7.0], droite: 'tronçon bas tracé d’un coup au cordeau quand le marché s’est installé (an 120-200) : 12 boutiques alignées' },
   { id: 'rue-bains', nom: 'Promenade des Bains', kind: 'promenade', surface: 'dalles', bord: 'garde-corps-bois', lumiere: 'chochin', pts: [[-391, 111], [-386, 102], [-382, 93.5], [-379.5, 84.5], [-377.5, 75], [-374, 66.5], [-371.5, 59]], larg: [4.4, 3.4, 4.8, 3.6, 4.2, 3.2, 4.6] },
   { id: 'rue-haute', nom: 'Rue Haute', kind: 'rue', surface: 'dalles', bord: 'caniveau-pierre', lumiere: 'chochin', pts: [[-427, 101], [-436, 91], [-444, 80], [-448, 67], [-446.5, 54], [-451, 41], [-459, 30], [-466, 19], [-470, 7]], larg: [5.0, 4.4, 5.4, 4.0, 4.8, 3.8, 4.6, 5.2, 4.4] },
   { id: 'ruelle-seaux', nom: 'Ruelle des Seaux (le chemin de l’eau)', kind: 'ruelle', surface: 'dalles', bord: 'mousse', lumiere: 'andon', pts: [[-446, 56], [-435, 60.5], [-424, 62], [-413, 67], [-402, 70], [-391, 74.5], [-381, 79]], larg: [2.6, 3.2, 2.1, 2.8, 2.0, 2.6, 3.2] },
   { id: 'ruelle-pruniers', nom: 'Escalier des Pruniers', kind: 'ruelle', surface: 'dalles', bord: 'mur-ishigaki', lumiere: 'andon', pts: [[-498, 52], [-487, 46], [-476, 42.5], [-463, 41], [-452, 41.5]], larg: [2.4, 3.0, 1.9, 2.7, 2.2] },
-  { id: 'rue-terrasses', nom: 'Rue des Terrasses', kind: 'ruelle', surface: 'dalles', bord: 'mur-ishigaki', lumiere: 'andon', pts: [[-462, 114], [-470, 104], [-475.9, 90.1], [-485.9, 79.1], [-489.5, 63.9], [-498, 52], [-507, 41], [-517, 31], [-528, 22.5], [-540, 15.5]], larg: [3.4, 2.8, 3.6, 3.0, 3.8, 2.6, 3.2, 3.6, 2.8, 3.0] },
+  { id: 'rue-terrasses', nom: 'Rue des Terrasses', kind: 'ruelle', surface: 'dalles', bord: 'mur-ishigaki', lumiere: 'andon', droite: 'partie haute tirée au cordeau le long de la courbe de niveau des 30 m (an 200) : la terrasse est restée de niveau', pts: [[-463.5, 122.7], [-466.5, 113.5], [-470, 104], [-477, 91], [-484, 78], [-491, 65], [-498, 52], [-507, 41], [-517, 31], [-528, 22.5], [-540, 15.5]], larg: [3.4, 3.0, 2.8, 3.6, 3.0, 3.8, 2.6, 3.2, 3.6, 2.8, 3.0] },
   { id: 'chemin-haut', nom: 'Chemin du Haut (vers la Porte de la Brèche)', kind: 'ruelle', surface: 'pas-japonais', bord: 'mousse', lumiere: 'andon', pts: [[-496, 104], [-501, 95], [-508.5, 86], [-517, 77], [-527, 69], [-540, 62.5], [-555, 59]], larg: [2.6, 2.2, 2.8, 2.4, 3.0, 2.6, 3.2] },
   { id: 'ruelle-vapeur', nom: 'Ruelle de la Vapeur (kakehi)', kind: 'ruelle', surface: 'dalles', bord: 'barriere-bambou', lumiere: 'andon', pts: [[-429, 151], [-420.5, 153.5], [-411, 152], [-402, 148.5]], larg: [2.6, 3.2, 2.0, 2.8] },
   { id: 'rue-moulin', nom: 'Rue du Moulin', kind: 'rue', surface: 'dalles', bord: 'bordure-pierre', lumiere: 'toro', pts: [[-384.5, 157.5], [-387.5, 168], [-391, 179], [-392.5, 191], [-387, 203], [-389, 215], [-396, 227], [-404, 240]], larg: [4.0, 3.4, 4.4, 3.6, 4.2, 3.2, 3.8, 4.6] },
@@ -199,9 +199,11 @@ const RUES_DEF = [
   { id: 'chemin-rizieres', nom: 'Chemin des Rizières', kind: 'sentier', surface: 'terre', bord: 'herbe', lumiere: 'aucun', pts: [[-334, 53], [-322, 42], [-309, 28], [-302, 10], [-306, -8], [-312, -26], [-306, -44], [-290, -58], [-282, -80]], larg: [2.6, 2.2, 2.8, 2.4, 2.2, 2.6, 2.4, 2.2, 2.6] },
 ];
 // sandō (escaliers et rampes en lacets) : pied (torii du parvis) → terrasse du sanctuaire
-const SANDO_DEF = { id: 'sando', nom: 'Sandō (montée au sanctuaire)', pts: [[-443, 117.5], [-452.5, 123], [-453.5, 122.4], [-462.5, 114.6]], larg: 3.2 };
+// sandō : traditionnellement droit, un seul axe du parvis au haiden (cap 75,6 en montant vers l'ouest… le haiden regarde l'axe) ; palier au croisement de la Rue des Terrasses
+const SANDO_DEF = { id: 'sando', nom: 'Sandō (montée au sanctuaire)', pts: [[-443, 117.5], [-463.5, 122.7]], larg: 3.2 };
 // escalier aux mille torii : deux volées avec un coude, de la Rue des Terrasses à la terrasse du sanctuaire
-const MILLE_DEF = [{ de: [-464, 115.5], a: [-483, 124] }, { de: [-484.5, 124.6], a: [-505.5, 133.5] }];
+const MILLE_DEF = [{ de: [-463.5, 122.7], a: [-505.5, 133.5] }];
+const H_PALIER_SANDO = r2(clamp(hb(...SANDO_DEF.pts[1]), 29.8, 32.2)); // palier du croisement : bornes tirées des longueurs de volée disponibles (43 + 104 marches)
 
 // ================================================================== 6. ponts (types variés : arche de pierre, arches de bois, ponts-routes, taikobashi, zigzag, dalle, gué, passerelle)
 // sur le torrent : position par l'abscisse s du point le plus proche ; longueur = largeur d'eau + culées
@@ -253,7 +255,7 @@ const OUV_DEF = [
   { id: 'v2', q: 'sources', rue: 'ruelle-seaux', s: 51, cote: 1, recul: 1.4, j: 7, nom: 'Maison du baigneur', w: 8, d: 8 },
   // --- Rive des Bains (promenade ouest, saules) et rive est (Grand Ryokan, Ryokan du Torrent)
   { id: 'sento', q: 'bains', rue: 'rue-bains', s: 7, cote: 1, recul: 1.2, nom: 'Bains publics de la Croisée (sentō)' },
-  { id: 'e3', q: 'bains', rue: 'rue-bains', s: 26.5, cote: 1, recul: 1.8, j: 3, nom: 'Petit ryokan Momiji' },
+  { id: 'e3', q: 'bains', rue: 'rue-bains', s: 26.2, cote: 1, recul: 1.8, nom: 'Petit ryokan Momiji', w: 11, d: 11 },
   { id: 'y2', q: 'bains', rue: 'rue-bains', s: 42.5, cote: 1, recul: 0.8, j: 6, nom: 'Boutique de serviettes et de savons', w: 7.5, d: 7 },
   { id: 'y1', q: 'bains', rue: 'rue-bains', s: 53, cote: 1, recul: 1.6, j: 6, nom: 'Maison du masseur', w: 8, d: 7.5 },
   { id: 'datsuijo', q: 'bains', x: -373.5, z: 46.5, vers: [-361, 46], nom: 'Vestiaire des bains (datsuijo)' },
@@ -262,8 +264,8 @@ const OUV_DEF = [
   { id: 'ryokan-annexe', q: 'bains', x: -328.5, z: 92, vers: [-346, 86], nom: 'Pavillon du jardin du Ryokan' },
   { id: 'ryokan-torrent', q: 'bains', x: -334, z: 70.5, vers: [-350, 68], nom: 'Ryokan du Torrent', axe: 'riviere' },
   // --- Grand-Rue du Torii (s depuis le Pont des Lanternes ; côté +1 = nord, côté torrent)
-  { id: 'e1', q: 'grand-rue', rue: 'grand-rue', s: 7, cote: 1, recul: 0.9, nom: 'Confiserie de Fumi (manjū)' },
-  { id: 'e2', q: 'grand-rue', rue: 'grand-rue', s: 17.5, cote: 1, recul: 1.3, nom: 'Échoppe des lanternes de papier' },
+  { id: 'e1', q: 'grand-rue', rue: 'grand-rue', s: 6.5, cote: 1, recul: 0.9, nom: 'Confiserie de Fumi (manjū)' },
+  { id: 'e2', q: 'grand-rue', rue: 'grand-rue', s: 19.8, cote: 1, recul: 1.3, nom: 'Échoppe des lanternes de papier' },
   { id: 'e4', q: 'grand-rue', rue: 'grand-rue', s: 29.5, cote: 1, recul: 0.5, nom: 'Marchand de yuzus' },
   { id: 'e5', q: 'grand-rue', rue: 'grand-rue', s: 38.6, cote: 1, recul: 1.1, nom: 'Atelier de jouets en bois' },
   { id: 'e7', q: 'grand-rue', rue: 'grand-rue', s: 47.8, cote: 1, recul: 3.2, j: 7, nom: 'Grenier blanc (kura)' },
@@ -291,12 +293,12 @@ const OUV_DEF = [
   { id: 'temizuya', q: 'butte', x: -506, z: 125.5, cap: 165, nom: 'Fontaine aux ablutions (temizuya)', plate: 'terrasse-sanctuaire' },
   { id: 'shoro', q: 'butte', x: -514.5, z: 122.5, cap: 40, nom: 'Pavillon de la cloche (shōrō)', plate: 'terrasse-sanctuaire' },
   { id: 'pagode', q: 'butte', x: -531, z: 103.5, cap: 60, nom: 'Pagode aux cinq toits', plate: 'terrasse-pagode' },
-  { id: 'n9', q: 'butte', rue: 'rue-terrasses', s: 22, cote: 1, recul: 1.4, j: -5, nom: 'Maison de Gorō (veilleur)', w: 8.5, d: 7.5 },
+  { id: 'n9', q: 'butte', rue: 'rue-terrasses', s: 31, cote: 1, recul: 1.4, j: -5, nom: 'Maison de Gorō (veilleur)', w: 8.5, d: 7.5 },
   // --- Les Terrasses (en arc autour du nez de l'éperon) et la lisière de la Rue Haute
-  { id: 'p1', q: 'terrasses', rue: 'rue-terrasses', s: 36, cote: -1, recul: 1.6, j: -6, nom: 'Maison du calligraphe', w: 9, d: 7.5 },
-  { id: 'p2', q: 'terrasses', rue: 'rue-terrasses', s: 49, cote: 1, recul: 4.0, j: 9, nom: 'Maison aux bonsaïs', w: 8, d: 8 },
-  { id: 'p4', q: 'terrasses', rue: 'rue-terrasses', s: 62, cote: -1, recul: 2.8, j: 4, nom: 'Maison du sonneur de flûte', w: 10, d: 7 },
-  { id: 'p5', q: 'terrasses', rue: 'rue-terrasses', s: 77, cote: 1, recul: 1.4, j: -11, nom: 'Maison aux glycines blanches', w: 8.5, d: 7.5 },
+  { id: 'p1', q: 'terrasses', rue: 'rue-terrasses', s: 45, cote: -1, recul: 1.6, j: -6, nom: 'Maison du calligraphe', w: 9, d: 7.5 },
+  { id: 'p2', q: 'terrasses', rue: 'rue-terrasses', s: 58, cote: 1, recul: 4.0, j: 9, nom: 'Maison aux bonsaïs', w: 8, d: 8 },
+  { id: 'p4', q: 'terrasses', rue: 'rue-terrasses', s: 71, cote: -1, recul: 2.8, j: 4, nom: 'Maison du sonneur de flûte', w: 10, d: 7 },
+  { id: 'p5', q: 'terrasses', rue: 'rue-terrasses', s: 86, cote: 1, recul: 1.4, j: -11, nom: 'Maison aux glycines blanches', w: 8.5, d: 7.5 },
   { id: 'l7', q: 'terrasses', rue: 'chemin-haut', s: 40, cote: -1, recul: 2.0, j: -3, nom: 'Maison du cueilleur de thé', w: 9, d: 7 },
   { id: 'n4', q: 'terrasses', rue: 'rue-haute', s: 57, cote: 1, recul: 2.4, j: -8, nom: 'Maison des jumeaux', w: 11, d: 8 },
   { id: 'p6', q: 'terrasses', rue: 'rue-haute', s: 76, cote: -1, recul: 2.0, j: 13, nom: 'Maison de la conteuse', w: 9, d: 8.5 },
@@ -333,10 +335,10 @@ function terrasseLe(id, nom, rueId, s0, s1, cote, d1, d2, dh, bord = 'ishigaki')
   return { id, nom, h: r2(h / n + dh), bord, rue: rueId, poly: [...inner, ...outer.reverse()].map((q) => q.map(r2)) };
 }
 TERRASSES.push(
-  terrasseLe('terrasses-basse-1', 'Terrasse basse des Terrasses (nord)', 'rue-terrasses', 26, 54, -1, 0.4, 15, -0.9),
-  terrasseLe('terrasses-basse-2', 'Terrasse basse des Terrasses (sud)', 'rue-terrasses', 56, 88, -1, 0.4, 14, -0.7),
-  terrasseLe('terrasses-haute-1', 'Terrasse haute de Gorō', 'rue-terrasses', 12, 36, 1, 0.4, 12.5, 1.6),
-  terrasseLe('terrasses-haute-2', 'Terrasse haute des bonsaïs', 'rue-terrasses', 40, 86, 1, 0.4, 12, 1.9),
+  terrasseLe('terrasses-basse-1', 'Terrasse basse des Terrasses (nord)', 'rue-terrasses', 35, 63, -1, 0.4, 15, -0.9),
+  terrasseLe('terrasses-basse-2', 'Terrasse basse des Terrasses (sud)', 'rue-terrasses', 65, 97, -1, 0.4, 14, -0.7),
+  terrasseLe('terrasses-haute-1', 'Terrasse haute de Gorō', 'rue-terrasses', 21, 45, 1, 0.4, 12.5, 1.6),
+  terrasseLe('terrasses-haute-2', 'Terrasse haute des bonsaïs', 'rue-terrasses', 49, 95, 1, 0.4, 12, 1.9),
   terrasseLe('terrasses-chemin-haut', 'Terrasse du cueilleur de thé', 'chemin-haut', 28, 56, -1, 0.4, 11, -0.8),
   terrasseLe('terrasses-rue-haute', 'Terrasse des jumeaux', 'rue-haute', 54, 70, 1, 0.4, 13, 0.6),
 );
@@ -348,12 +350,20 @@ const OUV0 = [];
 const ALIGNE = { haiden: 'axe-sanctuaire', honden: 'axe-sanctuaire' };
 const ecartAngle90 = (a, b) => { let d = (((a - b) * 180 / Math.PI) % 90 + 90) % 90; return Math.min(d, 90 - d); };
 function ecartRectsO(A, Bq) { let m = Infinity; for (const [P, Q] of [[A, Bq], [Bq, A]]) { const C = coins(P); for (let k = 0; k < 4; k++) { const [ax, az] = C[k], [bx, bz] = C[(k + 1) % 4]; for (let t = 0; t < 1; t += 0.1) m = Math.min(m, distRectO(ax + (bx - ax) * t, az + (bz - az) * t, Q)); } } return m; }
-const ROTATIONS = [];
+// règle R3 (décision du client du 2026-12-03) : une maison s'oriente sur SA rue, façade parallèle à la rue.
+// Le naturel vient du tracé des rues, pas de maisons tournées au hasard. Une maison n'est tournée que si elle a une raison écrite :
+const RAISON = {
+  w1: [18, 'angle de rue : tête du Pont des Lanternes, la porte de Capy regarde la place'],
+  w8: [-10, 'angle de rue : le gardien regarde son Grand Torii'],
+  n8: [-14, 'pente : maison de lisière posée sur la courbe de niveau, pas sur la rue'],
+  p5: [-11, 'pente : suit le bord ondulé de la terrasse haute'],
+  j1: [15, 'vue : la maison neuve tourne sa véranda vers l’Aurore'],
+};
 function placer(d, b, dj) {
   const w = d.w ?? b.w, dd = d.d ?? b.d; let x = d.x, z = d.z, yaw;
   if (d.rue) {
     const r = rue(d.rue), p = surRue(r, d.s), nx = p.dz * d.cote, nz = -p.dx * d.cote; // normale vers le côté
-    const j = ((d.j ?? 0) + dj) * Math.PI / 180, fx = -nx, fz = -nz; // façade vers la rue
+    const j = ((RAISON[d.id]?.[0] ?? 0) + dj) * Math.PI / 180, fx = -nx, fz = -nz; // façade vers la rue (parallèle), sauf raison
     const off = p.l / 2 + d.recul + dd / 2 + (w / 2) * Math.abs(Math.sin(j)); x = p.x + nx * off; z = p.z + nz * off; // un coin ne mord jamais la rue
     yaw = yawFace(fx * Math.cos(j) - fz * Math.sin(j), fx * Math.sin(j) + fz * Math.cos(j));
   } else {
@@ -366,20 +376,13 @@ function placer(d, b, dj) {
   }
   return { x, z, w, d: dd, yaw };
 }
-// règle R3 appliquée au placement : deux voisins (écart ≤ 8 m) jamais orientés à moins de 8° (modulo 90°), sauf alignement voulu
-// (même rue, même côté, à moins de 20 m l'un de l'autre, ou alignement déclaré) ; sinon on tourne le second du plus petit angle qui suffit
-const voulu = (A, Bq) => (A.rue && A.rue === Bq.rue && A.cote === Bq.cote && Math.abs(A.s - Bq.s) < 20) || (ALIGNE[A.id] && ALIGNE[A.id] === ALIGNE[Bq.id]);
 for (const d of OUV_DEF) {
   const b = BZ[d.id]; if (!b) throw new Error('ouvrage inconnu ' + d.id);
-  let choix = null;
-  for (const dj of [0, 3, -3, 5, -5, 7, -7, 9, -9, 11, -11, 13, -13, 15, -15, 18, -18]) {
-    const g = placer(d, b, dj); if (d.id === 'belvedere') { choix = g; break; }
-    const gene = OUV0.filter((o) => o.id !== 'belvedere' && Math.hypot(o.x - g.x, o.z - g.z) < 30 && !voulu({ ...d }, o) && ecartRectsO(g, o) <= 8 && ecartAngle90(g.yaw, o.yaw) < 8);
-    if (!gene.length) { choix = g; if (dj) ROTATIONS.push(`${d.id} ${dj > 0 ? '+' : ''}${dj}°`); break; }
-  }
-  if (!choix) { choix = placer(d, b, 0); ROTATIONS.push(`${d.id} : aucune rotation ≤ 18° ne suffit`); }
+  const g = placer(d, b, 0);
   const [et, toitZ] = VARIANTE[d.id] ?? [b.floors, b.roof];
-  OUV0.push({ id: d.id, q: d.q, nom: d.nom ?? b.name, type: b.type, ...choix, etages: et, roofZ: toitZ, rue: d.rue, cote: d.cote, s: d.s, recul: d.recul, plate: d.plate, alignement: ALIGNE[d.id] });
+  const RAISON_LIEU = { chaya: 'place : la maison de thé regarde le Grand Cerisier, pas la ruelle qui la longe', moulin: 'eau : le moulin suit son bief et sa roue, pas la rue' };
+  const raison = d.rue ? (RAISON[d.id]?.[1] ?? null) : 'hors rue : ' + (d.axe === 'riviere' ? 'grand côté le long du torrent' : d.plate ? 'sur la terrasse du sanctuaire, axe du sandō' : d.vers ? (RAISON_LIEU[d.id] ?? 'regarde son lieu (place, eau, étang)') : 'cap ' + d.cap);
+  OUV0.push({ id: d.id, q: d.q, nom: d.nom ?? b.name, type: b.type, ...g, etages: et, roofZ: toitZ, rue: d.rue, cote: d.cote, s: d.s, recul: d.recul, plate: d.plate, alignement: ALIGNE[d.id], raison_angle: raison });
 }
 
 // ================================================================== calque : opérations dans l'ordre
@@ -432,6 +435,7 @@ for (const r of RUES) {
   for (let q = 0; q < n; q++) { const [x, z] = r.pts[q]; const pl = PLACES.find((p) => dansPoly(x, z, p.poly)); if (pl) h[q] = pl.h; }
   // carrefours : une rue qui part d'une rue déjà nivelée en reprend la cote (raccord sur 15 m, jamais de marche au croisement)
   for (const bout of [0, n - 1]) { const [x, z] = r.pts[bout]; for (const r2_ of RUES) { if (r2_ === r || !PROFILS[r2_.id]) continue; const p = proj(r2_.pts, r2_.S, x, z); if (p.d > r2_.largeurs[clamp(Math.round(p.s), 0, r2_.largeurs.length - 1)] / 2 + 1.5) continue; const dh = PROFILS[r2_.id][clamp(Math.round(p.s), 0, PROFILS[r2_.id].length - 1)] - h[bout]; for (let q = 0; q < n; q++) { const dist = Math.abs(q - bout); if (dist < 15) h[q] += dh * (1 - sstep(dist / 15)); } break; } }
+  if (r.id === 'rue-terrasses') { const dh = H_PALIER_SANDO - h[0]; for (let q = 0; q < Math.min(n, 15); q++) h[q] += dh * (1 - sstep(q / 15)); } // la rue part du palier du sandō
   PROFILS[r.id] = h;
   pourChaque((x, z, cur) => {
     const p = proj(r.pts, r.S, x, z); const q = clamp(Math.round(p.s), 0, n - 1); const lw = r.largeurs[q] / 2 + 0.4;
@@ -494,8 +498,8 @@ function volees(idb, nomb, P, hDe, hA, largeur) {
   const Lt = L.reduce((a, b) => a + b), n = Math.ceil((hA - hDe) / 0.15); let h = hDe, acc = 0;
   for (let k = 0; k < L.length; k++) { acc += L[k]; const nk = k === L.length - 1 ? Math.round((hA - h) / 0.15) : Math.round(n * acc / Lt) - Math.round((h - hDe) / 0.15); const h1 = k === L.length - 1 ? hA : r2(h + nk * 0.15); if (h1 - h > 0.05 && L[k] > 1) ESC.push(escalier(idb + '-' + (k + 1), nomb + ' (volée ' + (k + 1) + ')', P[k], P[k + 1], largeur, r2(h), r2(h1))); h = h1; }
 }
-{ const P = SANDO_DEF.pts, hFin = r2(hf(P[P.length - 1][0], P[P.length - 1][1])); volees('sando', 'Sandō', P, PLACES[0].h, hFin, SANDO_DEF.larg); }
-{ const P = [MILLE_DEF[0].de, MILLE_DEF[0].a, MILLE_DEF[1].a]; volees('mille-torii', 'Escalier aux mille torii', P, r2(hf(P[0][0], P[0][1])), 46.0, 2.6); }
+{ volees('sando', 'Sandō', SANDO_DEF.pts, PLACES[0].h, H_PALIER_SANDO, SANDO_DEF.larg); }
+{ volees('mille-torii', 'Escalier aux mille torii', [MILLE_DEF[0].de, MILLE_DEF[0].a], H_PALIER_SANDO, 46.0, 2.6); }
 // escaliers des rues : on remplace par des volées les tronçons de plus de 12 % (après nivellement)
 for (const r of RUES) {
   if (r.kind === 'sentier') continue;
@@ -606,12 +610,12 @@ const OUVRAGES = OUV.map((o) => {
   return {
     id: o.id, acteur, nom: o.nom, type: o.type, lot, quartier: o.q, x: r2(o.x), z: r2(o.z), w: o.w, d: o.d, lacet: r2(-o.yaw * 180 / Math.PI), yaw_zones: r2(o.yaw), etages: f,
     toit: TOIT[o.roofZ] || 'pignon', toit_zones: o.roofZ, genre, sol: r2(Math.min(...sols)), solMax: r2(Math.max(...sols)), murs: m, ecartSol: r2(Math.max(...sols) - Math.min(...sols)),
-    plateforme: o.pad, rue: o.rue ?? null, cote: o.cote ?? null, recul: o.recul ?? null, s_rue: o.s ?? null, alignement: o.alignement ?? null, facade_cap: r2((Math.atan2(Math.sin(o.yaw), -Math.cos(o.yaw)) * 180 / Math.PI + 360) % 360),
+    plateforme: o.pad, rue: o.rue ?? null, cote: o.cote ?? null, recul: o.recul ?? null, s_rue: o.s ?? null, alignement: o.alignement ?? null, raison_angle: o.raison_angle ?? null, facade_cap: r2((Math.atan2(Math.sin(o.yaw), -Math.cos(o.yaw)) * 180 / Math.PI + 360) % 360),
   };
 });
 const ouv = (id) => OUVRAGES.find((o) => o.id === id);
 // intérieurs visitables (références du client du 2026-12-03 : maison, échoppe de poterie, restaurant de ramen) ; les intérieurs viendront plus tard
-const INTERIEURS = { w1: 'visitable : maison de Capy (tatamis, tokonoma, jardin intérieur)', honjin: 'visitable : maison de Mamie Capy', e8: 'visitable : échoppe de poterie (étagères de bols, four au fond)', w2: 'visitable : restaurant de ramen (comptoir, marmite fumante)', chaya: 'à confirmer : maison de thé', sento: 'à confirmer : bains publics' };
+const INTERIEURS = { w1: 'visitable : maison de Capy (tatamis, tokonoma, jardin intérieur)', honjin: 'visitable : maison de Mamie Capy', e8: 'visitable : échoppe de poterie (étagères de bols, four au fond)', w2: 'visitable : restaurant de ramen (comptoir, marmite fumante)', chaya: 'visitable : maison de thé du Cerisier (validé le 2026-12-03)', sento: 'visitable : bains publics de la Croisée (validé le 2026-12-03)' };
 for (const o of OUVRAGES) o.interieur = INTERIEURS[o.id] ?? null;
 // avancées sur la pente (référence 1) : un côté dont le sol tombe de plus de 1,2 m à 3 m du mur reçoit un balcon ou une galerie sur poteaux
 for (const o of OUVRAGES) { if (o.id === 'belvedere' || o.type === 'pagode' || o.plateforme === null || o.genre === 'ouvert' || ['datsuijo', 'rotenburo-toit', 'shoro'].includes(o.id)) continue; const th = o.yaw_zones, ux = Math.cos(th), uz = -Math.sin(th), vx = Math.sin(th), vz = Math.cos(th); const cotes = [['facade', vx, vz, o.d / 2], ['arriere', -vx, -vz, o.d / 2], ['gauche', -ux, -uz, o.w / 2], ['droite', ux, uz, o.w / 2]]; const av = []; for (const [nom, nx, nz, e] of cotes) { const hs = [-0.35, 0, 0.35].map((t) => { const L = nom === 'facade' || nom === 'arriere' ? o.w : o.d; const tx = nom === 'facade' || nom === 'arriere' ? ux : vx, tz = nom === 'facade' || nom === 'arriere' ? uz : vz; return hf(o.x + nx * (e + 3) + tx * t * L, o.z + nz * (e + 3) + tz * t * L); }); const chute = o.plateforme - Math.min(...hs); if (chute > 1.2) av.push({ cote: nom, chute: r1(chute), genre: o.id === 'haiden' ? 'butai (scène sur pilotis)' : chute > 3 ? 'galerie-sur-poteaux' : 'balcon' }); } o.avancees = av.length ? av : null; }
@@ -674,6 +678,37 @@ const MURETS_DEF = [
 const MURETS = [];
 for (const [k, P] of MURETS_DEF.entries()) for (let q = 0; q < P.length - 1; q++) { const [ax, az] = P[q], [bx, bz] = P[q + 1]; const h = 0.6 + 0.5 * hash(k * 7 + q); MURETS.push({ x0: ax, z0: az, x1: bx, z1: bz, bas: r2(Math.min(hf(ax, az), hf(bx, bz)) - 0.3), haut: r2(Math.max(hf(ax, az), hf(bx, bz)) + h), epaisseur: 0.5 }); }
 
+// dépendances (décision du client du 2026-12-03) : on resserre le Noyau des Sources et la Grand-Rue sans toucher au programme des 67 ouvrages.
+// Chaque maison reçoit, si la place est libre et le sol assez plat : une remise, un petit kura ou un bûcher dans la cour arrière,
+// un appentis contre un pignon, et un auvent (noki) sur la façade des machiya. Toutes alignées sur leur maison, donc sur la rue.
+const DEPENDANCES = [];
+{
+  const MODELES = { remise: { w: 3.2, d: 2.6, murs: 2.4, toit: 'pignon' }, 'petit-kura': { w: 3.6, d: 3.4, murs: 4.0, toit: 'croupe' }, bucher: { w: 2.8, d: 1.1, murs: 1.8, toit: 'auvent' }, appentis: { w: 1.9, d: 0, murs: 2.2, toit: 'auvent' } };
+  const occupe = (R, parent, m = 0.7) => { const C = coins(R).concat([[R.x, R.z]]);
+    if (OUVRAGES.some((o) => o.id !== 'belvedere' && o.id !== parent && (C.some(([x, z]) => dansRectO(x, z, { ...o, yaw: o.yaw_zones }, m)) || coins({ ...o, yaw: o.yaw_zones }).some(([x, z]) => dansRectO(x, z, R, m))))) return true;
+    if (DEPENDANCES.some((q) => q.genre !== 'auvent' && (C.some(([x, z]) => dansRectO(x, z, { ...q, yaw: q.yaw_zones }, 0.5)) || coins({ ...q, yaw: q.yaw_zones }).some(([x, z]) => dansRectO(x, z, R, 0.5))))) return true;
+    const pts = C.concat(C.map(([x, z], k) => { const [x2, z2] = C[(k + 1) % 4]; return [(x + x2) / 2, (z + z2) / 2]; }));
+    if (pts.some(([x, z]) => RUES.some((r) => { const p = proj(r.pts, r.S, x, z); return p.d < r.largeurs[clamp(Math.round(p.s), 0, r.largeurs.length - 1)] / 2 + 0.4; }))) return true;
+    if (pts.some(([x, z]) => PLACES.some((pl) => dansPoly(x, z, pl.poly)) || ESC.some((e) => { const P = [e.bas, e.haut]; return proj(P, polyInfo(P), x, z).d < e.largeur / 2 + 0.5; }))) return true;
+    if (pts.some(([x, z]) => { const p = proj(TP, TS, x, z); return p.d < echAt(p.s).largeur / 2 + 1.5; })) return true;
+    if (pts.some(([x, z]) => (x > YUB.x0 - 1 && x < YUB.x1 + 1 && z > YUB.z0 - 1 && z < YUB.z1 + 1) || Math.hypot(x - ROT.x, z - ROT.z) < ROT.r + 1.5 || Math.hypot(x - SOURCE_MERE.x, z - SOURCE_MERE.z) < 3)) return true;
+    if (pts.some(([x, z]) => ZONES.some((zn) => ['jardin-sec', 'potager', 'jardin'].includes(zn.genre) && dansPoly(x, z, zn.poly)))) return true;
+    const sols = C.map(([x, z]) => hf(x, z)); return Math.max(...sols) - Math.min(...sols) > 1.0; };
+  const MAISONS = OUVRAGES.filter((o) => ['sources', 'grand-rue'].includes(o.quartier) && ['machiya', 'minka', 'honjin', 'chaya', 'kura'].includes(o.type));
+  for (const o of MAISONS) {
+    const th = o.yaw_zones, ux = Math.cos(th), uz = -Math.sin(th), vx = Math.sin(th), vz = Math.cos(th); // v = vers la façade
+    const k = hash(o.x * 0.37 + o.z * 1.13), lat = (hash(o.z * 0.71) - 0.5) * o.w * 0.4; let n = 0;
+    const poser = (genre, M, cx, cz, de) => { const R = { x: cx, z: cz, w: M.w, d: M.d, yaw: th }; if (occupe(R, o.id)) return false; if (dansRectO(cx, cz, { ...o, yaw: th }, 0)) return false; const C = coins(R); const sols = C.map(([x, z]) => hf(x, z));
+      DEPENDANCES.push({ id: o.id + '-' + genre + '-' + (DEPENDANCES.length + 1), genre, de: o.id, quartier: o.quartier, x: r2(cx), z: r2(cz), w: M.w, d: r2(M.d), lacet: o.lacet, yaw_zones: o.yaw_zones, sol: r2(Math.min(...sols)), murs: M.murs, toit: M.toit, position: de }); n++; return true; };
+    // cour arrière : remise, petit kura ou bûcher adossé
+    const g1 = o.type === 'kura' ? 'remise' : k < 0.45 ? 'remise' : k < 0.75 ? 'petit-kura' : 'bucher';
+    for (const genre of [g1, 'bucher']) { const M = MODELES[genre], gap = genre === 'bucher' ? 0.15 : 0.9; if (poser(genre, M, o.x - vx * (o.d / 2 + gap + M.d / 2) + ux * lat, o.z - vz * (o.d / 2 + gap + M.d / 2) + uz * lat, 'cour arrière')) break; }
+    // appentis contre un pignon (côté tiré au sort, puis l'autre)
+    { const M = { ...MODELES.appentis, d: r2(o.d * 0.65) }; const sg = hash(o.x) > 0.5 ? 1 : -1; for (const c of [sg, -sg]) { const off = o.w / 2 + 0.05 + M.w / 2; if (poser('appentis', M, o.x + ux * c * off - vx * o.d * 0.12, o.z + uz * c * off - vz * o.d * 0.12, 'contre le pignon')) break; } }
+    // auvent (noki) sur la façade des machiya : pas d'emprise au sol, débord de 0,9 à 1,2 m, bas à 2,0 m
+    if (o.type === 'machiya') { const dd = r2(0.9 + 0.3 * hash(o.x + 3)); DEPENDANCES.push({ id: o.id + '-auvent', genre: 'auvent', de: o.id, quartier: o.quartier, x: r2(o.x + vx * (o.d / 2 + dd / 2)), z: r2(o.z + vz * (o.d / 2 + dd / 2)), w: o.w, d: dd, lacet: o.lacet, yaw_zones: o.yaw_zones, sol: null, bas: r2(o.plateforme + 2.0), toit: 'auvent', position: 'façade' }); }
+  }
+}
 // arbres épars dans les vides entre les grappes (graine de placement pour la passe végétation) : grille de 7 m jitterée,
 // à ≥ 3 m des ouvrages et des rues, hors eau, places et champs ; essence selon le quartier le plus proche
 const HULL = [[-560, 10], [-520, -2], [-480, -8], [-440, 10], [-400, 30], [-372, 38], [-350, 20], [-320, 60], [-310, 120], [-300, 150], [-300, 190], [-340, 210], [-380, 250], [-420, 250], [-460, 215], [-500, 170], [-540, 150], [-560, 110], [-600, 80], [-610, 60]];
@@ -683,6 +718,7 @@ const ARBRES_EPARS = [];
   const libre = (x, z) => {
     if (!dansPoly(x, z, HULL)) return false;
     if (OUVRAGES.some((o) => o.id !== 'belvedere' && distRectO(x, z, { ...o, yaw: o.yaw_zones }) < 3)) return false;
+    if (DEPENDANCES.some((q) => q.genre !== 'auvent' && distRectO(x, z, { ...q, yaw: q.yaw_zones }) < 2)) return false;
     if (RUES.some((r) => { const p = proj(r.pts, r.S, x, z); return p.d < r.largeurs[clamp(Math.round(p.s), 0, r.largeurs.length - 1)] / 2 + 2.5; })) return false;
     if (PLACES.some((pl) => dansPoly(x, z, pl.poly) || distPoly(x, z, pl.poly) < 1.5)) return false;
     { const p = proj(TP, TS, x, z), e = echAt(p.s); if (p.d < e.largeur / 2 + 2.5) return false; }
@@ -750,8 +786,8 @@ const PORTES = [
   { nom: 'Porte du Nord', acteur: 'BO_Porte_Nord', x: -470, z: 8, genre: 'portail-bois', lacet: lacetRue('rue-haute', 999), largeur: 5.8, vers: 'la plaine du nord, la route de Paris' },
 ].map((p) => ({ ...p, sol: r2(hf(p.x, p.z)) }));
 const TORII = [
-  { id: 'sando-1', nom: 'Torii du sandō', x: -443.5, z: 117.5, h: 6.5, lacet: r2(Math.atan2(121.5 - 117.5, -451.5 + 443) * 180 / Math.PI) },
-  { id: 'sando-2', nom: 'Torii de la terrasse', x: -504, z: 132.5, h: 5, lacet: r2(Math.atan2(MILLE_DEF[1].a[1] - MILLE_DEF[1].de[1], MILLE_DEF[1].a[0] - MILLE_DEF[1].de[0]) * 180 / Math.PI) },
+  { id: 'sando-1', nom: 'Torii du sandō', x: -443.5, z: 117.5, h: 6.5, lacet: r2(Math.atan2(122.7 - 117.5, -463.5 + 443) * 180 / Math.PI) },
+  { id: 'sando-2', nom: 'Torii de la terrasse', x: -504, z: 132.5, h: 5, lacet: r2(Math.atan2(MILLE_DEF[0].a[1] - MILLE_DEF[0].de[1], MILLE_DEF[0].a[0] - MILLE_DEF[0].de[0]) * 180 / Math.PI) },
   { id: 'etang', nom: "Torii de l'îlot", x: -621, z: 127, h: 2.6, lacet: 90 },
   { id: 'source', nom: 'Torii de la Résurgence', x: -437, z: 182, h: 3.2, lacet: 20 },
 ].map((t) => ({ ...t, sol: r2(t.id === 'sando-2' ? 46.0 : hf(t.x, t.z)), ecart: r2(t.h * 0.8) }));
@@ -807,7 +843,6 @@ const CAMS = [
   cam('V_Pagode', -524, 106, 1.6, { sol: 44.6, cap: 95, tangage: -8 }, 75),
   cam('V_Etang', -600, 132, 1.2, { cap: 240, tangage: 2 }),
   cam('W2', -430, -570, 1.8, { cap: 178, tangage: -11 }, 70),
-  cam('W2_Breche', -1000, 92, 1.8, { cap: 92, tangage: -3 }, 70),
   cam('V_AreteRetour', -600, 560, 1.6, { cap: capVers(-600, 560, -420, 130), tangage: -6 }),
   cam('U2_Aerienne', -250, 260, 120, { x: -440, z: 110, dh: 0 }, 70),
   cam('U2_Place', -400, 134, 1.0, { x: -413, z: 121.5, dh: 4 }, 80),
@@ -888,8 +923,9 @@ ctrl.relief = { sommets_modifies: nMod, delta_min_m: r2(dMin), delta_max_m: r2(d
 ctrl.escaliers = ESC.concat(ESC_EAU).map((e) => ({ id: e.id, marches: e.n, contremarche: e.contremarche, giron: e.giron, longueur: e.longueur, dispo: e.longueur_dispo, trop_court: e.trop_court, angle_deg: r2(Math.atan(e.contremarche / e.giron) * 180 / Math.PI) }));
 ctrl.pentes_rues = Object.fromEntries(RUES.map((r) => { const h = PROFILS[r.id]; if (!h) return [r.id, null]; let pm = 0; for (let q = 1; q < h.length; q++) { const e = ESC.find((x) => x.id.startsWith(r.id + '-')); pm = Math.max(pm, Math.abs(h[q] - h[q - 1])); } return [r.id, r2(pm)]; }));
 ctrl.conflits = [];
-ctrl.rotations_regle_R3 = ROTATIONS;
+ctrl.raisons_angle_R3 = Object.fromEntries(Object.entries(RAISON).map(([k, v]) => [k, v[0] + '° : ' + v[1]]));
 ctrl.entre_deux_regle_R6 = ENTRE_DEUX;
+ctrl.dependances = Object.fromEntries(['remise', 'petit-kura', 'bucher', 'appentis', 'auvent'].map((g) => [g, DEPENDANCES.filter((q) => q.genre === g).length]));
 for (const a of OUVRAGES) {
   if (a.id === 'belvedere') continue;
   const oa = { ...a, yaw: a.yaw_zones };
@@ -932,8 +968,8 @@ const sortie = {
   murs_torrent: MURS_TORRENT, portes: PORTES, reperes: REPERES, vapeurs: VAPEURS, lanternes: LANT, cameras: CAMS, regions: REGIONS, depart: { x: DEPART.x, z: DEPART.z, h: DEPART.h, lacet: DEPART.lacet },
   torrent: T_ECH.map(({ dx, dz, ...e }) => e), cascade_dragon: DRAGON,
   // --- clés nouvelles (plan v2)
-  rues: RUES.map((r) => ({ id: r.id, nom: r.nom, kind: r.kind, surface: r.surface, bande_dalles: r.bande_dalles ?? null, flaques: ['dalles', 'terre-bande-dalles', 'terre', 'gravier'].includes(r.surface), bord: r.bord, lumiere: r.lumiere, ctrl: r.ctrl, larg_ctrl: r.larg, pts: r.pts.filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map((p) => p.map(r2)), largeurs: r.largeurs.filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map(r2), profil: PROFILS[r.id] ? PROFILS[r.id].filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map(r2) : null })),
-  mobilier: MOBILIER, quartiers: QUARTIERS, zones: ZONES, rochers: ROCHERS, arbres: ARBRES, arbres_epars: ARBRES_EPARS, chemins: CHEMINS,
+  rues: RUES.map((r) => ({ id: r.id, nom: r.nom, kind: r.kind, surface: r.surface, bande_dalles: r.bande_dalles ?? null, flaques: ['dalles', 'terre-bande-dalles', 'terre', 'gravier'].includes(r.surface), bord: r.bord, lumiere: r.lumiere, droite: r.droite ?? null, ctrl: r.ctrl, larg_ctrl: r.larg, pts: r.pts.filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map((p) => p.map(r2)), largeurs: r.largeurs.filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map(r2), profil: PROFILS[r.id] ? PROFILS[r.id].filter((_, k) => k % 2 === 0 || k === r.pts.length - 1).map(r2) : null })),
+  mobilier: MOBILIER, dependances: DEPENDANCES, decisions_client: { date: '2026-12-03', site: 'Éperon validé', D2bis: 'garder W2, ajouter V_RueMarchande (W2_Breche retirée)', interieurs: 'maison de Capy, maison de Mamie, potier, ramen, maison de thé, sentō', densite: 'dépendances dans le Noyau et la Grand-Rue, programme inchangé', rues: '2 ou 3 rues droites justifiées ; maisons parallèles à leur rue, tournées seulement avec une raison' }, quartiers: QUARTIERS, zones: ZONES, rochers: ROCHERS, arbres: ARBRES, arbres_epars: ARBRES_EPARS, chemins: CHEMINS,
   controles: ctrl,
 };
 writeFileSync(path.join(DEPOT, 'unreal/donnees/capyville_plan_v2.json'), JSON.stringify(sortie));
