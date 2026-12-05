@@ -3,6 +3,21 @@
 Fiche : `docs/taches/U2-capyville.md` (décisions D1 à D7 validées le 2026-12-02). Projet : `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\CapyWorld.uproject` (UE 5.9, hors dépôt).
 Scripts : `unreal/` du dépôt. Preuves : `docs/u2/`. Lancer l'éditeur et un script : voir `docs/ETAT-U1.md` (même commande ; toujours `charger_tout.py` d'abord).
 
+Reprise (2026-12-05, poste terrain-artist, fiche `docs/taches/U2-aurore-1250.md`) : **passe TERMINÉE, en attente de validation du producteur et du client.** Éditeur fermé, projet sauvé. Pas de commit.
+- Compte rendu : `docs/u1/COMPTE-RENDU-aurore-1250.md` (il commence par la comparaison au lore). Preuves : `docs/u1/terrain-aurore-1250/` (avant/, apres/, planche_avant_apres.webp, profil_lore.svg).
+- **Générateur** `unreal/relief/aurore_1250.mjs` (déterministe), sortie dans `CapyWorld-UE/Sources/relief_1250/`. Le codage devient `h = v × 0,02078125 − 60` : échelle Z 266, centre Z 62 096 cm.
+- **Dans l'éditeur** (`unreal/py/26_aurore_1250.py`) :
+  - relief importé ; calque Capyville_Relief réécrit en cm monde ; masques ; 15 corps d'eau reconstruits ; 38 murs relevés ; caméras du sommet, du col et de la vire posées.
+  - Pic 1 250,3, Neiges 999,6, Dent 820,0 ; hors massifs, écart max 1,98 cm (deux calques recodés).
+  - Voie mesurée sur la collision : 4 414 m, 25,1 min, médiane 16,3°, max 32,8°, 0 mur traversé.
+- **FPS sur secteur** : Capyville 70,2 → 82,6/83,3 (1er passage à froid : 24,6) ; eau 2,57 → 2,20 ms GPU.
+- **Reste** (détail au §8 du compte rendu) :
+  - versants trop raides (médiane de 61 à 70° hors replats ; « alpages en pente douce » non atteints) ;
+  - partie basse de 115 à 533 m sans replat ;
+  - Ermitage et Grotte de glace à placer ;
+  - destination « sommet » de `regions.json` et `10_graphes` à passer en (-2600, 520) (unreal-monde) ;
+  - pour les scripts 22-24 : `delta_unités = delta_m / 0,02078125`.
+
 Reprise (2026-12-03 01:10, passe P0 d'U2.1 EN PAUSE, décision du producteur) : le client trouve le plan du blockout v1 trop linéaire, trop uniforme et trop aligné : c'est le plan masse de `zones.ts` (lots le long des rues droites). On refait D'ABORD un plan 2D (village en terrasses sur un versant, rues sinueuses le long des courbes de niveau, grappes irrégulières), validé par le client, AVANT tout nouveau blockout. ÉDITEUR FERMÉ, projet sauvegardé. Le blockout v1 est EN PLACE dans la carte (tag BO_U2, calque Capyville_Relief, eau Eau_U2_*) ; il est entièrement jetable :
 `23_blockout_capyville.py` le retire puis le repose depuis le JSON, `22_relief_capyville.py supprimer` retire le calque de relief. Aucune capture en jeu ni mesure de FPS n'a été faite (arrêt avant l'étape des preuves). Pas de commit.
 Pour reprendre avec le nouveau plan : réécrire la partie « plan » de `unreal/relief/capyville_u2.mjs` (ou un nouveau générateur qui écrit le MÊME format de JSON), puis rejouer l'ordre ci-dessous.

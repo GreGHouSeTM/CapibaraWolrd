@@ -1,0 +1,243 @@
+{
+ "murs_releves": [
+  {
+   "mur": 16,
+   "haut_avant": 131.2,
+   "haut_apres": 131.4
+  },
+  {
+   "mur": 28,
+   "haut_avant": 180.1,
+   "haut_apres": 180.6
+  },
+  {
+   "mur": 65,
+   "haut_avant": 633.6,
+   "haut_apres": 779.9
+  },
+  {
+   "mur": 66,
+   "haut_avant": 601.6,
+   "haut_apres": 902.4
+  },
+  {
+   "mur": 67,
+   "haut_avant": 560.5,
+   "haut_apres": 1066.0
+  },
+  {
+   "mur": 68,
+   "haut_avant": 554.3,
+   "haut_apres": 1073.1
+  },
+  {
+   "mur": 69,
+   "haut_avant": 543.8,
+   "haut_apres": 1155.6
+  },
+  {
+   "mur": 70,
+   "haut_avant": 542.8,
+   "haut_apres": 1240.3
+  },
+  {
+   "mur": 71,
+   "haut_avant": 537.2,
+   "haut_apres": 1311.5
+  },
+  {
+   "mur": 72,
+   "haut_avant": 511.1,
+   "haut_apres": 1287.7
+  },
+  {
+   "mur": 73,
+   "haut_avant": 498.7,
+   "haut_apres": 1234.0
+  },
+  {
+   "mur": 74,
+   "haut_avant": 465.3,
+   "haut_apres": 1120.5
+  },
+  {
+   "mur": 75,
+   "haut_avant": 413.4,
+   "haut_apres": 908.6
+  },
+  {
+   "mur": 76,
+   "haut_avant": 353.8,
+   "haut_apres": 885.2
+  },
+  {
+   "mur": 77,
+   "haut_avant": 303.5,
+   "haut_apres": 851.5
+  },
+  {
+   "mur": 78,
+   "haut_avant": 256.2,
+   "haut_apres": 753.9
+  },
+  {
+   "mur": 79,
+   "haut_avant": 210.6,
+   "haut_apres": 677.3
+  },
+  {
+   "mur": 80,
+   "haut_avant": 171.5,
+   "haut_apres": 659.1
+  },
+  {
+   "mur": 81,
+   "haut_avant": 139.8,
+   "haut_apres": 545.5
+  },
+  {
+   "mur": 82,
+   "haut_avant": 114.4,
+   "haut_apres": 470.9
+  },
+  {
+   "mur": 83,
+   "haut_avant": 113.7,
+   "haut_apres": 445.4
+  },
+  {
+   "mur": 84,
+   "haut_avant": 114.2,
+   "haut_apres": 424.6
+  },
+  {
+   "mur": 85,
+   "haut_avant": 114.1,
+   "haut_apres": 391.1
+  },
+  {
+   "mur": 86,
+   "haut_avant": 113.3,
+   "haut_apres": 308.5
+  },
+  {
+   "mur": 87,
+   "haut_avant": 114.1,
+   "haut_apres": 279.8
+  },
+  {
+   "mur": 88,
+   "haut_avant": 115.6,
+   "haut_apres": 242.0
+  },
+  {
+   "mur": 89,
+   "haut_avant": 116.4,
+   "haut_apres": 163.1
+  },
+  {
+   "mur": 163,
+   "haut_avant": 513.3,
+   "haut_apres": 523.9
+  },
+  {
+   "mur": 167,
+   "haut_avant": 703.4,
+   "haut_apres": 703.7
+  },
+  {
+   "mur": 169,
+   "haut_avant": 744.2,
+   "haut_apres": 745.0
+  },
+  {
+   "mur": 170,
+   "haut_avant": 716.4,
+   "haut_apres": 732.2
+  },
+  {
+   "mur": 211,
+   "haut_avant": 138,
+   "haut_apres": 138.1
+  },
+  {
+   "mur": 218,
+   "haut_avant": 134.1,
+   "haut_apres": 134.2
+  },
+  {
+   "mur": 219,
+   "haut_avant": 133.6,
+   "haut_apres": 133.7
+  },
+  {
+   "mur": 275,
+   "haut_avant": 123.6,
+   "haut_apres": 123.7
+  },
+  {
+   "mur": 297,
+   "haut_avant": 201.9,
+   "haut_apres": 202.0
+  },
+  {
+   "mur": 299,
+   "haut_avant": 202.2,
+   "haut_apres": 202.3
+  },
+  {
+   "mur": 330,
+   "haut_avant": 133.2,
+   "haut_apres": 133.3
+  }
+ ],
+ "sentier": {
+  "points": 2153,
+  "longueur_m": 4414
+ },
+ "Sommet": {
+  "x": -2600,
+  "z": 521,
+  "h": 1251.8,
+  "lacet": 1.4,
+  "tangage": -22.2
+ },
+ "Sommet_Ouest": {
+  "x": -2606,
+  "z": 524,
+  "h": 1255.5,
+  "lacet": 92.9,
+  "tangage": -29.8
+ },
+ "Sommet_NE": {
+  "x": -2597,
+  "z": 516,
+  "h": 1254.1,
+  "lacet": -30.3,
+  "tangage": -12.2
+ },
+ "A1250_Sommet": {
+  "x": -2600,
+  "z": 521,
+  "h": 1251.81,
+  "cap": 95,
+  "tangage": -14,
+  "fov": 80
+ },
+ "A1250_Col_Village": {
+  "x": -2385,
+  "z": 562,
+  "h": 1146.36,
+  "cap": 82,
+  "tangage": -9,
+  "fov": 100
+ },
+ "A1250_Vire": {
+  "x": -2091.99,
+  "z": 544.37,
+  "h": 970.32,
+  "cap": 293.88,
+  "tangage": 6.07,
+  "fov": 85
+ }
+}

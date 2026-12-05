@@ -1,0 +1,46 @@
+{
+ "hors_masque": {
+  "echantillons_grille_4m": 4015916,
+  "ecart_max_m": 0.0198,
+  "ou_x_z_avant_apres": [
+   -152,
+   80,
+   11.63,
+   11.61
+  ],
+  "ecart_max_hors_village_m": 0.0197,
+  "repartition": {
+   "<= 1,05 cm (demi-pas)": 4011522,
+   "<= 2,1 cm": 4394,
+   "<= 5 cm": 0,
+   "> 5 cm": 0
+  }
+ },
+ "sommets_editeur": {
+  "aurore": {
+   "mesure_m": 1250.3,
+   "ou": [
+    -2602,
+    518
+   ]
+  },
+  "neiges": {
+   "mesure_m": 999.63,
+   "ou": [
+    -2464,
+    1155
+   ]
+  },
+  "dent": {
+   "mesure_m": 820.0,
+   "ou": [
+    -1950,
+    -150
+   ]
+  }
+ },
+ "transform": {
+  "scale_z": 266.0,
+  "centre_z_cm": 62096.0
+ }
+}
