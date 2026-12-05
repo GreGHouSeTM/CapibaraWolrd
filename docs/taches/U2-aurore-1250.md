@@ -37,6 +37,26 @@
 - Ce qu'on garde des images du client : le caractère de la roche (falaises à diaclases, avancées ocre), la neige qui tient sur les replats et pas sur les parois, une vire au bord du vide sur un tronçon, et le cadrage du village vu d'en haut avec la montagne derrière.
 - Ta planche finale compare d'abord le relief **au lore** : étages, profil en long et lieux. Les images ne viennent qu'ensuite.
 
+## Décision du client du 2026-12-05 : option C, Terrain v4 de la zone (elle fait foi)
+La passe 1 a montré que l'arête de la voie est une lame de 260 à 520 m de large, entre la Brèche et les Clarines figées. Le client choisit d'écarter ces vallées pour obtenir de vrais versants. Cette décision lève le gel du terrain **dans la zone de l'Aurore seulement**. Le processus de studio s'applique :
+1. **Plan 2D d'abord**, soumis au client : carte des courbes de la zone v4 avant et après, tracé des vallées déplacées et de leurs torrents, emprise des alpages, des replats des lacs, du refuge, du col, du glacier, des lieux du §5 et de la voie normale, une coupe en travers par étage, le profil en long, et une vue oblique simple depuis la place du village.
+2. Validation du client, puis production dans le générateur et dans Unreal.
+**Ce qui ne bouge pas :**
+- l'emprise et le relief du village v2, avec un écart nul prouvé ;
+- le reste de l'île hors de la zone v4 ;
+- les hauteurs de 1 250, 1 000 et 820 m.
+
+**Ce qu'il faut garantir :**
+- la sortie du village vers la Vallée de la Brèche et la crique, avec distance et pente annoncées ;
+- la Cascade des Clarines (ruban de 50 m) et son verrou ;
+- un Lac de Cristal crédible ;
+- les cibles de la voie normale (3,8 à 4,5 km, 27 min environ, pente médiane de 14 à 20°, max 35°) ;
+- au moins 35 % du terrain sous 30° aux étages 2 et 3 ;
+- un Pic lisible comme une pyramide maîtresse vu du village, la Dent du Loup en second plan ;
+- aucune face continue de plus de 150 m de large vue du village.
+
+**Ce que le plan doit annoncer :** l'emprise de la zone v4, l'effet sur les murs invisibles, l'eau (rivières et lacs), les points de vue validés (W2, V_RueMarchande, frame-test T1) et les régions voisines.
+
 ## Méthode
 1. **Codage des hauteurs.**
    - Choisir le pas le plus fin qui couvre au moins 1 300 m, par exemple `OFFSET −60`, et un pas d'environ 0,021 m. L'échelle Z du Landscape suit ce choix.
