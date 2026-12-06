@@ -57,6 +57,26 @@ La passe 1 a montré que l'arête de la voie est une lame de 260 à 520 m de lar
 
 **Ce que le plan doit annoncer :** l'emprise de la zone v4, l'effet sur les murs invisibles, l'eau (rivières et lacs), les points de vue validés (W2, V_RueMarchande, frame-test T1) et les régions voisines.
 
+## Dernière passe du plan 2D (2026-12-06) : tout doit être tenu avant de rendre
+Choix du client : **(b), la vallée des Clarines est écartée vers le sud**. La montée finale passe par le sud et l'ouest du Pic. Le Lac de Cristal est un détour facultatif.
+
+**Modèle réel à suivre : la vallée glaciaire alpine.**
+- Un fond en U, avec des parois raides de 35 à 50°.
+- Au-dessus, des **épaulements glaciaires** : de larges replats à mi-hauteur. C'est là que sont les alpages, les chalets et les lacs.
+- Au-dessus encore, les arêtes et le pic.
+- Des verrous avec leurs cascades dans les vallées suspendues.
+
+Prends des références réelles avant de modeler : profils en travers de vallées alpines en U, avec leurs épaulements. Cite-les dans PLAN.md, en t'inspirant d'elles sans les copier.
+
+**Gates, toutes vertes avant de rendre** (sinon, explique pourquoi c'est impossible AVANT de produire) :
+- étages 2 et 3 : au moins 35 % sous 30° ;
+- voie normale : 3,8 à 4,5 km, environ 27 min, pente médiane de 14 à 20°, au plus 35° ;
+- sortie du village vers la crique praticable, pente au plus 35° ;
+- Pic maître vu de la place, Dent en second plan nettement plus bas, et aucune face continue de plus de 150 m de large vue du village ;
+- **aucun bord droit ni rectangle** dans la zone modifiée : transition organique, et une carte des écarts qui le montre ;
+- écart nul sur le village et hors de la zone v4 ;
+- coupes en travers et profil en long rendus en images.
+
 ## Méthode
 1. **Codage des hauteurs.**
    - Choisir le pas le plus fin qui couvre au moins 1 300 m, par exemple `OFFSET −60`, et un pas d'environ 0,021 m. L'échelle Z du Landscape suit ce choix.
