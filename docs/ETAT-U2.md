@@ -3,6 +3,9 @@
 Fiche : `docs/taches/U2-capyville.md` (décisions D1 à D7 validées le 2026-12-02). Projet : `C:\Users\greg7\Documents\CLAUDE\CapyWorld-UE\CapyWorld.uproject` (UE 5.9, hors dépôt).
 Scripts : `unreal/` du dépôt. Preuves : `docs/u2/`. Lancer l'éditeur et un script : voir `docs/ETAT-U1.md` (même commande ; toujours `charger_tout.py` d'abord).
 
+Reprise (2026-12-06, poste terrain-artist, **Terrain v4 de l'Aurore, option C**) : **plan 2D livré en version réduite (quota), à valider par le client.** Rien dans Unreal, pas de commit. Livrables : `docs/u1/terrain-aurore-v4/` (PLAN.md, carte_avant_apres.webp, vue_place_avant_apres.webp, donnees/plan_v4.json et gates_v4.json). Générateur : `unreal/relief/aurore_v4_plan.mjs` (18 s, sortie hors dépôt `CapyWorld-UE/Sources/relief_v4_plan/`). Tenu : écart nul hors zone et village, Pic pyramide maîtresse vu de la place (+1,6°), versants élargis (43° et 38° au lieu de 67° et 60°). **Pas tenu, à reprendre au même générateur** : étages 2 et 3 sous 30° à 18 % et 11 % (cible 35 %) ; voie 5,9 km, 33 min, max 55,9° (balcon trop long, vire et Brèche du Chamois à reprendre) ; sortie vers la crique sans chemin (haut de la Brèche trop raide) ; face sud de la Dent 218 m vue du village. Coupes en travers et profil en long : données dans plan_v4.json, images non faites. Questions au client dans PLAN.md.
+
+
 Reprise (2026-12-05, poste terrain-artist, fiche `docs/taches/U2-aurore-1250.md`) : **passe TERMINÉE, en attente de validation du producteur et du client.** Éditeur fermé, projet sauvé. Pas de commit.
 - Compte rendu : `docs/u1/COMPTE-RENDU-aurore-1250.md` (il commence par la comparaison au lore). Preuves : `docs/u1/terrain-aurore-1250/` (avant/, apres/, planche_avant_apres.webp, profil_lore.svg).
 - **Générateur** `unreal/relief/aurore_1250.mjs` (déterministe), sortie dans `CapyWorld-UE/Sources/relief_1250/`. Le codage devient `h = v × 0,02078125 − 60` : échelle Z 266, centre Z 62 096 cm.
